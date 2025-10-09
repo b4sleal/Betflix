@@ -39,5 +39,9 @@
     <string name="title_activity_bot">Bot</string>
     <string name="title_home">Home</string>
     <string name="title_dashboard">Dashboard</string>
-    <string name="title_notifications">Notifications</string>
+    <string name="title_profile">Profile</string>
+    <string name="slots">Slots</string>
+    <string name="roulette">Roulette</string>
+    <string name="poker">Poker</string>
+    <string name="blackjack">Blackjack</string>
 </resources>
