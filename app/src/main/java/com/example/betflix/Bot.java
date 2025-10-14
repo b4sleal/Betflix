@@ -1,6 +1,12 @@
 package com.example.betflix;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Button;
+import android.widget.ImageButton;
+import androidx.core.graphics.Insets;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.navigation.NavController;
@@ -18,17 +24,40 @@ public class Bot extends AppCompatActivity {
         super.onCreate(savedInstanceState);
 
         binding = ActivityBotBinding.inflate(getLayoutInflater());
-        setContentView(binding.getRoot());
+        setContentView(R.layout.activity_bot);
 
-        BottomNavigationView navView = findViewById(R.id.nav_view);
-        // Passing each menu ID as a set of Ids because each
-        // menu should be considered as top level destinations.
-        AppBarConfiguration appBarConfiguration = new AppBarConfiguration.Builder(
-                R.id.navigation_home, R.id.navigation_dashboard, R.id.navigation_notifications)
-                .build();
-        NavController navController = Navigation.findNavController(this, R.id.nav_host_fragment_activity_bot);
-        NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
-        NavigationUI.setupWithNavController(binding.navView, navController);
+        // slots
+        ImageButton slots = findViewById(R.id.slots_button);
+        slots.setOnClickListener(view -> {
+            Intent intent = new Intent(Bot.this, SlotsActivity.class);
+            startActivity(intent);
+        });
+
+        //  roulette
+        ImageButton roulette = findViewById(R.id.roulette_button);
+        roulette.setOnClickListener(view -> {
+            Intent intent = new Intent(Bot.this, RouletteActivity.class);
+            startActivity(intent);
+        });
+
+        //  poker
+        ImageButton poker = findViewById(R.id.poker_button);
+        poker.setOnClickListener(view -> {
+           Intent intent = new Intent(Bot.this, PokerActivity.class);
+           startActivity(intent);
+        });
+
+        //  blackjack
+        ImageButton blackjack = findViewById(R.id.blackjack_button);
+        blackjack.setOnClickListener(view -> {
+            Intent intent = new Intent(Bot.this, BlackjackActivity.class);
+            startActivity(intent);
+        });
+
+        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.container), (v, insets) -> {
+            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            return insets;
+    });
     }
-
 }

@@ -11,6 +11,7 @@ import com.example.betflix.R;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+
 public class SlotsScroller extends FrameLayout{
     private static int ANIMATION_DURATION = 150;
     ImageView currentImage, nextImage;
