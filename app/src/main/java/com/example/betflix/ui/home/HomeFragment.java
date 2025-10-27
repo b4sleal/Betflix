@@ -46,6 +46,7 @@ public class HomeFragment extends Fragment {
                 Navigation.findNavController(v).navigate(R.id.navigation_slots)
         );
 
+
 //        final TextView textView = binding.textNotifications;
 //        homeViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
 
