@@ -14,7 +14,7 @@
         <activity
                 android:name=".MainActivity"
                 android:exported="true"
-                android:label="@string/title_activity_bot">
+                android:label="@string/title_home">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
