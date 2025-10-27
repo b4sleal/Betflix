@@ -12,6 +12,12 @@
             tools:layout="@layout/fragment_home"/>
 
     <fragment
+        android:id="@+id/navigation_games"
+        android:name="com.example.betflix.ui.games.GamesFragment"
+        android:label="@string/title_games"
+        tools:layout="@layout/fragment_games"/>
+
+    <fragment
             android:id="@+id/navigation_dashboard"
             android:name="com.example.betflix.ui.dashboard.DashboardFragment"
             android:label="@string/title_dashboard"
@@ -22,4 +28,28 @@
             android:name="com.example.betflix.ui.notifications.NotificationsFragment"
             android:label="@string/title_profile"
             tools:layout="@layout/fragment_notifications"/>
+
+
+    <!--    Games   -->
+    <fragment
+            android:id="@+id/navigation_roulette"
+            android:name="com.example.betflix.games.Roulette.RouletteFragment"
+            android:label="Roulette"
+            tools:layout="@layout/fragment_roulette" />
+    <fragment
+            android:id="@+id/navigation_poker"
+            android:name="com.example.betflix.games.Poker.PokerFragment"
+            android:label="Poker"
+            tools:layout="@layout/fragment_poker" />
+    <fragment
+            android:id="@+id/navigation_black_jack"
+            android:name="com.example.betflix.games.BlackJack.BlackJackFragment"
+            android:label="Blackjack"
+            tools:layout="@layout/fragment_black_jack" />
+    <fragment
+            android:id="@+id/navigation_slots"
+            android:name="com.example.betflix.games.Slots.SlotsFragment"
+            android:label="Slots"
+            tools:layout="@layout/fragment_slots" />
+
 </navigation>
