@@ -2,4 +2,10 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="white_chip">#FFFFFF</color>
+    <color name="red_chip">#FF0000</color>
+    <color name="blue_chip">#0000FF</color>
+    <color name="green_chip">#008000</color>
+    <color name="black_chip">#000000</color>
+    <color name="roul_neutral">#016D29</color>
 </resources>

@@ -6,4 +6,28 @@
     </style>
 
     <style name="Theme.Betflix" parent="Base.Theme.Betflix"/>
+
+    <!-- Roulette Styles Below -->
+    <style name="RouletteButtonStyleGreen" parent="RouletteButtonStyle">
+        <item name="backgroundTint">#016D29</item>
+        <item name="android:backgroundTint">@null</item>
+    </style>
+    <style name="RouletteButtonStyleRed" parent="RouletteButtonStyle">
+        <item name="backgroundTint">#E0080B</item>
+        <item name="android:backgroundTint">@null</item>
+    </style>
+    <style name="RouletteButtonStyleBlack" parent="RouletteButtonStyle">
+        <item name="backgroundTint">#000000</item>
+        <item name="android:backgroundTint">@null</item>
+    </style>
+    <style name="RouletteButtonStyleNeutral" parent="RouletteButtonStyle">
+        <item name="backgroundTint">#01431E</item>
+        <item name="android:backgroundTint">@null</item>
+    </style>
+    <style name="RouletteButtonStyle" parent="Widget.MaterialComponents.Button">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+    <!-- End of Roulette Styles -->
 </resources>

@@ -45,6 +45,30 @@
     <string name="poker">Poker</string>
     <string name="blackjack">Blackjack</string>
     <string name="spin_text">SPIN</string>
+    <string name="roul_invalid_bet">Invalid Bet!</string>
+    <string name="roul_clear_bet">Clear Bet</string>
+    <string name="roul_bet_amount">Bet Amount</string>
+    <string name="roul_score_placeholder">Avail: 1000</string>
+    <string name="roul_hundred">$100</string>
+    <string name="roul_twentyfive">$25</string>
+    <string name="roul_ten">$10</string>
+    <string name="roul_five">$5</string>
+    <string name="roul_one">$1</string>
+    <string name="roul_pointer">Roulette Pointer</string>
+    <string name="roul_wheel">Roulette Wheel</string>
+    <string name="roul_betstatus">Bet Status</string>
+    <string name="roul_activebet">Your Selection</string>
+    <string name="roul_roll_placeholder">Roll Result</string>
+    <string name="roul_odd">Odd</string>
+    <string name="roul_black">Black</string>
+    <string name="roul_red">Red</string>
+    <string name="roul_even">Even</string>
+    <string name="roul_firsttwelve">1st 12</string>
+    <string name="roul_secondtwelve">2nd 12</string>
+    <string name="roul_thirdtwelve">3rd 12</string>
+
+
+
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="large_text">
