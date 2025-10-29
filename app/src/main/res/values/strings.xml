@@ -45,6 +45,11 @@
     <string name="poker">Poker</string>
     <string name="blackjack">Blackjack</string>
     <string name="spin_text">SPIN</string>
+    <!-- BlackJack Game Strings -->
+    <string name="hit">Hit</string>
+    <string name="stand">Stand</string>
+    <string name="double_down">Double</string>
+    <string name="deal">Deal</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="large_text">
