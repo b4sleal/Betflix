@@ -9,6 +9,7 @@
     <androidx.fragment.app.FragmentContainerView
         android:id="@+id/nav_host_fragment_activity_bot"
         android:name="androidx.navigation.fragment.NavHostFragment"
+        android:background="#151d2d"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
@@ -19,7 +20,10 @@
         android:id="@+id/nav_view"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?android:attr/windowBackground"
+        android:background="#151d2d"
+        app:itemTextColor="#FFFFFF"
+        app:itemIconTint="#FFFFFF"
+        app:itemActiveIndicatorStyle="@android:color/white"
         app:menu="@menu/bottom_nav_menu" />
 
 </LinearLayout>

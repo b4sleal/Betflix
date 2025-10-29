@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="80dp"
+    android:layout_height="match_parent"
+    android:id="@+id/badge_home"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:paddingLeft="10dp"
+    android:paddingRight="10dp"
+    android:gravity="center|top"
+    android:layout_weight="1"
+    android:orientation="vertical">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/badge_card"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:cardCornerRadius="100dp"
+        android:layout_marginBottom="3dp"
+        app:strokeColor="#ffac00"
+        android:gravity="center">
+
+        <ImageView
+            android:id="@+id/badge_icon"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:background="#ffac00"
+            android:padding="8dp"
+            android:src="@drawable/star"
+            app:tint="#FFFFFF" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:id="@+id/badge_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Getting Started"
+        android:gravity="center"
+        android:textColor="#ffac00"
+        android:textSize="11sp" />
+</LinearLayout>

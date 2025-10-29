@@ -25,6 +25,27 @@ public class GamesFragment extends Fragment {
         binding = FragmentGamesBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
+        ImageButton roulette = root.findViewById(R.id.roulette_button);
+        roulette.setOnClickListener(v ->
+                Navigation.findNavController(v).navigate(R.id.navigation_roulette)
+        );
+
+        ImageButton poker = root.findViewById(R.id.poker_button);
+        poker.setOnClickListener(v ->
+                Navigation.findNavController(v).navigate(R.id.navigation_poker)
+        );
+
+        ImageButton blackjack = root.findViewById(R.id.blackjack_button);
+        blackjack.setOnClickListener(v ->
+                Navigation.findNavController(v).navigate(R.id.navigation_black_jack)
+        );
+
+
+        ImageButton slots = root.findViewById(R.id.slots_button);
+        slots.setOnClickListener(v ->
+                Navigation.findNavController(v).navigate(R.id.navigation_slots)
+        );
+
 //        final TextView textView = binding.textNotifications;
 //        gamesViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
 
