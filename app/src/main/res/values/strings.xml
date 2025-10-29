@@ -45,6 +45,12 @@
     <string name="poker">Poker</string>
     <string name="blackjack">Blackjack</string>
     <string name="spin_text">SPIN</string>
+    <!-- BlackJack Game Strings -->
+    <string name="hit">Hit</string>
+    <string name="stand">Stand</string>
+    <string name="double_down">Double</string>
+    <string name="deal">Deal</string>
+    <!-- Roulette Game Strings -->
     <string name="roul_invalid_bet">Invalid Bet!</string>
     <string name="roul_clear_bet">Clear Bet</string>
     <string name="roul_bet_amount">Bet Amount</string>

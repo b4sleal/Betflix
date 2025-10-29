@@ -1,5 +1,9 @@
 package com.example.betflix.games.Slots.SlotsViewScroller;
 
 public class Util {
-    public static int BAR = 0, SEVEN = 1, ORANGE = 2, LEMON = 3, TRIPLE = 4, WATERMELON = 5;
+    public static final int SEVEN      = 0;
+    public static final int ORANGE     = 1;
+    public static final int LEMON      = 2;
+    public static final int TRIPLE     = 3;
+    public static final int WATERMELON = 4;
 }

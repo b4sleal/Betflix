@@ -1,14 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
-             xmlns:tools="http://schemas.android.com/tools"
-             android:layout_width="match_parent"
-             android:layout_height="match_parent"
-             tools:context=".games.Slots.SlotsFragment">
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/werewolf_bg"
+    tools:context=".games.Slots.SlotsViewScroller.SlotsFragment">
 
-    <!-- TODO: Update blank fragment layout -->
     <TextView
+        android:id="@+id/txt_score"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentTop="true"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="16dp"
+        android:padding="12dp"
+        android:text="1000"
+        android:background="@drawable/bg_text"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="@android:color/white" />
+
+    <FrameLayout
+        android:id="@+id/frame"
+        android:layout_width="364dp"
+        android:layout_height="203dp"
+        android:layout_centerInParent="true"
+        android:background="@drawable/img"
+        android:padding="12dp">
+
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:text="@string/hello_blank_fragment"/>
+            android:orientation="horizontal"
+            android:gravity="center"
+            android:baselineAligned="false">
 
-</FrameLayout>
+            <com.example.betflix.games.Slots.SlotsViewScroller.SlotsScroller
+                android:id="@+id/slot1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="12dp" />
+
+            <com.example.betflix.games.Slots.SlotsViewScroller.SlotsScroller
+                android:id="@+id/slot2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="12dp" />
+
+            <com.example.betflix.games.Slots.SlotsViewScroller.SlotsScroller
+                android:id="@+id/slot3"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <Button
+        android:id="@+id/slotsButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Spin"
+        android:layout_centerHorizontal="true"
+        android:layout_below="@id/frame"
+        android:layout_marginTop="16dp"/>
+
+</RelativeLayout>

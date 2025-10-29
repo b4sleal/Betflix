@@ -2,6 +2,7 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="casino_green">#0E7A3E</color>
     <color name="white_chip">#FFFFFF</color>
     <color name="red_chip">#FF0000</color>
     <color name="blue_chip">#0000FF</color>
