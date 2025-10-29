@@ -145,12 +145,12 @@ public class RouletteFragment extends Fragment {
                         }
                         roll.setText(text);
                         Boolean status = winning_status(bet_choice, landedon[0], landedon[1]);
+                        Common.SCORE -= bet;
                         if (status) {
                             Common.SCORE += (bet * winnings(bet_choice));
                             text = "Won " + (bet * winnings(bet_choice));
                         }
                         else {
-                            Common.SCORE -= bet;
                             text = "Lost " + bet;
                         }
                         bet_status.setText(text);
