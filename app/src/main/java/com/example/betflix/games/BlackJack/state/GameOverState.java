@@ -26,25 +26,28 @@ public class GameOverState extends GameState {
         engine.updateMessage(message);
         engine.enableActions(false);
         
-        // FIX: Bet was already deducted in DealingState
-        // Now we ADD back winnings (bet was already taken)
+        // SCORE SETTLEMENT LOGIC:
+        // - Initial bet was ALREADY deducted in DealingState when dealing started
+        // - If player doubled, the extra bet was ALREADY deducted in PlayerTurnState
+        // - Now we only ADD back winnings based on the outcome
+        
         int betAmount = engine.getCurrentBet();
         
         if (isPush) {
-            // Push - return the bet (add it back)
-            Common.SCORE += betAmount;
+            // Push - return the entire bet (player gets their money back)
+            engine.addToScore(betAmount);
         } else if (playerWon) {
             if (message.contains("Blackjack")) {
                 // Blackjack pays 3:2 - return bet + win 1.5x
-                Common.SCORE += betAmount + (int)(betAmount * 1.5);
+                // Player gets back: bet + (bet * 1.5) = bet * 2.5
+                engine.addToScore(betAmount + (int)(betAmount * 1.5));
             } else {
                 // Regular win pays 1:1 - return bet + win equal amount
-                Common.SCORE += betAmount * 2;
+                // Player gets back: bet + bet = bet * 2
+                engine.addToScore(betAmount * 2);
             }
         }
         // If player lost: bet was already deducted, no change needed
-        
-        engine.updateScoreDisplay();
         
         // Enable new round after delay
         engine.postDelayed(() -> {

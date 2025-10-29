@@ -14,6 +14,7 @@ import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 import com.example.betflix.R;
 import com.example.betflix.databinding.FragmentHomeBinding;
+import com.example.betflix.games.Common;
 import com.google.android.material.card.MaterialCardView;
 
 import java.util.Arrays;
@@ -24,6 +25,7 @@ public class HomeFragment extends Fragment {
     private FragmentHomeBinding binding;
     private LinearLayout gamesContainer;
     private LinearLayout badgesContainer;
+    private TextView balanceAmount;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
@@ -32,6 +34,10 @@ public class HomeFragment extends Fragment {
 
         binding = FragmentHomeBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
+        
+        // Initialize balance TextView
+        balanceAmount = root.findViewById(R.id.balanceAmount);
+        updateBalance();
 
         addGames(root, inflater);
         addBadges(root, inflater);
@@ -40,6 +46,22 @@ public class HomeFragment extends Fragment {
 //        homeViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
 
         return root;
+    }
+    
+    @Override
+    public void onResume() {
+        super.onResume();
+        // Update balance every time user returns to home (e.g., after playing BlackJack)
+        updateBalance();
+    }
+    
+    /**
+     * Update balance display from Common.SCORE
+     */
+    private void updateBalance() {
+        if (balanceAmount != null) {
+            balanceAmount.setText("$" + Common.SCORE + ".00");
+        }
     }
 
     @Override

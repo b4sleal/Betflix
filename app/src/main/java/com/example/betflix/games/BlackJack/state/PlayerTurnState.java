@@ -49,7 +49,15 @@ public class PlayerTurnState extends GameState {
         // Double the bet and deal one card, then stand
         if (engine.getPlayerHand().getCardCount() == 2 && 
             engine.canDouble()) {
-            engine.doubleBet();
+            // CRITICAL FIX: Deduct the additional bet amount when doubling
+            // Original bet was already deducted in DealingState
+            // Now we deduct the matching amount to complete the double
+            int originalBet = engine.getCurrentBet();
+            engine.doubleBet(); // This doubles currentBet from X to 2X
+            
+            // Deduct the additional bet (the second half of the doubled bet)
+            engine.deductFromScore(originalBet);
+            
             Card card = engine.dealCardToPlayer(true);
             engine.getListener().onCardDealt(card, true, true, 0);
             

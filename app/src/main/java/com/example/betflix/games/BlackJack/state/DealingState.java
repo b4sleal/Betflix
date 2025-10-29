@@ -14,9 +14,9 @@ public class DealingState extends GameState {
         engine.clearHands();
         engine.updateMessage("Dealing...");
         
-        // FIX: Deduct bet from player's bankroll when dealing starts
-        Common.SCORE -= engine.getCurrentBet();
-        engine.updateScoreDisplay();
+        // CRITICAL: Deduct bet from player's bankroll when dealing starts
+        // This is the ONLY place the initial bet is deducted
+        engine.deductFromScore(engine.getCurrentBet());
         
         // Deal initial 2 cards to player, 2 to dealer
         // Player: face up, face up

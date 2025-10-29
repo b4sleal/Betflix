@@ -151,6 +151,37 @@ public class GameEngine {
         return Common.SCORE >= currentBet;
     }
     
+    /**
+     * Deduct amount from player's bankroll with validation
+     * @param amount Amount to deduct
+     * @return true if deduction was successful
+     */
+    public boolean deductFromScore(int amount) {
+        if (Common.SCORE >= amount) {
+            Common.SCORE -= amount;
+            updateScoreDisplay();
+            return true;
+        }
+        return false;
+    }
+    
+    /**
+     * Add amount to player's bankroll
+     * @param amount Amount to add
+     */
+    public void addToScore(int amount) {
+        Common.SCORE += amount;
+        updateScoreDisplay();
+    }
+    
+    /**
+     * Get current player bankroll
+     * @return Current score
+     */
+    public int getCurrentScore() {
+        return Common.SCORE;
+    }
+    
     public void resetBet() {
         currentBet = 0;
     }

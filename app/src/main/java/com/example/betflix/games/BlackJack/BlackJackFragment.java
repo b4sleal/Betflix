@@ -402,6 +402,15 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
     }
     
     @Override
+    public void onResume() {
+        super.onResume();
+        // Refresh score display when returning to fragment
+        if (tvCurrentScore != null) {
+            tvCurrentScore.setText("Score: $" + Common.SCORE);
+        }
+    }
+    
+    @Override
     public void onSaveInstanceState(@NonNull Bundle outState) {
         super.onSaveInstanceState(outState);
         
