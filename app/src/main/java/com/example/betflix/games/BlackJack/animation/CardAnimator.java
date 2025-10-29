@@ -22,8 +22,7 @@ public class CardAnimator {
     // Animation durations
     private static final int DEAL_DURATION = 400;
     private static final int FLIP_DURATION = 500;
-    private static final int WIN_PULSE_DURATION = 600;
-    private static final int LOSE_FADE_DURATION = 400;    
+    
     // Interpolators for realistic motion
     private static final PathInterpolator DEAL_CURVE = new PathInterpolator(0.42f, 0f, 0.58f, 1f);
     private static final OvershootInterpolator BOUNCE = new OvershootInterpolator(1.2f);
@@ -78,7 +77,8 @@ public class CardAnimator {
         });
         
         dealSet.start();
-    }    
+    }
+    
     /**
      * 3D card flip animation using Camera for true perspective
      * Flips card around Y-axis with scale effect for depth
@@ -132,78 +132,5 @@ public class CardAnimator {
         });
         
         flipAnimator.start();
-    }    
-    /**
-     * Win animation - cards pulse with scale and glow effect
-     */
-    public static void animateWin(CardView card, AnimationListener listener) {
-        card.setLayerType(View.LAYER_TYPE_HARDWARE, null);
-        
-        ObjectAnimator scaleX = ObjectAnimator.ofFloat(card, "scaleX", 1f, 1.15f, 1f);
-        ObjectAnimator scaleY = ObjectAnimator.ofFloat(card, "scaleY", 1f, 1.15f, 1f);
-        ObjectAnimator elevation = ObjectAnimator.ofFloat(card, "elevation", 0f, 8f, 0f);
-        
-        scaleX.setInterpolator(SMOOTH);
-        scaleY.setInterpolator(SMOOTH);
-        elevation.setInterpolator(SMOOTH);
-        
-        AnimatorSet winSet = new AnimatorSet();
-        winSet.playTogether(scaleX, scaleY, elevation);
-        winSet.setDuration(WIN_PULSE_DURATION);
-        
-        winSet.addListener(new AnimatorListenerAdapter() {
-            @Override
-            public void onAnimationEnd(Animator animation) {
-                card.setLayerType(View.LAYER_TYPE_NONE, null);
-                if (listener != null) {
-                    listener.onAnimationComplete();
-                }
-            }
-        });
-        
-        winSet.start();
-    }    
-    /**
-     * Loss animation - cards fade to gray and shrink
-     */
-    public static void animateLoss(CardView card, AnimationListener listener) {
-        card.setLayerType(View.LAYER_TYPE_HARDWARE, null);
-        
-        ObjectAnimator scaleX = ObjectAnimator.ofFloat(card, "scaleX", 1f, 0.9f);
-        ObjectAnimator scaleY = ObjectAnimator.ofFloat(card, "scaleY", 1f, 0.9f);
-        ObjectAnimator alpha = ObjectAnimator.ofFloat(card, "alpha", 1f, 0.6f);
-        
-        scaleX.setInterpolator(SMOOTH);
-        scaleY.setInterpolator(SMOOTH);
-        alpha.setInterpolator(SMOOTH);
-        
-        AnimatorSet lossSet = new AnimatorSet();
-        lossSet.playTogether(scaleX, scaleY, alpha);
-        lossSet.setDuration(LOSE_FADE_DURATION);
-        
-        lossSet.addListener(new AnimatorListenerAdapter() {
-            @Override
-            public void onAnimationEnd(Animator animation) {
-                card.setLayerType(View.LAYER_TYPE_NONE, null);
-                if (listener != null) {
-                    listener.onAnimationComplete();
-                }
-            }
-        });
-        
-        lossSet.start();
-    }
-    
-    /**
-     * Cancel all animations on a card view
-     */
-    public static void cancelAnimations(CardView card) {
-        card.animate().cancel();
-        card.setLayerType(View.LAYER_TYPE_NONE, null);
-        card.setAnimationMatrix(null);
-        card.setScaleX(1f);
-        card.setScaleY(1f);
-        card.setAlpha(1f);
-        card.setRotation(0f);
     }
 }

@@ -79,12 +79,8 @@ public class CardView extends View {
             return;
         }
         
-        // Convert card to resource name format (e.g., "hearts_ace", "clubs_10")
-        String suit = card.getSuit().name().toLowerCase();
-        String rank = card.getRank().getDisplayName().toLowerCase();
-        
-        // Build resource name
-        String resourceName = suit + "_" + rank;
+        // Use Card's built-in resource name method
+        String resourceName = card.getResourceName();
         
         // Get resource ID
         int resId = getContext().getResources().getIdentifier(
@@ -94,6 +90,7 @@ public class CardView extends View {
         if (resId != 0) {
             cardFaceBitmap = BitmapFactory.decodeResource(getContext().getResources(), resId);
         } else {
+            // Log error if resource not found for debugging
             cardFaceBitmap = null;
         }
     }

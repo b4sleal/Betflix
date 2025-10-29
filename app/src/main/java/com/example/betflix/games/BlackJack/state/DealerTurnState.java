@@ -26,7 +26,7 @@ public class DealerTurnState extends GameState {
         // Dealer hits on 16 or less
         if (dealerValue < 17) {
             Card card = engine.dealCardToDealer(true);
-            engine.animateCardDeal(card, false, 0);
+            engine.getListener().onCardDealt(card, false, true, 0);
             
             // Continue after animation
             engine.postDelayed(() -> playDealerHand(engine), 800);

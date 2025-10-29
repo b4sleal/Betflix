@@ -38,9 +38,18 @@ public class Card implements Serializable {
         return rank.getDisplayName() + " of " + suit.getDisplayName();
     }
 
-    // Get resource name for card image (e.g., "hearts_ace", "diamonds_10")
+    // Get resource name for card image (e.g., "hearts_ace", "diamonds_2")
     public String getResourceName() {
-        return suit.name().toLowerCase() + "_" + 
-               rank.getDisplayName().toLowerCase();
+        String suitName = suit.name().toLowerCase();
+        String rankName;
+        
+        // Number cards use digits (2, 3, 4...), face cards use names (ace, jack, queen, king)
+        if (rank == Rank.ACE || rank == Rank.JACK || rank == Rank.QUEEN || rank == Rank.KING) {
+            rankName = rank.name().toLowerCase();
+        } else {
+            rankName = rank.getDisplayName(); // Use display name for numbers (2, 3, 4...)
+        }
+        
+        return suitName + "_" + rankName;
     }
 }

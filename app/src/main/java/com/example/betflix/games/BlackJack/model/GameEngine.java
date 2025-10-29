@@ -56,6 +56,10 @@ public class GameEngine {
         return currentState;
     }
     
+    public GameEngineListener getListener() {
+        return listener;
+    }
+    
     // Hand management
     public Hand getPlayerHand() {
         return playerHand;
@@ -120,10 +124,6 @@ public class GameEngine {
         Card card = deckManager.dealCard();
         dealerHand.addCard(card);
         return card;
-    }
-    
-    public void animateCardDeal(Card card, boolean isPlayer, int delay) {
-        listener.onCardDealt(card, isPlayer, true, delay);
     }
     
     public void flipDealerHoleCard() {

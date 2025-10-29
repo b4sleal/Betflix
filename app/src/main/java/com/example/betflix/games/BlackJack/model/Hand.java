@@ -62,21 +62,6 @@ public class Hand implements Serializable {
         return cards.size() == 2 && calculateValue() == 21;
     }
 
-    public boolean isSoft() {
-        // A soft hand contains an Ace counted as 11
-        int value = 0;
-        boolean hasAce = false;
-
-        for (Card card : cards) {
-            if (card.isAce()) {
-                hasAce = true;
-            }
-            value += card.getValue();
-        }
-
-        return hasAce && (value + 10) <= 21;
-    }
-
     public int[] getCardIds() {
         int[] ids = new int[cards.size()];
         for (int i = 0; i < cards.size(); i++) {

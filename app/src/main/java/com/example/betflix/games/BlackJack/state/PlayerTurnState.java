@@ -22,12 +22,16 @@ public class PlayerTurnState extends GameState {
     @Override
     public void onPlayerHit(GameEngine engine) {
         Card card = engine.dealCardToPlayer(true);
-        engine.animateCardDeal(card, true, 0);
+        engine.getListener().onCardDealt(card, true, true, 0);
         
         // Check for bust after animation
         engine.postDelayed(() -> {
             if (engine.getPlayerHand().isBusted()) {
-                engine.setState(new GameOverState(false, "Bust! You lose."));
+                // Flip dealer's hole card before showing loss
+                engine.flipDealerHoleCard();
+                engine.postDelayed(() -> {
+                    engine.setState(new GameOverState(false, "Bust! You lose."));
+                }, 500);
             } else if (engine.getPlayerHand().calculateValue() == 21) {
                 // Auto-stand on 21
                 engine.setState(new DealerTurnState());
@@ -47,11 +51,15 @@ public class PlayerTurnState extends GameState {
             engine.canDouble()) {
             engine.doubleBet();
             Card card = engine.dealCardToPlayer(true);
-            engine.animateCardDeal(card, true, 0);
+            engine.getListener().onCardDealt(card, true, true, 0);
             
             engine.postDelayed(() -> {
                 if (engine.getPlayerHand().isBusted()) {
-                    engine.setState(new GameOverState(false, "Bust! You lose."));
+                    // Flip dealer's hole card before showing loss
+                    engine.flipDealerHoleCard();
+                    engine.postDelayed(() -> {
+                        engine.setState(new GameOverState(false, "Bust! You lose."));
+                    }, 500);
                 } else {
                     engine.setState(new DealerTurnState());
                 }

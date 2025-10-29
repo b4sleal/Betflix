@@ -52,18 +52,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tv_current_score" />
 
-    <TextView
-        android:id="@+id/tv_dealer_score"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
-        android:text="Dealer: 0"
-        android:textColor="#FFD700"
-        android:textSize="16sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tv_dealer_label" />
-
     <FrameLayout
         android:id="@+id/dealer_cards_container"
         android:layout_width="0dp"
@@ -71,7 +59,7 @@
         android:layout_marginTop="16dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tv_dealer_score" />
+        app:layout_constraintTop_toBottomOf="@id/tv_dealer_label" />
 
     <!-- Message Display (Center) -->
     <TextView
@@ -99,31 +87,41 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tv_message" />
 
-    <!-- Betting Section -->
+    <!-- Betting Area Container -->
     <LinearLayout
-        android:id="@+id/chip_selector"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginEnd="16dp"
-        android:layout_marginBottom="8dp"
-        android:orientation="horizontal"
-        app:layout_constraintBottom_toTopOf="@id/tv_current_bet"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <TextView
-        android:id="@+id/tv_current_bet"
+        android:id="@+id/betting_area"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
-        android:text="Bet: $100"
-        android:textColor="#FFD700"
-        android:textSize="18sp"
-        android:textStyle="bold"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:layout_marginBottom="16dp"
+        android:orientation="vertical"
+        android:padding="12dp"
+        app:layout_constraintBottom_toTopOf="@id/action_buttons"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintBottom_toTopOf="@id/action_buttons" />
+        app:layout_constraintStart_toStartOf="parent">
+        
+        <!-- Chip Selector -->
+        <LinearLayout
+            android:id="@+id/chip_selector"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginBottom="8dp"
+            android:orientation="horizontal"
+            android:gravity="center" />
+        
+        <!-- Current Bet Display -->
+        <TextView
+            android:id="@+id/tv_current_bet"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="Bet: $100"
+            android:textColor="#FFD700"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
     <!-- Action Buttons -->
     <LinearLayout

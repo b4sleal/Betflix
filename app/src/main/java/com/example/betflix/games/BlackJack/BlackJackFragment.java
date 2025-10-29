@@ -3,11 +3,13 @@ package com.example.betflix.games.BlackJack;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.os.Bundle;
+import android.util.DisplayMetrics;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.FrameLayout;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -36,7 +38,6 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
 
     // UI Components
     private TextView tvMessage;
-    private TextView tvDealerScore;
     private TextView tvCurrentScore;
     private TextView tvCurrentBet;
     private FrameLayout playerCardsContainer;
@@ -66,10 +67,7 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
     private int selectedBet = 0;
     
     // State persistence keys
-    private static final String KEY_PLAYER_CARDS = "player_cards";
-    private static final String KEY_DEALER_CARDS = "dealer_cards";
     private static final String KEY_CURRENT_BET = "current_bet";
-    private static final String KEY_GAME_STATE = "game_state";
     private static final String KEY_SELECTED_BET = "selected_bet";
 
     public BlackJackFragment() {
@@ -115,7 +113,6 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
     private void initializeViews(View root) {
         // Text views
         tvMessage = root.findViewById(R.id.tv_message);
-        tvDealerScore = root.findViewById(R.id.tv_dealer_score);
         tvCurrentScore = root.findViewById(R.id.tv_current_score);
         tvCurrentBet = root.findViewById(R.id.tv_current_bet);
         
@@ -139,27 +136,98 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
     }
 
     private void setupChipSelector() {
-        for (int chipValue : chipValues) {
-            Button chipButton = new Button(requireContext());
-            chipButton.setText("$" + chipValue);
-            chipButton.setOnClickListener(v -> {
+        int[] chipDrawables = {
+            R.drawable.chip_selector_10,
+            R.drawable.chip_selector_25,
+            R.drawable.chip_selector_50,
+            R.drawable.chip_selector_100,
+            R.drawable.chip_selector_500
+        };
+        
+        // Calculate dynamic chip size based on screen width
+        DisplayMetrics metrics = getResources().getDisplayMetrics();
+        int screenWidth = metrics.widthPixels;
+        int totalHorizontalMargin = (int) (16 * metrics.density); // Total margins for container
+        int chipMargin = (int) (6 * metrics.density); // Margin per chip
+        int availableWidth = screenWidth - totalHorizontalMargin;
+        int chipSize = Math.min(
+            (availableWidth - (chipMargin * chipValues.length * 2)) / chipValues.length,
+            (int) (80 * metrics.density) // Max size 80dp
+        );
+        
+        for (int i = 0; i < chipValues.length; i++) {
+            int chipValue = chipValues[i];
+            
+            // Create a FrameLayout container for the chip
+            FrameLayout chipContainer = new FrameLayout(requireContext());
+            chipContainer.setBackground(requireContext().getDrawable(chipDrawables[i]));
+            chipContainer.setClickable(true);
+            chipContainer.setFocusable(true);
+            
+            // Create LinearLayout to hold icon and text vertically
+            LinearLayout contentLayout = new LinearLayout(requireContext());
+            contentLayout.setOrientation(LinearLayout.VERTICAL);
+            contentLayout.setGravity(android.view.Gravity.CENTER);
+            
+            // Create dollar icon ImageView
+            android.widget.ImageView dollarIcon = new android.widget.ImageView(requireContext());
+            dollarIcon.setImageResource(R.drawable.ic_dollar_coin);
+            LinearLayout.LayoutParams iconParams = new LinearLayout.LayoutParams(
+                (int) (20 * metrics.density), 
+                (int) (20 * metrics.density)
+            );
+            iconParams.bottomMargin = (int) (2 * metrics.density);
+            dollarIcon.setLayoutParams(iconParams);
+            
+            // Create value TextView
+            TextView valueText = new TextView(requireContext());
+            valueText.setText(String.valueOf(chipValue));
+            valueText.setTextColor(0xFFFFFFFF);
+            // Scale text size based on chip value length
+            float textSize = chipValue >= 100 ? 10f : 12f;
+            valueText.setTextSize(textSize);
+            valueText.setTypeface(valueText.getTypeface(), android.graphics.Typeface.BOLD);
+            valueText.setGravity(android.view.Gravity.CENTER);
+            valueText.setSingleLine(true);
+            valueText.setMaxLines(1);
+            
+            // Add icon and text to content layout
+            contentLayout.addView(dollarIcon);
+            contentLayout.addView(valueText);
+            
+            // Add content to container
+            FrameLayout.LayoutParams contentParams = new FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                FrameLayout.LayoutParams.WRAP_CONTENT,
+                android.view.Gravity.CENTER
+            );
+            chipContainer.addView(contentLayout, contentParams);
+            
+            chipContainer.setOnClickListener(v -> {
                 // Add chip selection animation
-                ChipAnimator.animateChipSelection(chipButton);
+                ChipAnimator.animateChipSelection(chipContainer);
                 
                 if (Common.SCORE >= chipValue) {
                     selectedBet = chipValue;
                     tvCurrentBet.setText("Bet: $" + selectedBet);
+                    
+                    // Update selection state for all chips
+                    for (int j = 0; j < chipSelector.getChildCount(); j++) {
+                        chipSelector.getChildAt(j).setSelected(false);
+                    }
+                    chipContainer.setSelected(true);
                 } else {
                     Toast.makeText(requireContext(), "Insufficient funds", Toast.LENGTH_SHORT).show();
                 }
             });
             
+            // Make chips perfectly square for circular appearance
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(
-                0, ViewGroup.LayoutParams.WRAP_CONTENT, 1.0f
+                chipSize, chipSize
             );
-            params.setMargins(4, 4, 4, 4);
-            chipButton.setLayoutParams(params);
-            chipSelector.addView(chipButton);
+            params.setMargins(chipMargin, chipMargin, chipMargin, chipMargin);
+            chipContainer.setLayoutParams(params);
+            chipSelector.addView(chipContainer);
         }
     }
 
@@ -217,18 +285,17 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
             if (isPlayer) {
                 playerCardViews.add(cardView);
                 playerCardsContainer.addView(cardView);
-                layoutPlayerCards();
+                layoutCards(playerCardsContainer, playerCardViews);
             } else {
                 dealerCardViews.add(cardView);
                 if (!faceUp) {
                     dealerHoleCard = cardView; // Track hole card for flip
                 }
                 dealerCardsContainer.addView(cardView);
-                layoutDealerCards();
+                layoutCards(dealerCardsContainer, dealerCardViews);
             }
             
             animateCardAppearance(cardView);
-            updateScores();
         });
     }
 
@@ -239,7 +306,6 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
         playerCardViews.clear();
         dealerCardViews.clear();
         dealerHoleCard = null;
-        tvDealerScore.setText("Dealer: 0");
     }
 
     @Override
@@ -270,7 +336,6 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
         if (dealerHoleCard != null) {
             animationController.enqueueAnimation(() -> {
                 flipCard(dealerHoleCard, true);
-                updateScores();
             });
         }
     }
@@ -302,19 +367,12 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
             cardView.setY(0);
         }
     }
-    
-    private void layoutPlayerCards() {
-        layoutCards(playerCardsContainer, playerCardViews);
-    }
-
-    private void layoutDealerCards() {
-        layoutCards(dealerCardsContainer, dealerCardViews);
-    }
 
     private void animateCardAppearance(CardView cardView) {
-        // Get deck position (upper left corner of screen)
-        float deckX = 20f;
-        float deckY = 20f;
+        // Use right side of screen as starting point for card animation (deck position)
+        DisplayMetrics metrics = getResources().getDisplayMetrics();
+        float deckX = metrics.widthPixels; // Start from right edge
+        float deckY = (metrics.heightPixels / 2f) - (cardView.getHeight() / 2f);
         
         // Get target position (current cardView position)
         int[] location = new int[2];
@@ -323,7 +381,7 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
             float targetX = cardView.getX();
             float targetY = cardView.getY();
             
-            // Use enhanced card dealing animation
+            // Use enhanced card dealing animation from right side
             CardAnimator.animateDeal(cardView, deckX, deckY, targetX, targetY, 
                 () -> animationController.onAnimationComplete());
         });
@@ -333,16 +391,6 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
         // Use enhanced 3D flip animation
         CardAnimator.animateFlip(cardView, faceUp, 
             () -> animationController.onAnimationComplete());
-    }
-
-    private void updateScores() {
-        int playerValue = gameEngine.getPlayerHand().calculateValue();
-        
-        // Use GameEngine's method to get dealer visible value (respects hole card state)
-        boolean holeCardHidden = (dealerHoleCard != null && !dealerHoleCard.isFaceUp());
-        int dealerValue = gameEngine.getDealerVisibleValue(holeCardHidden);
-        
-        tvDealerScore.setText("Dealer: " + dealerValue);
     }
 
     @Override
@@ -359,18 +407,17 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
         
         // Save critical game state for restoration
         if (gameEngine != null) {
-            // Save player and dealer hands
-            outState.putIntArray(KEY_PLAYER_CARDS, gameEngine.getPlayerHand().getCardIds());
-            outState.putIntArray(KEY_DEALER_CARDS, gameEngine.getDealerHand().getCardIds());
-            
-            // Save bet (Common.SCORE is static global, no need to save)
+            // Save current bet and selected bet for UI
             outState.putInt(KEY_CURRENT_BET, gameEngine.getCurrentBet());
             outState.putInt(KEY_SELECTED_BET, selectedBet);
             
-            // Save game state name
-            if (gameEngine.getCurrentState() != null) {
-                outState.putString(KEY_GAME_STATE, gameEngine.getCurrentState().getStateName());
-            }
+            // TODO: Full state restoration requires reconstructing Card objects from IDs
+            // Currently, hands are cleared on fragment recreation. To implement:
+            // 1. Save card IDs: gameEngine.getPlayerHand().getCardIds()
+            // 2. Save dealer card IDs and face-up states
+            // 3. Save current GameState name
+            // 4. In restoreGameState(): reconstruct Hand objects from saved IDs
+            // 5. Restore appropriate GameState based on saved state name
         }
     }
     
@@ -378,27 +425,19 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
         // Display current global score
         tvCurrentScore.setText("Score: $" + Common.SCORE);
         
-        // Restore selected bet
+        // Restore selected bet and current bet
         selectedBet = savedState.getInt(KEY_SELECTED_BET, 0);
         if (selectedBet > 0) {
             tvCurrentBet.setText("Bet: $" + selectedBet);
         }
         
-        // Restore hands and game state
-        int[] playerCardIds = savedState.getIntArray(KEY_PLAYER_CARDS);
-        int[] dealerCardIds = savedState.getIntArray(KEY_DEALER_CARDS);
-        String gameStateName = savedState.getString(KEY_GAME_STATE);
-        
-        // Only restore if we have card data (game was in progress)
-        if (playerCardIds != null && playerCardIds.length > 0) {
-            int savedBet = savedState.getInt(KEY_CURRENT_BET, 0);
-            gameEngine.setBet(savedBet);
-            
-            // Note: Full state restoration would require recreating cards from IDs
-            // For now, we've saved the critical data. A complete implementation
-            // would reconstruct the Hand objects and set the appropriate GameState
-            // This is a foundation for full state persistence
+        int currentBet = savedState.getInt(KEY_CURRENT_BET, 0);
+        if (currentBet > 0) {
+            gameEngine.setBet(currentBet);
         }
+        
+        // TODO: Restore game state when full persistence is implemented
+        // For now, user returns to betting state on fragment recreation
     }
 
     @Override
