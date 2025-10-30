@@ -1,12 +1,17 @@
 package com.example.betflix;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.widget.Toast;
+import androidx.activity.OnBackPressedCallback;
 import androidx.navigation.fragment.NavHostFragment;
+import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.navigation.NavController;
 import androidx.navigation.ui.NavigationUI;
 import com.example.betflix.databinding.MainActivityBinding;
+import com.google.android.material.card.MaterialCardView;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -25,5 +30,29 @@ public class MainActivity extends AppCompatActivity {
         // Setup NavController
         BottomNavigationView navView = findViewById(R.id.nav_view);
         NavigationUI.setupWithNavController(navView, navController);
+
+        MaterialToolbar toolbar = findViewById(R.id.main_toolbar);
+        MaterialCardView registerCard = findViewById(R.id.register);
+        MaterialCardView loginCard = findViewById(R.id.login);
+
+        registerCard.setOnClickListener(v -> {
+            Toast.makeText(this, "Register clicked!", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(MainActivity.this, Register.class);
+            startActivity(intent);
+        });
+
+        loginCard.setOnClickListener(v -> {
+            Toast.makeText(this, "Register clicked!", Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(MainActivity.this, Login.class);
+            startActivity(intent);
+        });
+
+//        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+//            @Override
+//            public void handleOnBackPressed() {
+//                // If we can pop something from the stack (like going from Roulette -> Games), do it
+//
+//            }
+//        });
     }
 }

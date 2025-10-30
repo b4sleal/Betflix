@@ -36,6 +36,8 @@ public class GamesMenuFragment extends Fragment {
         slots.setOnClickListener(v ->
                 Navigation.findNavController(v).navigate(R.id.action_to_slots));
 
+
+
         return root;
     }
 }

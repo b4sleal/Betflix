@@ -12,10 +12,10 @@
             tools:layout="@layout/fragment_home"/>
 
     <fragment
-        android:id="@+id/navigation_games"
-        android:name="com.example.betflix.ui.games.GamesFragment"
-        android:label="@string/title_games"
-        tools:layout="@layout/fragment_games"/>
+            android:id="@+id/navigation_games"
+            android:name="com.example.betflix.ui.games.GamesFragment"
+            android:label="@string/title_games"
+            tools:layout="@layout/fragment_games"/>
 
     <fragment
             android:id="@+id/navigation_dashboard"

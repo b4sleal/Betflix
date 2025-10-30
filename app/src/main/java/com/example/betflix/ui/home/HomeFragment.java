@@ -18,6 +18,7 @@ import androidx.navigation.Navigation;
 import com.example.betflix.R;
 import com.example.betflix.databinding.FragmentHomeBinding;
 import com.example.betflix.games.Common;
+import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.card.MaterialCardView;
 
@@ -38,7 +39,7 @@ public class HomeFragment extends Fragment {
 
         binding = FragmentHomeBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
-        
+
         // Initialize balance TextView
         balanceAmount = root.findViewById(R.id.balanceAmount);
         updateBalance();
