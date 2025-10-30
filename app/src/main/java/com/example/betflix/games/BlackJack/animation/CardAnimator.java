@@ -133,4 +133,67 @@ public class CardAnimator {
         
         flipAnimator.start();
     }
+    
+    /**
+     * Animate card being cleared/removed from table
+     * Fades out and slides down simultaneously
+     */
+    public static void animateClear(View card, AnimationListener listener) {
+        card.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+        
+        ObjectAnimator fadeOut = ObjectAnimator.ofFloat(card, "alpha", 1f, 0f);
+        ObjectAnimator slideDown = ObjectAnimator.ofFloat(card, "translationY", 0f, 100f);
+        ObjectAnimator scaleX = ObjectAnimator.ofFloat(card, "scaleX", 1f, 0.8f);
+        ObjectAnimator scaleY = ObjectAnimator.ofFloat(card, "scaleY", 1f, 0.8f);
+        
+        fadeOut.setInterpolator(SMOOTH);
+        slideDown.setInterpolator(new AccelerateDecelerateInterpolator());
+        scaleX.setInterpolator(SMOOTH);
+        scaleY.setInterpolator(SMOOTH);
+        
+        AnimatorSet clearSet = new AnimatorSet();
+        clearSet.playTogether(fadeOut, slideDown, scaleX, scaleY);
+        clearSet.setDuration(300);
+        
+        clearSet.addListener(new AnimatorListenerAdapter() {
+            @Override
+            public void onAnimationEnd(Animator animation) {
+                card.setLayerType(View.LAYER_TYPE_NONE, null);
+                if (listener != null) {
+                    listener.onAnimationComplete();
+                }
+            }
+        });
+        
+        clearSet.start();
+    }
+    
+    /**
+     * Animate multiple cards being cleared with staggered delays
+     */
+    public static void animateClearMultiple(View[] cards, AnimationListener listener) {
+        if (cards == null || cards.length == 0) {
+            if (listener != null) {
+                listener.onAnimationComplete();
+            }
+            return;
+        }
+        
+        final int[] completedCount = {0};
+        final int totalCards = cards.length;
+        
+        for (int i = 0; i < cards.length; i++) {
+            final View card = cards[i];
+            final int delay = i * 50; // Stagger by 50ms
+            
+            card.postDelayed(() -> {
+                animateClear(card, () -> {
+                    completedCount[0]++;
+                    if (completedCount[0] == totalCards && listener != null) {
+                        listener.onAnimationComplete();
+                    }
+                });
+            }, delay);
+        }
+    }
 }

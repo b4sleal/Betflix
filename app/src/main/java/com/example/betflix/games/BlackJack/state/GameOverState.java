@@ -49,7 +49,12 @@ public class GameOverState extends GameState {
         }
         // If player lost: bet was already deducted, no change needed
         
-        // Enable new round after delay
+        // Clear cards after showing result for a moment, then enable new round
+        engine.postDelayed(() -> {
+            engine.clearHands(); // Clear cards from table
+            engine.updateMessage("Place your bet and tap Deal");
+        }, 1500);
+        
         engine.postDelayed(() -> {
             engine.setState(new BettingState());
         }, 2000);

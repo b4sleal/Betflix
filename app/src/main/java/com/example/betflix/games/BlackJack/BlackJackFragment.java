@@ -301,6 +301,29 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
 
     @Override
     public void onHandsCleared() {
+        // Collect all card views for animated clearing
+        List<View> allCards = new ArrayList<>();
+        allCards.addAll(playerCardViews);
+        allCards.addAll(dealerCardViews);
+        
+        if (allCards.isEmpty()) {
+            // No cards to clear, just reset
+            clearCardsImmediately();
+            return;
+        }
+        
+        // Animate cards being cleared
+        View[] cardArray = allCards.toArray(new View[0]);
+        CardAnimator.animateClearMultiple(cardArray, () -> {
+            // After animation completes, remove views from containers
+            clearCardsImmediately();
+        });
+    }
+    
+    /**
+     * Immediately clear cards without animation
+     */
+    private void clearCardsImmediately() {
         playerCardsContainer.removeAllViews();
         dealerCardsContainer.removeAllViews();
         playerCardViews.clear();
