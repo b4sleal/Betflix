@@ -2,18 +2,23 @@ package com.example.betflix.games.BlackJack.views;
 
 import android.content.Context;
 import android.graphics.Bitmap;
-import android.graphics.BitmapFactory;
 import android.graphics.Canvas;
 import android.graphics.Paint;
 import android.graphics.RectF;
+import android.graphics.drawable.Drawable;
 import android.util.AttributeSet;
 import android.view.View;
+import android.widget.ImageView;
 import androidx.annotation.Nullable;
+import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.engine.DiskCacheStrategy;
+import com.bumptech.glide.request.target.CustomTarget;
+import com.bumptech.glide.request.transition.Transition;
 import com.example.betflix.games.BlackJack.model.Card;
-import com.example.betflix.R;
+import com.example.betflix.games.BlackJack.utils.DeckOfCardsAPI;
 
 /**
- * Custom view for rendering playing cards using PNG images
+ * Custom view for rendering playing cards using images from Deck of Cards API
  * Supports face up/down display and flip animations
  */
 public class CardView extends View {
@@ -21,8 +26,7 @@ public class CardView extends View {
     private boolean faceUp;
     
     private Paint paint;
-    private Bitmap cardFaceBitmap;
-    private Bitmap cardBackBitmap;
+    private Bitmap currentBitmap;
     private RectF destRect;
     
     // Dimensions
@@ -44,8 +48,8 @@ public class CardView extends View {
         paint.setFilterBitmap(true);
         destRect = new RectF();
         
-        // Load default card back
-        cardBackBitmap = BitmapFactory.decodeResource(context.getResources(), R.drawable.blue);
+        // Load default card back from API
+        loadCardBack();
     }
     
     @Override
@@ -63,48 +67,88 @@ public class CardView extends View {
             return;
         }
         
-        if (faceUp && cardFaceBitmap != null) {
-            canvas.drawBitmap(cardFaceBitmap, null, destRect, paint);
-        } else if (cardBackBitmap != null) {
-            canvas.drawBitmap(cardBackBitmap, null, destRect, paint);
+        if (currentBitmap != null) {
+            canvas.drawBitmap(currentBitmap, null, destRect, paint);
         }
     }
     
     /**
-     * Load card face bitmap based on card suit and rank
+     * Load card back image from API using Glide
+     */
+    private void loadCardBack() {
+        if (getContext() == null) return;
+        
+        Glide.with(getContext())
+            .asBitmap()
+            .load(DeckOfCardsAPI.getCardBackUrl())
+            .diskCacheStrategy(DiskCacheStrategy.ALL)
+            .into(new CustomTarget<Bitmap>() {
+                @Override
+                public void onResourceReady(Bitmap resource, Transition<? super Bitmap> transition) {
+                    currentBitmap = resource;
+                    invalidate();
+                }
+                
+                @Override
+                public void onLoadCleared(@Nullable Drawable placeholder) {
+                    currentBitmap = null;
+                    invalidate();
+                }
+            });
+    }
+    
+    /**
+     * Load card face image from API using Glide
      */
     private void loadCardFace() {
         if (card == null || getContext() == null) {
-            cardFaceBitmap = null;
+            loadCardBack();
             return;
         }
         
-        // Use Card's built-in resource name method
-        String resourceName = card.getResourceName();
+        String imageUrl = DeckOfCardsAPI.getCardImageUrl(card);
         
-        // Get resource ID
-        int resId = getContext().getResources().getIdentifier(
-            resourceName, "drawable", getContext().getPackageName()
-        );
-        
-        if (resId != 0) {
-            cardFaceBitmap = BitmapFactory.decodeResource(getContext().getResources(), resId);
-        } else {
-            // Log error if resource not found for debugging
-            cardFaceBitmap = null;
-        }
+        Glide.with(getContext())
+            .asBitmap()
+            .load(imageUrl)
+            .diskCacheStrategy(DiskCacheStrategy.ALL)
+            .into(new CustomTarget<Bitmap>() {
+                @Override
+                public void onResourceReady(Bitmap resource, Transition<? super Bitmap> transition) {
+                    currentBitmap = resource;
+                    invalidate();
+                }
+                
+                @Override
+                public void onLoadCleared(@Nullable Drawable placeholder) {
+                    currentBitmap = null;
+                    invalidate();
+                }
+            });
     }
     
     // Public methods
     public void setCard(Card card) {
         this.card = card;
-        loadCardFace();
-        invalidate();
+        if (faceUp) {
+            loadCardFace();
+        } else {
+            // Card is set but should remain face down
+            loadCardBack();
+        }
     }
     
     public void setFaceUp(boolean faceUp) {
+        boolean wasChanged = this.faceUp != faceUp;
         this.faceUp = faceUp;
-        invalidate();
+        
+        if (wasChanged) {
+            if (faceUp) {
+                loadCardFace();
+            } else {
+                loadCardBack();
+            }
+        }
     }
     
     public Card getCard() {
@@ -118,7 +162,7 @@ public class CardView extends View {
     public void reset() {
         this.card = null;
         this.faceUp = false;
-        this.cardFaceBitmap = null;
-        invalidate();
+        this.currentBitmap = null;
+        loadCardBack();
     }
 }
