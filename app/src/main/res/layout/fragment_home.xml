@@ -101,7 +101,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Try Your Luck"
+            android:text="What you'll see"
             android:textColor="#FFFFFF"
             android:textSize="18sp"
             android:textStyle="bold"
@@ -156,21 +156,6 @@
                     android:textSize="15sp"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent"/>
-
-<!--                <com.google.android.material.chip.Chip-->
-<!--                    android:layout_width="wrap_content"-->
-<!--                    android:text="Level 0"-->
-<!--                    android:textSize="10dp"-->
-<!--                    app:chipBackgroundColor="#1e2939"-->
-
-<!--                    android:textColor="#FFFFFF"-->
-<!--                    app:chipStrokeColor="#1e2939"-->
-<!--                    android:layout_height="wrap_content"-->
-<!--                    app:chipCornerRadius="50dp"-->
-<!--                    app:layout_constraintTop_toTopOf="@id/awarenessLabel"-->
-<!--                    app:layout_constraintEnd_toEndOf="parent">-->
-
-<!--                </com.google.android.material.chip.Chip>-->
 
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="wrap_content"

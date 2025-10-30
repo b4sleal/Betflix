@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    app:startDestination="@id/games_menu_fragment">
+
+    <fragment
+        android:id="@+id/games_menu_fragment"
+        android:name="com.example.betflix.ui.games.GamesMenuFragment"
+        android:label="Games Menu"
+        tools:layout="@layout/fragment_games">
+        <action
+            android:id="@+id/action_to_roulette"
+            app:destination="@id/navigation_roulette" />
+        <action
+            android:id="@+id/action_to_poker"
+            app:destination="@id/navigation_poker" />
+        <action
+            android:id="@+id/action_to_blackjack"
+            app:destination="@id/navigation_black_jack" />
+        <action
+            android:id="@+id/action_to_slots"
+            app:destination="@id/navigation_slots" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/navigation_roulette"
+        android:name="com.example.betflix.games.Roulette.RouletteFragment"
+        android:label="Roulette"
+        tools:layout="@layout/fragment_roulette" />
+
+    <fragment
+        android:id="@+id/navigation_poker"
+        android:name="com.example.betflix.games.Poker.PokerFragment"
+        android:label="Poker"
+        tools:layout="@layout/fragment_poker" />
+
+    <fragment
+        android:id="@+id/navigation_black_jack"
+        android:name="com.example.betflix.games.BlackJack.BlackJackFragment"
+        android:label="Blackjack"
+        tools:layout="@layout/fragment_blackjack" />
+
+    <fragment
+        android:id="@+id/navigation_slots"
+        android:name="com.example.betflix.games.Slots.SlotsViewScroller.SlotsFragment"
+        android:label="Slots"
+        tools:layout="@layout/fragment_slots" />
+</navigation>

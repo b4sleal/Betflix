@@ -10,11 +10,15 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavController;
+import androidx.navigation.Navigation;
 import com.example.betflix.R;
 import com.example.betflix.databinding.FragmentHomeBinding;
 import com.example.betflix.games.Common;
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.card.MaterialCardView;
 
 import java.util.Arrays;
@@ -47,7 +51,7 @@ public class HomeFragment extends Fragment {
 
         return root;
     }
-    
+
     @Override
     public void onResume() {
         super.onResume();
@@ -126,12 +130,13 @@ public class HomeFragment extends Fragment {
 
             // Click listener
             cardView.setOnClickListener(v ->
-                    Toast.makeText(requireContext(), game.title + " clicked!", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(requireContext(), game.title + " clicked, heres an info popup!", Toast.LENGTH_SHORT).show()
             );
 
             gamesContainer.addView(cardView);
         }
     }
+
 
     static class GameItem {
         String title;
