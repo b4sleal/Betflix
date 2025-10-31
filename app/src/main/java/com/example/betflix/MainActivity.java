@@ -1,6 +1,7 @@
 package com.example.betflix;
 
 import android.content.Intent;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.widget.Toast;
 import androidx.activity.OnBackPressedCallback;
@@ -21,6 +22,8 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.main_activity);
+        getWindow().setNavigationBarColor(Color.parseColor("#0f1420"));
+        getWindow().setStatusBarColor(Color.parseColor("#0f1420"));
 
         // Get NavController
         NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager()
