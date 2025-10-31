@@ -166,4 +166,5 @@
         "when a user tries to pick up one of cards.\n\n"
     </string>
     <string name="title_games">Games</string>
+    <string name="title_wallet">Wallet</string>
 </resources>

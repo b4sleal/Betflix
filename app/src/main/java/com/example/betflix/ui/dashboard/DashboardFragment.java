@@ -8,7 +8,9 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import com.example.betflix.R;
 import com.example.betflix.databinding.FragmentDashboardBinding;
+import com.example.betflix.ui.games.GamesMenuFragment;
 
 public class DashboardFragment extends Fragment {
 
@@ -22,8 +24,10 @@ public class DashboardFragment extends Fragment {
         binding = FragmentDashboardBinding.inflate(inflater, container, false);
         View root = binding.getRoot();
 
-        final TextView textView = binding.textDashboard;
-        dashboardViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
+        TextView timespent = root.findViewById(R.id.stat_time_spent);
+        timespent.setText(GamesMenuFragment.getFormattedGameTime());
+//        final TextView textView = binding.textDashboard;
+//        dashboardViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
         return root;
     }
 

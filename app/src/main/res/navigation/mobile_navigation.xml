@@ -18,6 +18,12 @@
             tools:layout="@layout/fragment_games"/>
 
     <fragment
+            android:id="@+id/navigation_wallet"
+            android:name="com.example.betflix.ui.wallet.WalletFragment"
+            android:label="@string/title_wallet"
+            tools:layout="@layout/fragment_wallet"/>
+
+    <fragment
             android:id="@+id/navigation_dashboard"
             android:name="com.example.betflix.ui.dashboard.DashboardFragment"
             android:label="@string/title_dashboard"

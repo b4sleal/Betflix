@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fillViewport="true"
-    android:background="#151d2d"
+    android:background="@color/app_background"
     tools:context=".ui.home.HomeFragment">
 
     <LinearLayout
@@ -24,8 +24,8 @@
             android:layout_height="wrap_content"
             app:cardCornerRadius="12dp"
             app:cardElevation="4dp"
-            app:cardBackgroundColor="#2a3546"
-            app:strokeColor="#4a5565"
+            app:cardBackgroundColor="@color/card_background"
+            app:strokeColor="@color/card_outline"
             android:layout_marginBottom="16dp">
 
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -128,8 +128,8 @@
             android:layout_height="wrap_content"
             app:cardCornerRadius="16dp"
             app:cardElevation="6dp"
-            app:cardBackgroundColor="#2a3546"
-            app:strokeColor="#4a5565"
+            app:cardBackgroundColor="@color/card_background"
+            app:strokeColor="@color/card_outline"
             android:layout_marginBottom="10dp">
 
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -153,23 +153,18 @@
                     app:cardElevation="1dp"
                     app:cardBackgroundColor="#1e2939"
                     app:strokeColor="#1e2939"
-                    app:layout_constraintTop_toTopOf="@id/awarenessLabel"
                     app:layout_constraintEnd_toEndOf="parent"
-                    android:layout_height="wrap_content" >
-                    <LinearLayout
-                        android:paddingLeft="5dp"
-                        android:paddingRight="5dp"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content">
+                    android:layout_height="wrap_content">
                         <TextView
                             android:id="@+id/awarenessLevel"
+                            android:layout_marginLeft="5dp"
+                            android:layout_marginRight="5dp"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="Level 0"
                             android:padding="3dp"
                             android:textColor="#FFFFFF"
                             android:textSize="10sp" />
-                    </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
                 <com.google.android.material.progressindicator.LinearProgressIndicator
@@ -215,9 +210,9 @@
             android:layout_height="wrap_content"
             app:cardCornerRadius="16dp"
             app:cardElevation="6dp"
-            app:cardBackgroundColor="#2a3546"
+            app:cardBackgroundColor="@color/card_background"
 
-            app:strokeColor="#4a5565">
+            app:strokeColor="@color/card_outline">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -258,7 +253,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="1dp"
                     android:layout_marginTop="25dp"
-                    android:background="#4a5565" />
+                    android:background="@color/card_outline" />
                 <LinearLayout
                     android:layout_height="match_parent"
                     android:layout_width="wrap_content"
@@ -316,8 +311,8 @@
             android:layout_height="wrap_content"
             app:cardCornerRadius="16dp"
             app:cardElevation="1dp"
-            app:cardBackgroundColor="#2a3546"
-            app:strokeColor="#4a5565">
+            app:cardBackgroundColor="@color/card_background"
+            app:strokeColor="@color/card_outline">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -333,7 +328,7 @@
                     app:cardElevation="6dp"
                     app:cardBackgroundColor="#1e2939"
                     android:layout_margin="5dp"
-                    app:strokeColor="#4a5565">
+                    app:strokeColor="@color/card_outline">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
@@ -371,7 +366,7 @@
                     app:cardElevation="6dp"
                     app:cardBackgroundColor="#1e2939"
                     android:layout_margin="5dp"
-                    app:strokeColor="#4a5565">
+                    app:strokeColor="@color/card_outline">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"
@@ -409,7 +404,7 @@
                     app:cardElevation="6dp"
                     app:cardBackgroundColor="#1e2939"
                     android:layout_margin="5dp"
-                    app:strokeColor="#4a5565">
+                    app:strokeColor="@color/card_outline">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
                         android:layout_width="match_parent"

@@ -22,8 +22,8 @@ public class MainActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.main_activity);
-        getWindow().setNavigationBarColor(Color.parseColor("#0f1420"));
-        getWindow().setStatusBarColor(Color.parseColor("#0f1420"));
+        getWindow().setNavigationBarColor(getColor(R.color.navbar_background));
+        getWindow().setStatusBarColor(getColor(R.color.navbar_background));
 
         // Get NavController
         NavHostFragment navHostFragment = (NavHostFragment) getSupportFragmentManager()
