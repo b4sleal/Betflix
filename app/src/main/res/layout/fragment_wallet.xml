@@ -198,7 +198,8 @@
                     android:layout_marginTop="8dp"
                     app:indicatorColor="#FF5252"
                     app:trackColor="#222222"
-                    app:indicatorTrackGapSize="10dp"
+                    app:indicatorTrackGapSize="0dp"
+                    app:trackStopIndicatorSize="0dp"
                     app:trackCornerRadius="20dp"
                     android:progress="90" />
 
