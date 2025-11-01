@@ -13,4 +13,8 @@
     <color name="card_background">#2a3546</color>
     <color name="card_outline">#4a5565</color>
     <color name="navbar_background">#0f1420</color>
+    <color name="red">#FF5252</color>
+    <color name="green">#00E676</color>
+    <color name="blue">#2b7fff</color>
+
 </resources>
