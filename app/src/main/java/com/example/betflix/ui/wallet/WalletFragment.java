@@ -1,119 +1,100 @@
 package com.example.betflix.ui.wallet;
 
 import android.os.Bundle;
-import android.widget.GridLayout;
-import androidx.core.content.ContextCompat;
-import androidx.fragment.app.Fragment;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.GridLayout;
+import android.widget.TextView;
+import android.widget.Toast;
+import androidx.annotation.Nullable;
+import androidx.fragment.app.Fragment;
 import com.example.betflix.R;
+import com.example.betflix.ui.wallet.WalletManager;
 
-import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link WalletFragment#newInstance} factory method to
- * create an instance of this fragment.
- *
- */
+import static com.example.betflix.ui.wallet.WalletManager.WALLET_DATA;
+
 public class WalletFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-    private static final String ARG_PARAM1 = "param1";
-    private static final String ARG_PARAM2 = "param2";
     private GridLayout gridLayout;
-
-    // TODO: Rename and change types of parameters
-    private String mParam1;
-    private String mParam2;
-
-    public WalletFragment() {
-        // Required empty public constructor
-    }
-
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment Wallet.
-     */
-    // TODO: Rename and change types and number of parameters
-    public static WalletFragment newInstance(String param1, String param2) {
-        WalletFragment fragment = new WalletFragment();
-        Bundle args = new Bundle();
-        args.putString(ARG_PARAM1, param1);
-        args.putString(ARG_PARAM2, param2);
-        fragment.setArguments(args);
-        return fragment;
-    }
+    private TextView balanceAmount;
+    private WalletManager manager;
 
     @Override
-    public void onCreate(Bundle savedInstanceState) {
+    public void onCreate(@Nullable @org.jetbrains.annotations.Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        if (getArguments() != null) {
-            mParam1 = getArguments().getString(ARG_PARAM1);
-            mParam2 = getArguments().getString(ARG_PARAM2);
-        }
-
-
+        manager = WalletManager.getInstance();
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container,
-                             Bundle savedInstanceState) {
-
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_wallet, container, false);
-        gridLayout = view.findViewById(R.id.sourceOfMoneyGrid);
 
-        addWalletCards();
+        gridLayout = view.findViewById(R.id.sourceOfMoneyGrid);
+        balanceAmount = view.findViewById(R.id.wallet_balance);
+
+        populateWalletSources();
+
         return view;
     }
 
-    private void addWalletCards() {
-        List<WalletCardData> cards = new ArrayList<>();
+    private void populateWalletSources() {
+        gridLayout.removeAllViews();
 
-        cards.add(new WalletCardData("Credit Card", "$1,000.00", R.drawable.credit_card, 10, WalletMoneySource.CardState.SELECTED));
-        cards.add(new WalletCardData("Work Embezzlement", "$7,000.00", R.drawable.business, 70, WalletMoneySource.CardState.AVAILABLE));
-        cards.add(new WalletCardData("Family Loans", "$2,600.00", R.drawable.hand_heart, 60, WalletMoneySource.CardState.AVAILABLE));
-        cards.add(new WalletCardData("University Tuition", "$5,000.00", R.drawable.graduation_cap, 100, WalletMoneySource.CardState.USED));
+        for (Object[] data : WALLET_DATA) {
+            String title = (String) data[0];
+            WalletManager.WalletSource src = manager.getBalances().get(title);
 
-        for (WalletCardData data : cards) {
-            WalletMoneySource card = new WalletMoneySource(requireContext());
-            card.setTitle(data.title);
-            card.setAmount(data.amount);
-            card.setIcon(data.iconRes);
-            card.setProgress(data.progress);
-            card.setCardState(data.state);
+            int progress = (int) ((src.current / (float) src.max) * 100);
+            int iconRes = (int) data[2];
+
+            WalletMoneySource.CardState state;
+
+            if (src.current <= 0) {
+                state = WalletMoneySource.CardState.USED;
+                // change icons if user depleted that source here
+
+            } else if (title.equals(manager.getActiveSource())) {
+                state = WalletMoneySource.CardState.SELECTED;
+            } else {
+                state = WalletMoneySource.CardState.AVAILABLE;
+            }
+
+
+
+            WalletMoneySource card = new WalletMoneySource(requireContext())
+                    .setup(title, WalletManager.formatAmount(src.current), iconRes, progress, state);
+
+             card.getSpendButton().setOnClickListener(v -> {
+                if (src.current <= 0) {
+                    Toast.makeText(getContext(), "No funds available", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                manager.setActiveSource(title);
+                populateWalletSources();
+                updateBalance();
+            });
 
             GridLayout.LayoutParams params = new GridLayout.LayoutParams();
             params.width = 0;
-            params.height = GridLayout.LayoutParams.WRAP_CONTENT;
             params.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
-            params.setMargins(8, 8, 8, 8);
             card.setLayoutParams(params);
 
             gridLayout.addView(card);
         }
+
+        updateBalance();
     }
 
-    public class WalletCardData {
-        public String title;
-        public String amount;
-        public int iconRes;
-        public int progress; // if applicable
-        public WalletMoneySource.CardState state;
-
-        public WalletCardData(String title, String amount, int iconRes, int progress, WalletMoneySource.CardState state) {
-            this.title = title;
-            this.amount = amount;
-            this.iconRes = iconRes;
-            this.progress = progress;
-            this.state = state;
+    private void updateBalance() {
+        if (balanceAmount != null) {
+            balanceAmount.setText(WalletManager.formatAmount(WalletManager.getInstance().getBalance()));
         }
     }
 }

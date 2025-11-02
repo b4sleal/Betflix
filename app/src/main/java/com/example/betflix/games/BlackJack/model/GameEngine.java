@@ -3,7 +3,7 @@ package com.example.betflix.games.BlackJack.model;
 import android.os.Handler;
 import android.os.Looper;
 import com.example.betflix.games.BlackJack.state.*;
-import com.example.betflix.games.Common;
+import com.example.betflix.ui.wallet.WalletManager;
 
 import java.util.List;
 
@@ -132,7 +132,7 @@ public class GameEngine {
     
     // Betting
     public void setBet(int amount) {
-        if (Common.SCORE >= amount) {
+        if (WalletManager.getInstance().getBalance() >= amount) {
             currentBet = amount;
         }
     }
@@ -142,13 +142,13 @@ public class GameEngine {
     }
     
     public void doubleBet() {
-        if (Common.SCORE >= currentBet) {
+        if (WalletManager.getInstance().getBalance() >= currentBet) {
             currentBet *= 2;
         }
     }
     
     public boolean canDouble() {
-        return Common.SCORE >= currentBet;
+        return WalletManager.getInstance().getBalance() >= currentBet;
     }
     
     /**
@@ -157,8 +157,8 @@ public class GameEngine {
      * @return true if deduction was successful
      */
     public boolean deductFromScore(int amount) {
-        if (Common.SCORE >= amount) {
-            Common.SCORE -= amount;
+        if (WalletManager.getInstance().getBalance() >= amount) {
+            WalletManager.getInstance().setBalance(amount, "-");
             updateScoreDisplay();
             return true;
         }
@@ -170,7 +170,7 @@ public class GameEngine {
      * @param amount Amount to add
      */
     public void addToScore(int amount) {
-        Common.SCORE += amount;
+        WalletManager.getInstance().setBalance(amount, "+");
         updateScoreDisplay();
     }
     
@@ -179,7 +179,7 @@ public class GameEngine {
      * @return Current score
      */
     public int getCurrentScore() {
-        return Common.SCORE;
+        return WalletManager.getInstance().getBalance();
     }
     
     public void resetBet() {
@@ -217,7 +217,7 @@ public class GameEngine {
     }
     
     public void updateScoreDisplay() {
-        listener.onScoreUpdated(Common.SCORE);
+        listener.onScoreUpdated(WalletManager.getInstance().getBalance());
     }
     
     // Utility

@@ -2,7 +2,7 @@ package com.example.betflix.games.BlackJack.state;
 
 import com.example.betflix.games.BlackJack.model.Card;
 import com.example.betflix.games.BlackJack.model.GameEngine;
-import com.example.betflix.games.Common;
+import com.example.betflix.ui.wallet.WalletManager;
 
 /**
  * Dealing initial cards state

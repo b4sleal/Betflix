@@ -20,7 +20,8 @@ import android.view.animation.RotateAnimation;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
-import com.example.betflix.games.Common;
+import com.example.betflix.ui.wallet.WalletManager;
+
 import java.lang.reflect.Array;
 import java.util.Random;
 
@@ -107,12 +108,12 @@ public class RouletteFragment extends Fragment {
         rouletteWheel = root.findViewById(R.id.imRoulette);
         bet_status = root.findViewById(R.id.bet_status);
         available_bet = root.findViewById(R.id.roul_commonscore);
-        String t = "Avail: " + Common.SCORE;
+        String t = "Avail: " + WalletManager.getInstance().getBalance();
         available_bet.setText(t);
         r = new Random();
 
         spin_button.setOnClickListener(v -> {
-            if (bet > Common.SCORE) {
+            if (bet > WalletManager.getInstance().getBalance()) {
                 bet_status.setText(R.string.roul_invalid_bet);
             }
             else {
@@ -145,16 +146,18 @@ public class RouletteFragment extends Fragment {
                         }
                         roll.setText(text);
                         Boolean status = winning_status(bet_choice, landedon[0], landedon[1]);
-                        Common.SCORE -= bet;
+                        WalletManager.getInstance().setBalance(bet, "-");
+
                         if (status) {
-                            Common.SCORE += (bet * winnings(bet_choice));
+                            WalletManager.getInstance().setBalance((bet * winnings(bet_choice)), "+");
                             text = "Won " + (bet * winnings(bet_choice));
                         }
                         else {
                             text = "Lost " + bet;
                         }
+
                         bet_status.setText(text);
-                        text = "Avail: " + Common.SCORE;
+                        text = "Avail: " + WalletManager.getInstance().getBalance();
                         available_bet.setText(text);
                     }
 

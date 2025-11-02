@@ -1,7 +1,7 @@
 package com.example.betflix.games.BlackJack.state;
 
 import com.example.betflix.games.BlackJack.model.GameEngine;
-import com.example.betflix.games.Common;
+import com.example.betflix.ui.wallet.WalletManager;
 
 /**
  * Game over state - handle win/loss and prepare for next round

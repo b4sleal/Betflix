@@ -22,7 +22,7 @@ import com.example.betflix.games.BlackJack.model.Card;
 import com.example.betflix.games.BlackJack.model.GameEngine;
 import com.example.betflix.games.BlackJack.state.GameState;
 import com.example.betflix.games.BlackJack.views.CardView;
-import com.example.betflix.games.Common;
+import com.example.betflix.ui.wallet.WalletManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -204,7 +204,7 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
                 // Add chip selection animation
                 ChipAnimator.animateChipSelection(chipContainer);
                 
-                if (Common.SCORE >= chipValue) {
+                if (WalletManager.getInstance().getBalance() >= chipValue) {
                     selectedBet = chipValue;
                     tvCurrentBet.setText("Bet: $" + selectedBet);
                     
@@ -246,12 +246,12 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
         setupAnimatedButton(btnDeal, () -> {
             if (selectedBet > 0) {
                 // Validate player has enough funds
-                if (Common.SCORE >= selectedBet) {
+                if (WalletManager.getInstance().getBalance() >= selectedBet) {
                     gameEngine.setBet(selectedBet);
                     gameEngine.dealNewRound();
                 } else {
                     Toast.makeText(requireContext(), 
-                        "Insufficient funds! You have $" + Common.SCORE, 
+                        "Insufficient funds! You have $" + WalletManager.getInstance().getBalance(),
                         Toast.LENGTH_SHORT).show();
                 }
             } else {
@@ -265,7 +265,7 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
         animationController = new AnimationController(gameEngine.getMainHandler());
         
         // Update initial score display
-        tvCurrentScore.setText("Score: $" + Common.SCORE);
+        tvCurrentScore.setText("Score: $" + WalletManager.getInstance().getBalance());
     }
 
     // GameEngine.GameEngineListener implementation
@@ -426,7 +426,7 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
         super.onResume();
         // Refresh score display when returning to fragment
         if (tvCurrentScore != null) {
-            tvCurrentScore.setText("Score: $" + Common.SCORE);
+            tvCurrentScore.setText("Score: $" + WalletManager.getInstance().getBalance());
         }
     }
     
@@ -452,7 +452,7 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
     
     private void restoreGameState(Bundle savedState) {
         // Display current global score
-        tvCurrentScore.setText("Score: $" + Common.SCORE);
+        tvCurrentScore.setText("Score: $" + WalletManager.getInstance().getBalance());
         
         // Restore selected bet and current bet
         selectedBet = savedState.getInt(KEY_SELECTED_BET, 0);

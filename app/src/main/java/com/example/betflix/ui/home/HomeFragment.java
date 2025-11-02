@@ -17,7 +17,7 @@ import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import com.example.betflix.R;
 import com.example.betflix.databinding.FragmentHomeBinding;
-import com.example.betflix.games.Common;
+import com.example.betflix.ui.wallet.WalletManager;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.google.android.material.card.MaterialCardView;
@@ -65,7 +65,7 @@ public class HomeFragment extends Fragment {
      */
     private void updateBalance() {
         if (balanceAmount != null) {
-            balanceAmount.setText("$" + Common.SCORE + ".00");
+            balanceAmount.setText("$" + WalletManager.getInstance().getBalance() + ".00");
         }
     }
 

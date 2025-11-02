@@ -13,7 +13,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import com.example.betflix.R;
-import com.example.betflix.games.Common;
+import com.example.betflix.ui.wallet.WalletManager;
 
 import java.util.Random;
 
@@ -60,13 +60,13 @@ public class SlotsFragment extends Fragment implements IEventEnd {
 
     private void onSpinClicked() {
         // Check credits
-        if (Common.SCORE < SPIN_COST) {
+        if (WalletManager.getInstance().getBalance() < SPIN_COST) {
             Toast.makeText(requireContext(), "NOT ENOUGH CREDITS!", Toast.LENGTH_SHORT).show();
             return;
         }
 
         // Refresh UI and deduct points
-        Common.SCORE -= SPIN_COST;
+        WalletManager.getInstance().setBalance(SPIN_COST, "-");
         updateScoreUi();
 
         // Reset reel finished counter
@@ -103,10 +103,10 @@ public class SlotsFragment extends Fragment implements IEventEnd {
 
             // Score outcomes
             if (v1 == v2 && v2 == v3) {
-                Common.SCORE += PRIZE_BIG;
+                WalletManager.getInstance().setBalance(PRIZE_BIG, "+");
                 Toast.makeText(requireContext(), "RAAAHHHH BIG PRIZE", Toast.LENGTH_LONG).show();
             } else if (v1 == v2 || v2 == v3 || v1 == v3) {
-                Common.SCORE += PRIZE_SMALL;
+                WalletManager.getInstance().setBalance(PRIZE_SMALL, "+");
                 Toast.makeText(requireContext(), "YIPPEE SMALL PRIZE", Toast.LENGTH_LONG).show();
             } else {
                 Toast.makeText(requireContext(), "YOU LOSE LOL", Toast.LENGTH_LONG).show();
@@ -123,7 +123,7 @@ public class SlotsFragment extends Fragment implements IEventEnd {
 
     private void updateScoreUi() {
         if (txtScore != null) {
-            txtScore.setText(String.valueOf(Common.SCORE));
+            txtScore.setText(String.valueOf(WalletManager.getInstance().getBalance()));
         }
     }
 
