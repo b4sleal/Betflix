@@ -20,10 +20,9 @@ public class WalletMoneySource extends MaterialCardView {
 
     private TextView titleView, amountView;
     private ImageView iconView;
-    private CircularProgressIndicator progressBar;
+    public CircularProgressIndicator progressBar;
     private MaterialButton spendButton;
-
-    public enum CardState { AVAILABLE, USED, SELECTED }
+    private WalletManager manager;
 
     public WalletMoneySource(Context context) { super(context); init(context); }
     public WalletMoneySource(Context context, AttributeSet attrs) { super(context, attrs); init(context); }
@@ -31,6 +30,7 @@ public class WalletMoneySource extends MaterialCardView {
 
     private void init(Context context) {
         LayoutInflater.from(context).inflate(R.layout.fragment_wallet_money_source, this, true);
+        manager = WalletManager.getInstance();
         titleView = findViewById(R.id.cardTitle);
         amountView = findViewById(R.id.cardAmount);
         iconView = findViewById(R.id.cardIcon);
@@ -38,32 +38,44 @@ public class WalletMoneySource extends MaterialCardView {
         spendButton = findViewById(R.id.spendButton);
     }
 
-    public WalletMoneySource setup(String title, String amount, int iconRes, int progress, CardState state) {
-        setTitle(title);
-        setAmount(amount);
-        setIcon(iconRes);
-        setProgress(progress);
-        setCardState(state);
+    public WalletMoneySource setup(String title, int amount, int iconRes, int progress) {
+        titleView.setText(title);
+        amountView.setText(WalletManager.formatAmount(amount));
+        iconView.setImageResource(iconRes);
+
+        if (amount <= 0) {
+            setVisuals(R.color.red, "Depleted");
+
+            // change icons if user depleted that source here
+        } else if (title.equals(manager.getActiveSource())) {
+            setVisuals(R.color.blue, "Active");
+        } else {
+            setVisuals(R.color.green, "Spend");
+        }
+
+        Runnable animator = () -> ObjectAnimator
+                .ofInt(progressBar, "progress", progressBar.getProgress(), progress)
+                .setDuration(2000)
+                .start();
+
+        animateOnce("progress_" + title,
+                () -> progressBar.post(animator),
+                () -> progressBar.post(() -> progressBar.setProgress(progress))
+        );
 
         return this;
     }
 
-    public MaterialButton getSpendButton() { return spendButton; }
-    public String getTitle() { return titleView.getText().toString(); }
-    public void setTitle(String title) { titleView.setText(title); }
-    public void setAmount(String amount) { amountView.setText(amount); }
-    public void setIcon(int resId) { iconView.setImageResource(resId); }
-    public void setProgress(int progress) {
-        progressBar.post(() -> progressBar.setProgress(progress, true));
-    }
-
-    public void setCardState(CardState state) {
-        switch (state) {
-            case AVAILABLE: setVisuals(R.color.green, "Spend"); break;
-            case USED: setVisuals(R.color.red, "Depleted"); break;
-            case SELECTED: setVisuals(R.color.blue, "Active"); break;
+    public void animateOnce(String key, Runnable func, Runnable func2) {
+        if (!manager.hasData(key)) {
+            func.run();
+            manager.saveData(key, true);
+        } else {
+            func2.run();
         }
     }
+
+    public MaterialButton getSpendButton() { return spendButton; }
 
     private void setVisuals(int colorRes, String buttonText) {
         int color = ContextCompat.getColor(getContext(), colorRes);
