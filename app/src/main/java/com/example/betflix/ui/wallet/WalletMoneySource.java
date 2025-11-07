@@ -23,6 +23,7 @@ public class WalletMoneySource extends MaterialCardView {
     public CircularProgressIndicator progressBar;
     private MaterialButton spendButton;
     private WalletManager manager;
+    private final WalletAnimator animator = new WalletAnimator();
 
     public WalletMoneySource(Context context) { super(context); init(context); }
     public WalletMoneySource(Context context, AttributeSet attrs) { super(context, attrs); init(context); }
@@ -40,7 +41,7 @@ public class WalletMoneySource extends MaterialCardView {
 
     public WalletMoneySource setup(String title, int amount, int iconRes, int progress) {
         titleView.setText(title);
-        amountView.setText(WalletManager.formatAmount(amount));
+        animator.numberViewAnimate(amountView, amount, "money_source_amount_" + title);
         iconView.setImageResource(iconRes);
 
         if (amount <= 0) {
@@ -53,26 +54,21 @@ public class WalletMoneySource extends MaterialCardView {
             setVisuals(R.color.green, "Spend");
         }
 
-        Runnable animator = () -> ObjectAnimator
-                .ofInt(progressBar, "progress", progressBar.getProgress(), progress)
-                .setDuration(2000)
-                .start();
+        int oldProgress = (int) manager.getData("oldprogress_" + title, 100);
+        Log.d("Progress", progress + " "+ oldProgress + " " + title);
 
-        animateOnce("progress_" + title,
-                () -> progressBar.post(animator),
+        animator.animateOnce(
+                "progress_" + title,
+                () -> progressBar.post(() -> ObjectAnimator
+                        .ofInt(progressBar, "progress", oldProgress, progress)
+                        .setDuration(1000)
+                        .start()),
                 () -> progressBar.post(() -> progressBar.setProgress(progress))
         );
 
-        return this;
-    }
 
-    public void animateOnce(String key, Runnable func, Runnable func2) {
-        if (!manager.hasData(key)) {
-            func.run();
-            manager.saveData(key, true);
-        } else {
-            func2.run();
-        }
+        manager.saveData("oldprogress_" + title, progress);
+        return this;
     }
 
     public MaterialButton getSpendButton() { return spendButton; }

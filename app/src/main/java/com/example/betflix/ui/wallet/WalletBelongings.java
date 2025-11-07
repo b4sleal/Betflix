@@ -24,6 +24,8 @@ public class WalletBelongings extends MaterialCardView {
     private MaterialButton sellButton;
     private WalletManager manager;
 
+    private final WalletAnimator animator = new WalletAnimator();
+
     public WalletBelongings(Context context) { super(context); init(context); }
     public WalletBelongings(Context context, AttributeSet attrs) { super(context, attrs); init(context); }
     public WalletBelongings(Context context, AttributeSet attrs, int defStyleAttr) { super(context, attrs, defStyleAttr); init(context); }
@@ -45,25 +47,21 @@ public class WalletBelongings extends MaterialCardView {
 
     public WalletBelongings setup(String title, int amount, int iconRes) {
         titleView.setText(title);
-        amountView.setText(WalletManager.formatAmount(amount));
         iconView.setImageResource(iconRes);
 
         if (manager.hasData(title + "Sold")) {
             setVisuals(R.color.red2, "SOLD");
-            animateOnce("cardalpha_" + title, () -> animate().alpha(0.4f).setDuration(500).start());
-            setAlpha(0.4f);
+            amountView.setText(WalletManager.formatAmount(amount));
+            animator.animateOnce(
+                    "cardalpha_" + title,
+                    () -> animate().alpha(0.5f).setDuration(500).start(),
+                    () -> setAlpha(0.5f));
         } else {
             setVisuals(R.color.green2, "Sell");
+            amountView.setText("+ " + WalletManager.formatAmount(amount));
         }
 
         return this;
-    }
-
-    public void animateOnce(String key, Runnable func) {
-        if (!manager.hasData(key)) {
-            func.run();
-            manager.saveData(key, true);
-        }
     }
 
     public MaterialButton getSellButton() { return sellButton; }

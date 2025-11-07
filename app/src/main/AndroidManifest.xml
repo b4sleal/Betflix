@@ -13,7 +13,10 @@
         android:label="@string/app_name"
         android:roundIcon="@mipmap/betflix_logo_round"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Betflix" >
+        android:theme="@style/Theme.Betflix">
+        <activity
+            android:name=".MoneyQuiz"
+            android:exported="false" />
         <activity
             android:name=".Register"
             android:exported="false" />

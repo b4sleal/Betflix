@@ -2,7 +2,10 @@ package com.example.betflix.ui.wallet;
 
 import com.example.betflix.R;
 
+import java.text.NumberFormat;
+import java.text.ParseException;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 public class WalletManager {
@@ -55,9 +58,9 @@ public class WalletManager {
     public Object getData(String key, Object def) { return hasData(key) ? getData(key) : saveData(key, def); }
 
     public String getActiveSource() { return (String) getData("active_source", "Pocket"); }
-    public static String formatAmount(int value) { return "$" + String.format("%,d", value); }
+    public static String formatAmount(int value) { return NumberFormat.getCurrencyInstance().format(value); }
+    public static String formatAmount(float value) { return NumberFormat.getCurrencyInstance().format(value); }
     public String getBalanceFormat() { return formatAmount(getBalance()); }
-
 
     public int getBalance() { return getBalance(getActiveSource()); }
     public void setBalance(int value, String type) { setBalance(value, type, getActiveSource()); }
@@ -76,18 +79,22 @@ public class WalletManager {
                 break;
             case "-":
                 saveData(source, amt - new_bal);
+                int debt = (int) getData("debt_" + source, 0);
+                saveData("debt_" + source, debt + new_bal);
                 break;
-            case "*":
-                saveData(source, amt * new_bal);
-                saveData(source + "max", Math.max(max, amt * new_bal));
-                break;
-            case "/":
-                saveData(source, amt / new_bal);
-                break;
-            case "":
-                saveData(source, new_bal);
-                saveData(source + "max", Math.max(max, new_bal));
-                break;
+
+//            < optional, talk with basi (nutsogreat) if needed >
+//            case "*":
+//                saveData(source, amt * new_bal);
+//                saveData(source + "max", Math.max(max, amt * new_bal));
+//                break;
+//            case "/":
+//                saveData(source, amt / new_bal);
+//                break;
+//            case "":
+//                saveData(source, new_bal);
+//                saveData(source + "max", Math.max(max, new_bal));
+//                break;
         }
     }
 }
