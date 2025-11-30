@@ -7,7 +7,7 @@
     app:cardCornerRadius="20dp"
     android:layout_margin="1dp"
     app:cardElevation="0dp"
-    app:cardBackgroundColor="#222e3f"
+    app:cardBackgroundColor="@color/card_background_inner"
     app:strokeColor="@color/card_outline"
     app:strokeWidth="2dp"
     android:id="@+id/belongings">
@@ -59,7 +59,7 @@
                 android:id="@+id/spend_button"
                 android:layout_width="50dp"
                 android:layout_height="27dp"
-                android:backgroundTint="#00a63e"
+                android:backgroundTint="@color/green2"
                 android:paddingHorizontal="0dp"
                 android:paddingVertical="0dp"
                 android:text="Sell"

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="type" format="string"/>
+    <attr name="title" format="string"/>
+    <attr name="icon" format="reference"/>
+    <attr name="description" format="string"/>
+    <attr name="link" format="string"/>
+
+    <declare-styleable name="ItemCard">
+        <attr name="title" />
+        <attr name="description"/>
+        <attr name="badgeText" format="string"/>
+        <attr name="button1Text" format="string"/>
+        <attr name="button2Text" format="string"/>
+        <attr name="icon" />
+        <attr name="type" />
+        <attr name="link" />
+        <attr name="subtextIcon" format="reference"/>
+        <attr name="subtextBadge" format="string"/>
+        <attr name="subtextText" format="string"/>
+    </declare-styleable>
+    <declare-styleable name="Badge">
+        <attr name="title" />
+        <attr name="description"/>
+        <attr name="eduText" format="string"/>
+        <attr name="icon" />
+        <attr name="type" />
+        <attr name="link" />
+
+    </declare-styleable>
+</resources>

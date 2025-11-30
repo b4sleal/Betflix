@@ -6,6 +6,7 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
+        android:name=".Betflix"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -15,23 +16,24 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Betflix">
         <activity
-            android:name=".MoneyQuiz"
-            android:exported="false" />
+            android:name=".activities.Quizzes"
+            android:exported="true">
+
+        </activity>
         <activity
-            android:name=".Register"
-            android:exported="false" />
-        <activity
-            android:name=".Login"
-            android:exported="false" />
-        <activity
-            android:name=".MainActivity"
+            android:name=".activities.Main"
             android:exported="true"
-            android:label="@string/title_home">
+            android:label="@string/title_main">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+        </activity>
+        <activity
+            android:name=".activities.QuizTest"
+            android:exported="true"
+            android:label="@string/title_main">
+
         </activity>
     </application>
 

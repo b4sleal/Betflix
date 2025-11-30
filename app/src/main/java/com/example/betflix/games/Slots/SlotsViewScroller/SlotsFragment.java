@@ -12,6 +12,7 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import com.example.betflix.Betflix;
 import com.example.betflix.R;
 import com.example.betflix.ui.wallet.WalletManager;
 
@@ -60,13 +61,16 @@ public class SlotsFragment extends Fragment implements IEventEnd {
 
     private void onSpinClicked() {
         // Check credits
-        if (WalletManager.getInstance().getBalance() < SPIN_COST) {
+        if (Betflix.wallet().getBalance() < SPIN_COST) {
             Toast.makeText(requireContext(), "NOT ENOUGH CREDITS!", Toast.LENGTH_SHORT).show();
             return;
         }
 
         // Refresh UI and deduct points
-        WalletManager.getInstance().setBalance(SPIN_COST, "-");
+        // they dont lose until after
+
+        Betflix.transaction().wager(SPIN_COST, "Slots");
+
         updateScoreUi();
 
         // Reset reel finished counter
@@ -103,12 +107,13 @@ public class SlotsFragment extends Fragment implements IEventEnd {
 
             // Score outcomes
             if (v1 == v2 && v2 == v3) {
-                WalletManager.getInstance().setBalance(PRIZE_BIG, "+");
+                Betflix.transaction().win(PRIZE_BIG, "Slots");
                 Toast.makeText(requireContext(), "RAAAHHHH BIG PRIZE", Toast.LENGTH_LONG).show();
             } else if (v1 == v2 || v2 == v3 || v1 == v3) {
-                WalletManager.getInstance().setBalance(PRIZE_SMALL, "+");
+                Betflix.transaction().win(PRIZE_SMALL, "Slots");
                 Toast.makeText(requireContext(), "YIPPEE SMALL PRIZE", Toast.LENGTH_LONG).show();
             } else {
+                Betflix.transaction().lose(SPIN_COST, "Slots");
                 Toast.makeText(requireContext(), "YOU LOSE LOL", Toast.LENGTH_LONG).show();
             }
 
@@ -123,7 +128,7 @@ public class SlotsFragment extends Fragment implements IEventEnd {
 
     private void updateScoreUi() {
         if (txtScore != null) {
-            txtScore.setText(String.valueOf(WalletManager.getInstance().getBalance()));
+            txtScore.setText(String.valueOf(Betflix.wallet().getBalance()));
         }
     }
 

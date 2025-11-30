@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="badge1_title">Getting Started</string>
+    <string name="badge1_description">Opened the app for the first time.</string>
+    <string name="badge1_edu_text">Welcome! Let\'s see how gambling mechanics really work.</string>
+    <string name="badge1_link"></string>
+	<string name="badge1_icon">star</string>
+
+    <string name="badge2_title">First Win</string>
+    <string name="badge2_description">Won your first game.</string>
+    <string name="badge2_edu_text">That first win feels good. This initial positive reinforcement is a powerful tactic used to keep players engaged.</string>
+    <string name="badge2_link">https://www.psychologytoday.com/ca/basics/gambling</string>
+	<string name="badge2_icon">star</string>
+
+    <string name="badge3_title">First Loss</string>
+    <string name="badge3_description">Lost your first game.</string>
+    <string name="badge3_edu_text">Losses are part of the game. The \'house always has an edge,\' meaning they are statistically guaranteed to win over time.</string>
+    <string name="badge3_link">https://www.investopedia.com/articles/personal-finance/110415/why-does-house-always-win-look-casino-profitability.asp</string>
+	<string name="badge3_icon">star</string>
+
+    <string name="badge4_title">The Tester</string>
+    <string name="badge4_description">Tried every game (Slots, Roulette, Poker, Plinko, Blackjack) at least once.</string>
+    <string name="badge4_edu_text">You\'ve seen all the games. While they look different, they all operate on the same principle: the odds are set to favor the house.</string>
+    <string name="badge4_link"></string>
+	<string name="badge4_icon">star</string>
+
+    <string name="badge5_title">Checking the Books</string>
+    <string name="badge5_description">Visited the Wallet page for the first time.</string>
+    <string name="badge5_edu_text">This is your financial hub. In a real app, this page is designed to make deposits easy and withdrawals difficult.</string>
+    <string name="badge5_link"></string>
+	<string name="badge5_icon">star</string>
+
+    <string name="badge6_title">Tapped Out</string>
+    <string name="badge6_description">Pocket money hit $0 for the first time.</string>
+    <string name="badge6_edu_text">You\'ve used up your pocket money. In a real-world scenario, this is a critical moment where a person might stop, or look for other sources of money.</string>
+    <string name="badge6_link"></string>
+	<string name="badge6_icon">hands_coins</string>
+
+    <string name="badge7_title">Plastic Hope</string>
+    <string name="badge7_description">Used a Credit Card to get funds.</string>
+    <string name="badge7_edu_text">You\'ve turned to credit. 90% of people with a gambling addiction use credit cards or loans.</string>
+    <string name="badge7_link">https://www.debt.org/advice/gambling-addiction/</string>
+	<string name="badge7_icon">credit_card</string>
+
+    <string name="badge8_title">Risky Business</string>
+    <string name="badge8_description">Used Work Embezzlement funds.</string>
+    <string name="badge8_edu_text">You\'ve stolen from work. This is a common and tragic consequence, 30% of people with a gambling addiction have stolen from their job.</string>
+    <string name="badge8_link">https://www.unlv.edu/sites/default/files/2f/ProblemGambling-GamblingCrime.pdf</string>
+	<string name="badge8_icon">business</string>
+
+    <string name="badge9_title">Family Matters</string>
+    <string name="badge9_description">Took a loan from Family.</string>
+    <string name="badge9_edu_text">You\'re borrowing from loved ones. 51% of online gamblers borrow money from friends or family.</string>
+    <string name="badge9_link">https://www.healthdirect.gov.au/gambling-addiction-impacts-on-family-and-friends</string>
+	<string name="badge9_icon">users</string>
+
+    <string name="badge10_title">Strained Friendship</string>
+    <string name="badge10_description">Took a loan from Close Friends.</string>
+    <string name="badge10_edu_text">Borrowing from friends can strain relationships. 51% of online gamblers borrow from friends/family, which can lead to social isolation.</string>
+    <string name="badge10_link">https://www.healthdirect.gov.au/gambling-addiction-impacts-on-family-and-friends</string>
+	<string name="badge10_icon">handshake</string>
+
+    <string name="badge11_title">Student\'s Gamble</string>
+    <string name="badge11_description">Used Tuition money to gamble.</string>
+    <string name="badge11_edu_text">This is a high-risk move. 16.7% of students have used their student loans to gamble.</string>
+    <string name="badge11_link">https://www.savethestudent.org/money/student-money-survey/student-gambling-statistics.html</string>
+    <string name="badge11_icon">school</string>
+
+    <string name="badge12_title">Pawn Shop</string>
+    <string name="badge12_description">Sold a personal belonging.</string>
+    <string name="badge12_edu_text">You\'ve started selling personal items. This is a common step when other financial sources are exhausted.</string>
+    <string name="badge12_link">https://www.goodtherapy.org/blog/10-signs-of-gambling-addiction-0718124</string>
+	<string name="badge12_icon">star</string>
+
+    <string name="badge13_title">Last Resort</string>
+    <string name="badge13_description">Collected daily money from Government Welfare.</string>
+    <string name="badge13_edu_text">You are now reliant on welfare. This demonstrates how many problem gamblers end up using food stamps or welfare to survive.</string>
+    <string name="badge13_link">https://www.greo.ca/en/topics/briefs-and-reports/gambling-and-its-relationship-to-poverty-and-financial-hardship</string>
+	<string name="badge13_icon">star</string>
+
+    <string name="badge14_title">Deep in Debt</string>
+    <string name="badge14_description">Total debt is 10x your starting \'allowance\'.</string>
+    <string name="badge14_edu_text">You are now in significant debt. 81% of real-world gamblers are actively in gambling debt.</string>
+    <string name="badge14_link">https://www.debt.org/advice/gambling-addiction/</string>
+	<string name="badge14_icon">star</string>
+
+    <string name="badge15_title">Chasing Funds</string>
+    <string name="badge15_description">Used 3+ different non-pocket money sources in one session.</string>
+    <string name="badge15_edu_text">You\'re pulling money from multiple sources at once. This \'chasing\' behavior is a major red flag for loss of control.</string>
+    <string name="badge15_link"></string>
+	<string name="badge15_icon">star</string>
+
+    <string name="badge16_title">So Close!</string>
+    <string name="badge16_description">Experienced a \'near-miss\' in Slots.</string>
+    <string name="badge16_edu_text">That was close! This \'deliberate near-miss\' is a predatory tactic designed to trick your brain into thinking you\'re about to win, encouraging you to spin again.</string>
+    <string name="badge16_link">https://www.scientificamerican.com/article/how-casinos-use-psychology-to-get-you-to-gamble/</string>
+	<string name="badge16_icon">star</string>
+
+    <string name="badge17_title">Chasing Losses</string>
+    <string name="badge17_description">Placed 5 bets in a row immediately after 5 losses.</string>
+    <string name="badge17_edu_text">Trying to win it back? This behavior is called \'chasing losses\' and it\'s one of the most common signs of a developing gambling problem.</string>
+    <string name="badge17_link">https://www.camh.ca/en/health-info/mental-illness-and-addiction-issues/problem-gambling</string>
+	<string name="badge17_icon">star</string>
+
+    <string name="badge18_title">Rage Bet</string>
+    <string name="badge18_description">Placed a max bet immediately after losing a min bet.</string>
+    <string name="badge18_edu_text">This is \'ragebaiting\' or \'tilting.\' Emotional betting, often driven by frustration, leads to poor decisions and bigger losses, which casinos rely on.</string>
+    <string name="badge18_link">https://www.psychologytoday.com/ca/blog/in-excess/201609/all-the-rage-0</string>
+	<string name="badge18_icon">star</string>
+
+    <string name="badge19_title">Real-World Cost</string>
+    <string name="badge19_description">Triggered a \'quantified loss\' message.</string>
+    <string name="badge19_edu_text">You just lost the equivalent of \'2 months of rent\'. Thinking about losses in real-world terms helps show the true impact.</string>
+    <string name="badge19_link"></string>
+	<string name="badge19_icon">star</string>
+
+    <string name="badge20_title">Big Win</string>
+    <string name="badge20_description">Hit a win with odds of 1-in-1000 or worse.</string>
+    <string name="badge20_edu_text">You won big! But what were the odds? This is the win that apps advertise, ignoring the thousands of players who lost money to pay for it.</string>
+    <string name="badge20_link"></string>
+	<string name="badge20_icon">star</string>
+
+    <string name="badge21_title">...And It\'s Gone</string>
+    <string name="badge21_description">Lost all the money from a \'Big Win\' within 10 minutes.</string>
+    <string name="badge21_edu_text">Even after a big win, you kept playing and lost it all. Many addicted gamblers will continue to gamble even after going positive.</string>
+    <string name="badge21_link">https://www.psychologytoday.com/ca/blog/the-harm-reduction-approach/201804/why-do-people-continue-gamble-despite-losing</string>
+	<string name="badge21_icon">star</string>
+
+    <string name="badge22_title">Pop-up Pro</string>
+    <string name="badge22_description">Read 10 different informative pop-ups.</string>
+    <string name="badge22_edu_text">You\'re actively learning! Engaging with this information is the first and most important step to understanding the risks.</string>
+    <string name="badge22_link"></string>
+	<string name="badge22_icon">star</string>
+
+    <string name="badge23_title">Curious Learner</string>
+    <string name="badge23_description">Completed your first quiz.</string>
+    <string name="badge23_edu_text">Great job! Quizzes are a key way to earn back currency and arm yourself with real knowledge.</string>
+    <string name="badge23_link"></string>
+	<string name="badge23_icon">star</string>
+
+    <string name="badge24_title">Quiz Whiz</string>
+    <string name="badge24_description">Got a perfect score on a quiz.</string>
+    <string name="badge24_edu_text">Perfect score! You\'re mastering the facts behind the games.</string>
+    <string name="badge24_link"></string>
+	<string name="badge24_icon">star</string>
+
+    <string name="badge25_title">Scholar</string>
+    <string name="badge25_description">Completed all available quizzes.</string>
+    <string name="badge25_edu_text">You\'ve completed the full curriculum. Knowledge is power.</string>
+    <string name="badge25_link"></string>
+	<string name="badge25_icon">star</string>
+
+    <string name="badge26_title">Fact-Checker</string>
+    <string name="badge26_description">Clicked a link to a cited website to learn more.</string>
+    <string name="badge26_edu_text">You\'re digging deeper! Checking primary sources is the best way to get the full story.</string>
+    <string name="badge26_link"></string>
+	<string name="badge26_icon">star</string>
+
+    <string name="badge27_title">Risk Assessed</string>
+    <string name="badge27_description">Viewed the real-time analytics for a game.</string>
+    <string name="badge27_edu_text">You checked the real-time probability. Unlike real casinos, we\'re showing you the math they hide.</string>
+    <string name="badge27_link"></string>
+	<string name="badge27_icon">star</string>
+
+    <string name="badge28_title">Walking Away</string>
+    <string name="badge28_description">Cashed out and quit the app while having more money than you started with.</string>
+    <string name="badge28_edu_text">You quit while you were ahead. This is the single hardest thing to do. The percentage of users who quit while positive is low.</string>
+    <string name="badge28_link">https://www.responsiblegambling.org/for-the-public/safer-play/know-when-to-stop/</string>
+	<string name="badge28_icon">star</string>
+
+    <string name="badge29_title">Pink Slip</string>
+    <string name="badge29_description">Got fired from your job after embezzling.</string>
+    <string name="badge29_edu_text">You\'ve been fired. Losing your job due to theft is a life-altering consequence of problem gambling.</string>
+    <string name="badge29_link"></string>
+	<string name="badge29_icon">star</string>
+
+    <string name="badge30_title">Eviction Notice</string>
+    <string name="badge30_description">Lost your House.</string>
+    <string name="badge30_edu_text">You\'ve lost your house. Gambling debt is a leading cause of foreclosure and eviction.</string>
+    <string name="badge30_link">https://www.fcaa.gov.sk.ca/consumers-investors-and-businesses/consumers/consumers-and-debt/gambling-and-debt</string>
+	<string name="badge30_icon">star</string>
+
+    <string name="badge31_title">On the Bus</string>
+    <string name="badge31_description">Lost your Car.</string>
+    <string name="badge31_edu_text">Your car has been repossessed. This loss of transportation can make it impossible to get to work, compounding the problem.</string>
+    <string name="badge31_link"></string>
+	<string name="badge31_icon">star</string>
+
+    <string name="badge32_title">Dropout</string>
+    <string name="badge32_description">Lost your School from gambling away tuition.</string>
+    <string name="badge32_edu_text">You\'ve been forced to drop out of school. The chance for an education was lost to the gamble, also affecting your credit score.</string>
+    <string name="badge32_link"></string>
+	<string name="badge32_icon">star</string>
+
+    <string name="badge33_title">Credit Ruined</string>
+    <string name="badge33_description">Maxed out all credit cards and ruined your credit score.</string>
+    <string name="badge33_edu_text">Your credit score has plummeted. This will make it difficult to get a loan, rent an apartment, or even get a phone plan for years.</string>
+    <string name="badge33_link">https://www.equifax.co.uk/resources/loans-and-credit/how-can-gambling-affect-my-credit-score.html</string>
+	<string name="badge33_icon">star</string>
+
+    <string name="badge34_title">Liquidated</string>
+    <string name="badge34_description">Sold all available personal belongings.</string>
+    <string name="badge34_edu_text">You have nothing left to sell. All your personal belongings are gone.</string>
+    <string name="badge34_link"></string>
+	<string name="badge34_icon">star</string>
+
+    <string name="badge35_title">Rock Bottom</string>
+    <string name="badge35_description">Lost your job, house, car, and all personal belongings.</string>
+    <string name="badge35_edu_text">This is \'rock bottom.\' You\'ve lost your home, job, and possessions. This is the devastating reality for many with a gambling addiction.</string>
+    <string name="badge35_link"></string>
+	<string name="badge35_icon">star</string>
+</resources>

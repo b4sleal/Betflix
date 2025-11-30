@@ -9,13 +9,13 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
+import com.example.betflix.Betflix;
 import com.example.betflix.R;
 
 import java.util.Locale;
 
 public class GamesMenuFragment extends Fragment {
-    private long startTime;
-    private static long totalTimeSpent = 0;
+    public static long startTime;
 
     @Nullable
     @Override
@@ -41,7 +41,6 @@ public class GamesMenuFragment extends Fragment {
                 Navigation.findNavController(v).navigate(R.id.action_to_slots));
 
 
-
         return root;
     }
 
@@ -54,29 +53,6 @@ public class GamesMenuFragment extends Fragment {
     @Override
     public void onPause() {
         super.onPause();
-        totalTimeSpent += System.currentTimeMillis() - startTime;
-    }
-
-    public static String getFormattedGameTime() {
-        long seconds = totalTimeSpent / 1000;
-        long minutes = seconds / 60;
-        long hours = minutes / 60;
-
-        seconds %= 60;
-        minutes %= 60;
-
-        String result = "";
-
-        if (hours > 0) {
-            result += hours + "h ";
-        }
-        if (minutes > 0) {
-            result += minutes + "m ";
-        }
-        if (seconds > 0 || result.isEmpty()) { // show seconds if it's the only unit
-            result += seconds + "s";
-        }
-
-        return result.trim();
+        Betflix.transaction().updateGamblingTime(System.currentTimeMillis() - startTime);
     }
 }

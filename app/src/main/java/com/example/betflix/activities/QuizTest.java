@@ -1,0 +1,177 @@
+package com.example.betflix.activities;
+
+import android.animation.ObjectAnimator;
+import android.content.Intent;
+import android.os.Bundle;
+import android.util.Log;
+import android.view.View;
+import android.widget.TextView;
+import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import com.example.betflix.Betflix;
+import com.example.betflix.R;
+import com.example.betflix.ui.notifications.NotificationsAdapter;
+import com.example.betflix.ui.quiz.Quiz;
+import com.example.betflix.ui.quiz.QuizManager;
+import com.example.betflix.ui.quiz.QuizTestInfoFragment;
+import com.example.betflix.ui.quiz.QuizTestResultFragment;
+import com.google.android.material.progressindicator.LinearProgressIndicator;
+
+import java.util.ArrayList;
+import java.util.List;
+
+public class QuizTest extends AppCompatActivity
+        implements QuizTestInfoFragment.OnQuizTestInfoListener,
+        QuizTestResultFragment.OnQuizTestResultListener {
+
+    private Quiz quiz;
+    private int quizId;
+    private int current = 0;
+    private QuizManager quizManager;
+    private NotificationsAdapter adapter;
+    private RecyclerView notif_overlay;
+    private boolean isTablet;
+
+    private TextView questionStatus;
+    private TextView questionProgressText;
+    private LinearProgressIndicator progressBar;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        getWindow().setNavigationBarColor(getColor(R.color.navbar_background));
+        getWindow().setStatusBarColor(getColor(R.color.navbar_background));
+        setContentView(R.layout.activity_quiz_test);
+
+        isTablet = findViewById(R.id.quiz_test_container) != null;
+        quizManager = Betflix.quizzes();
+        quizId = getIntent().getIntExtra("quiz_id", -1);
+        quiz = quizManager.getQuizList().get(quizId - 1);
+
+        Intent data = new Intent();
+        data.putExtra("quiz_id", quiz.id);
+        setResult(RESULT_OK, data);
+
+        if (current == 0 && isTablet) findViewById(R.id.quiz_test_info_container).setVisibility(View.INVISIBLE);
+        if (quiz.status != Quiz.Status.ACTIVE) quiz.setAnswers("");
+        if (quiz.status != Quiz.Status.COMPLETED) quiz.setStatus(Quiz.Status.ACTIVE);
+
+        current = quiz.answers.size();
+
+        Log.d("Current", "" + current);
+
+        // Bind header UI
+        questionStatus = findViewById(R.id.question_status);
+        questionProgressText = findViewById(R.id.question_progress_text);
+        progressBar = findViewById(R.id.question_progress);
+        progressBar.post(() -> progressBar.setProgress(0));
+
+        findViewById(R.id.exit).setOnClickListener(v -> finish());
+        findViewById(R.id.exit_icon).setOnClickListener(v -> finish());
+
+        showQuestion();
+        updateProgress();
+
+        notif_overlay = findViewById(R.id.notification_overlay_container);
+
+        notif_overlay.setLayoutManager(new LinearLayoutManager(this));
+        notif_overlay.setItemAnimator(null);
+
+        adapter = new NotificationsAdapter(this, new ArrayList<>());
+        notif_overlay.setAdapter(adapter);
+        Betflix.notifications().attachTempAdapter(adapter);
+        Betflix.notifications().listen(notif ->
+                notif_overlay.post(() -> notif_overlay.scrollToPosition(0))
+        );
+    }
+
+    private void showQuestion() {
+        QuizTestInfoFragment info = QuizTestInfoFragment.newInstance(quizId, current);
+
+        if (isTablet) {
+            // Left side
+            getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.quiz_test_container, info)
+                    .commit();
+
+            // Right side — blank initial
+            getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.quiz_test_info_container,
+                            QuizTestResultFragment.newInstance(quiz.id, Quiz.Answer.EMPTY, current))
+                    .commit();
+
+        } else {
+            // Phone — single container
+            getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.quiz_test, info)
+                    .commit();
+        }
+    }
+
+    @Override
+    public void onAnswerSubmitted(Quiz.Answer result) {
+        QuizTestResultFragment r = QuizTestResultFragment.newInstance(quizId, result, current + 1);
+        current++;
+
+        if (isTablet) {
+             getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.quiz_test_info_container, r)
+                     .runOnCommit(() -> {
+                         findViewById(R.id.quiz_test_info_container).setVisibility(View.VISIBLE);
+                     })
+                    .commit();
+        } else {
+            getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.quiz_test, r)
+                    .commit();
+        }
+
+        updateProgress();
+    }
+
+    @Override
+    public void quizComplete() {
+        int pass = quiz.questions.size() - 2;
+        int score = 0;
+
+        for (int i = 0; i < quiz.questions.size(); i++)
+            if (quiz.compareAnswers(quiz.answers.get(i), i)) score += 1;
+
+        if (score >= pass) {
+            quiz.setStatus(Quiz.Status.COMPLETED);
+            Quiz nextQuiz = quizManager.nextQuiz(quizId);
+            if (nextQuiz != null) nextQuiz.setStatus(Quiz.Status.AVAILABLE);
+        } else quiz.setStatus(Quiz.Status.FAILED);
+
+        quiz.setTimestamp(System.currentTimeMillis());
+        finish(); // done quiz → exit activity
+    }
+
+    @Override
+    public void onPause() {
+        super.onPause();
+        if (current >= quiz.questions.size()) quizComplete();
+    }
+
+    @Override
+    public void onNextQuestionRequested() {
+        if (isTablet) findViewById(R.id.quiz_test_info_container).setVisibility(View.INVISIBLE);
+
+        showQuestion();
+    }
+
+    private void updateProgress() {
+        int total = quiz.questions.size();
+        int pct = (int) ((current * 100f) / total);
+
+        questionStatus.setText("Question " + current + "/" + total);
+        questionProgressText.setText(pct + "%");
+
+       // if (current == quiz.answers.size()) progressBar.post(() -> progressBar.setProgress(0));
+        progressBar.post(() ->
+                ObjectAnimator.ofInt(progressBar, "progress", progressBar.getProgress(), pct)
+                        .setDuration(1500)
+                        .start());
+    }
+}

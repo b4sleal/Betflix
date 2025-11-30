@@ -1,7 +1,8 @@
 package com.example.betflix.ui.home;
 
-import android.graphics.Color;
+import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -13,15 +14,15 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.navigation.NavController;
-import androidx.navigation.Navigation;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+import com.example.betflix.Betflix;
 import com.example.betflix.R;
 import com.example.betflix.databinding.FragmentHomeBinding;
-import com.example.betflix.ui.wallet.WalletManager;
-import com.google.android.material.appbar.MaterialToolbar;
-import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.example.betflix.ui.notifications.InfoDialog;
 import com.google.android.material.card.MaterialCardView;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -29,44 +30,40 @@ public class HomeFragment extends Fragment {
 
     private FragmentHomeBinding binding;
     private LinearLayout gamesContainer;
-    private LinearLayout badgesContainer;
-    private TextView balanceAmount;
+    private RecyclerView badgesContainer;
+    private TextView balanceAmount, debtAmount, badgesAmount;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
-        HomeViewModel homeViewModel =
-                new ViewModelProvider(this).get(HomeViewModel.class);
+        HomeViewModel homeViewModel = new ViewModelProvider(this).get(HomeViewModel.class);
 
         binding = FragmentHomeBinding.inflate(inflater, container, false);
-        View root = binding.getRoot();
 
-        // Initialize balance TextView
-        balanceAmount = root.findViewById(R.id.balanceAmount);
-        updateBalance();
-
-        addGames(root, inflater);
-        addBadges(root, inflater);
-
-//        final TextView textView = binding.textNotifications;
-//        homeViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
-
-        return root;
+        return binding.getRoot();
     }
 
     @Override
-    public void onResume() {
-        super.onResume();
-        // Update balance every time user returns to home (e.g., after playing BlackJack)
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        balanceAmount = view.findViewById(R.id.balanceAmount);
+        debtAmount = view.findViewById(R.id.debtAmount);
+        badgesAmount = view.findViewById(R.id.badges_trophy_text);
+        gamesContainer = view.findViewById(R.id.game_scroll);
+        badgesContainer = view.findViewById(R.id.badges_scroll);
+
+        addBadges();
+        addGames();
         updateBalance();
     }
-    
-    /**
-     * Update balance display from Common.SCORE
-     */
+
     private void updateBalance() {
-        if (balanceAmount != null) {
-            balanceAmount.setText("$" + WalletManager.getInstance().getBalance() + ".00");
-        }
+        Betflix.loader().onReady(() -> {
+            Betflix.animator().balanceViewAnimate(balanceAmount,
+                    Betflix.wallet().getBalance("Pocket"), "home_balance");
+            Betflix.animator().balanceViewAnimate(debtAmount,
+                    Betflix.wallet().getDebt(), "home_debt");
+        });
     }
 
     @Override
@@ -75,51 +72,38 @@ public class HomeFragment extends Fragment {
         binding = null;
     }
 
-    private void addBadges(View root, LayoutInflater inflater) {
-        badgesContainer = root.findViewById(R.id.badges);
-        List<BadgeItem> badges = Arrays.asList(
-                new BadgeItem("Getting Started", R.drawable.star, true),
-                new BadgeItem("First Win",  R.drawable.win, false),
-                new BadgeItem("First Loss",  R.drawable.loss, false),
-                new BadgeItem("Many Loss",  R.drawable.loss, false),
-                new BadgeItem("First Loan",  R.drawable.first_loan, false)
-        );
-
-        for (BadgeItem badge : badges) {
-            View cardView = inflater.inflate(R.layout.fragment_home_badges, badgesContainer, false);
-
-            ImageView icon = cardView.findViewById(R.id.badge_icon);
-            TextView title = cardView.findViewById(R.id.badge_title);
-            MaterialCardView card = cardView.findViewById(R.id.badge_card);
-
-            if (badge.completed == false) {
-                icon.setBackgroundColor(Color.parseColor("#364153"));
-                card.setStrokeColor(Color.parseColor("#364153"));
-                icon.setColorFilter(Color.parseColor("#6a727b"));
-                title.setTextColor(Color.parseColor("#6a727b"));
-            }
-
-            icon.setImageResource(badge.iconRes);
-            title.setText(badge.title);
-
-            // Click listener
-            cardView.setOnClickListener(v ->
-                    Toast.makeText(requireContext(), badge.title + " clicked!", Toast.LENGTH_SHORT).show()
-            );
-
-            badgesContainer.addView(cardView);
+    private void addBadges() {
+        List<Badge> badges = new ArrayList<>();
+        for (int i = 0; i < 10; i ++) {
+            badges.add(new Badge("", "", "", "", R.drawable.refresh_ccw));
         }
+
+        LinearLayoutManager layout = new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false);
+        badgesContainer.setLayoutManager(layout);
+        badgesContainer.setAdapter(new BadgeAdapter(getContext(), badges));
+
+        Betflix.loader().onReady(() -> {
+            long badgesTotal = Betflix.badges().getBadges().stream()
+                    .filter(b -> b.completed)
+                    .count();
+
+            badgesContainer.setAdapter(new BadgeAdapter(getContext(), Betflix.badges().getBadges()));
+            badgesAmount.setText(badgesTotal + " of " + Betflix.badges().getBadges().size() + " badges");
+        });
+
     }
-    private void addGames(View root, LayoutInflater inflater) {
-        gamesContainer = root.findViewById(R.id.game_scroll);
+
+    private void addGames() {
         List<GameItem> games = Arrays.asList(
                 new GameItem("Slot Machine", R.drawable.slot_machine, R.drawable.slots_real),
-                new GameItem("Roulette",  R.drawable.roulette_icon, R.drawable.roulette),
-                new GameItem("Blackjack",  R.drawable.blackjack_cards, R.drawable.blackjack)
+                new GameItem("Roulette", R.drawable.roulette_icon, R.drawable.roulette),
+                new GameItem("Blackjack", R.drawable.blackjack_cards, R.drawable.blackjack)
         );
 
+        int amount = 1000;
+
         for (GameItem game : games) {
-            View cardView = inflater.inflate(R.layout.fragment_home_game, gamesContainer, false);
+            View cardView = getLayoutInflater().inflate(R.layout.fragment_home_game, gamesContainer, false);
 
             ImageView icon = cardView.findViewById(R.id.game_icon);
             TextView title = cardView.findViewById(R.id.game_name);
@@ -130,16 +114,26 @@ public class HomeFragment extends Fragment {
             image.setBackgroundResource(game.imageRes);
 
             // Click listener
-            cardView.setOnClickListener(v ->
-                    Toast.makeText(requireContext(), game.title + " clicked, heres an info popup!", Toast.LENGTH_SHORT).show()
-            );
+            int finalAmount = amount;
+            cardView.setOnClickListener(v -> {
+                Toast.makeText(requireContext(), game.title + " clicked, heres an info popup! -" + finalAmount, Toast.LENGTH_SHORT).show();
+                //Betflix.transaction().lose(finalAmount, game.title);
+            });
+
+            amount += 1000;
 
             gamesContainer.addView(cardView);
         }
     }
 
+    @Override
+    public void onResume() {
+        super.onResume();
+        // Update balance every time user returns to home (e.g., after playing BlackJack)
+        updateBalance();
+    }
 
-    static class GameItem {
+    public class GameItem {
         String title;
         int iconRes, imageRes;
 
@@ -147,19 +141,6 @@ public class HomeFragment extends Fragment {
             this.title = title;
             this.iconRes = iconRes;
             this.imageRes = imageRes;
-        }
-    }
-
-    static class BadgeItem {
-        String title;
-        int iconRes;
-
-        boolean completed;
-
-        BadgeItem(String title, int iconRes, boolean completed) {
-            this.title = title;
-            this.iconRes = iconRes;
-            this.completed = completed;
         }
     }
 }

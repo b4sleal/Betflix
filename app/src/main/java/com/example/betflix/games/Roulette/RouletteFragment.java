@@ -10,6 +10,7 @@ import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import com.example.betflix.Betflix;
 import com.example.betflix.R;
 import com.example.betflix.databinding.FragmentHomeBinding;
 import com.example.betflix.ui.home.HomeViewModel;
@@ -20,9 +21,7 @@ import android.view.animation.RotateAnimation;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
-import com.example.betflix.ui.wallet.WalletManager;
 
-import java.lang.reflect.Array;
 import java.util.Random;
 
 /**
@@ -108,15 +107,17 @@ public class RouletteFragment extends Fragment {
         rouletteWheel = root.findViewById(R.id.imRoulette);
         bet_status = root.findViewById(R.id.bet_status);
         available_bet = root.findViewById(R.id.roul_commonscore);
-        String t = "Avail: " + WalletManager.getInstance().getBalance();
+        String t = "Avail: " + Betflix.wallet().getBalance();
         available_bet.setText(t);
         r = new Random();
 
         spin_button.setOnClickListener(v -> {
-            if (bet > WalletManager.getInstance().getBalance()) {
+            if (bet > Betflix.wallet().getBalance()) {
                 bet_status.setText(R.string.roul_invalid_bet);
             }
             else {
+                Betflix.transaction().wager(bet, "Roulette");
+
                 degree_old = degree % 360;
                 degree = r.nextInt(360) + 720;
                 RotateAnimation rotate = new RotateAnimation(degree_old, degree,
@@ -146,18 +147,18 @@ public class RouletteFragment extends Fragment {
                         }
                         roll.setText(text);
                         Boolean status = winning_status(bet_choice, landedon[0], landedon[1]);
-                        WalletManager.getInstance().setBalance(bet, "-");
 
                         if (status) {
-                            WalletManager.getInstance().setBalance((bet * winnings(bet_choice)), "+");
+                            Betflix.transaction().win(bet * winnings(bet_choice), "Roulette");
                             text = "Won " + (bet * winnings(bet_choice));
                         }
                         else {
+                            Betflix.transaction().lose(bet, "Roulette");
                             text = "Lost " + bet;
                         }
 
                         bet_status.setText(text);
-                        text = "Avail: " + WalletManager.getInstance().getBalance();
+                        text = "Avail: " + Betflix.wallet().getBalance();
                         available_bet.setText(text);
                     }
 

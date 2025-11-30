@@ -167,4 +167,6 @@
     </string>
     <string name="title_games">Games</string>
     <string name="title_wallet">Wallet</string>
+    <string name="title_notifications">Alerts</string>
+    <string name="title_main">Main\n</string>
 </resources>

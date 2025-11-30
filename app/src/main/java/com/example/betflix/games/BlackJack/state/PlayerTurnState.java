@@ -1,5 +1,6 @@
 package com.example.betflix.games.BlackJack.state;
 
+import com.example.betflix.Betflix;
 import com.example.betflix.games.BlackJack.model.Card;
 import com.example.betflix.games.BlackJack.model.GameEngine;
 
@@ -56,8 +57,9 @@ public class PlayerTurnState extends GameState {
             engine.doubleBet(); // This doubles currentBet from X to 2X
             
             // Deduct the additional bet (the second half of the doubled bet)
-            engine.deductFromScore(originalBet);
-            
+//            engine.deductFromScore(originalBet);
+            Betflix.transaction().raiseWager(originalBet, "Blackjack");
+
             Card card = engine.dealCardToPlayer(true);
             engine.getListener().onCardDealt(card, true, true, 0);
             

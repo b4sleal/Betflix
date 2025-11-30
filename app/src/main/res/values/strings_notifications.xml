@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="itemcard_title">Getting Started</string>
+    <string name="itemcard_description">Opened the app for the first time.</string>
+    <string name="itemcard_badgetext">Welcome! Let\'s see how gambling mechanics really work.</string>
+    <string name="itemcard_icon">report</string>
+</resources>

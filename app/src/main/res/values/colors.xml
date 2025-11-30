@@ -10,9 +10,12 @@
     <color name="black_chip">#000000</color>
     <color name="roul_neutral">#016D29</color>
     <color name="app_background">#151d2d</color>
-    <color name="card_background">#2a3546</color>
+    <color name="card_background">#1F2937</color>
+    <color name="card_background_inner">#222e3f</color>
+    <color name="card_background2">#1F2937</color>
     <color name="card_outline">#4a5565</color>
     <color name="navbar_background">#0f1420</color>
+    <color name="belonging_card_background">#222e3f</color>
     <color name="red">#FF5252</color>
     <color name="green">#00E676</color>
     <color name="blue">#2b7fff</color>
@@ -20,4 +23,16 @@
     <color name="green2">#00a63e</color>
     <color name="blue2">#155dfc</color>
     <color name="red3">#441b20</color>
+    <color name="badge_yellow">#ffac00</color>
+    <color name="badge_text">#6a727b</color>
+    <color name="badge_fill">#364153</color>
+
+    <color name="quiz_blue">#5B7CFA</color>
+    <color name="quiz_green">#00bc7d</color>
+    <color name="quiz_green_transparent">#3300bc7d</color>
+    <color name="quiz_red">#dc2549</color>
+    <color name="quiz_red_transparent">#44dc2549</color>
+    <color name="quiz_red_divider">#77dc2549</color>
+    <color name="grey_text_light">#BBBBBB</color>
+
 </resources>

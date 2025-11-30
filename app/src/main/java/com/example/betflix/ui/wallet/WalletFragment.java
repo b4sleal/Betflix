@@ -1,88 +1,124 @@
 package com.example.betflix.ui.wallet;
 
 import android.animation.ObjectAnimator;
-import android.animation.ValueAnimator;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.view.animation.DecelerateInterpolator;
 import android.widget.*;
-import androidx.annotation.ColorRes;
+import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import com.example.betflix.MainActivity;
-import com.example.betflix.MoneyQuiz;
-import com.example.betflix.R;
-import com.example.betflix.Register;
+import com.example.betflix.*;
+import com.example.betflix.databinding.FragmentWalletBinding;
+import com.example.betflix.activities.Quizzes;
+import com.example.betflix.ui.quiz.Quiz;
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 
 import java.time.LocalDate;
-import java.time.format.TextStyle;
-import java.util.Locale;
-
-import static com.example.betflix.ui.wallet.WalletManager.*;
+import java.util.List;
 
 public class WalletFragment extends Fragment {
-
+    private FragmentWalletBinding binding;
     private GridLayout moneySourceContainer;
     private LinearLayout belongingsSourceContainer;
-    private TextView balanceAmount, debtAmount, netTitle;
+    private TextView balanceAmount, debtAmount, netTitle, quizText, quizPercent;
     private MaterialButton netCard, quizButton, status, welfareButton;
-    private LinearProgressIndicator netProgress;
+    private LinearProgressIndicator netProgress, quizProgress;
     private WalletManager manager;
-    private final WalletAnimator animator = new WalletAnimator();
 
+    // Initialze manager
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        manager = WalletManager.getInstance();
-        manager.deleteData("progress_" + manager.getActiveSource());
+        manager = Betflix.wallet();
+        Betflix.animator().removeAnimation("progress_" + manager.getActiveSource());
+    }
+
+    // Inflate the layout for this fragment
+    @Override
+    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
+        binding = FragmentWalletBinding.inflate(inflater, container, false);
+
+        return binding.getRoot();
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
-        View view = inflater.inflate(R.layout.fragment_wallet, container, false);
-        initViews(view);
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        moneySourceContainer = view.findViewById(R.id.sourceOfMoneyGrid);
+        belongingsSourceContainer = view.findViewById(R.id.belongings_container);
+        netProgress = view.findViewById(R.id.netWorthProgress);
+        netTitle = view.findViewById(R.id.net_worth_value);
+        netCard = view.findViewById(R.id.netBadge);
+        balanceAmount = view.findViewById(R.id.wallet_balance);
+        debtAmount = view.findViewById(R.id.wallet_debt);
+        quizButton = view.findViewById(R.id.quiz_btn);
+        welfareButton = view.findViewById(R.id.welfare_btn);
+        status = view.findViewById(R.id.collect_status);
+        quizProgress = view.findViewById(R.id.quizProgress);
+        quizText = view.findViewById(R.id.quiz_count);
+        quizPercent = view.findViewById(R.id.quiz_percent);
+
+
+
+        init();
+    }
+
+    // Initialize views
+    private void init() {
         setupButtons();
 
         populateWalletSources();
-        refreshAllWallet();
-
-        return view;
+        updateFinancialBalance();
+        populateBelongingsSources();
+        updateWelfare();
+        updateQuiz();
     }
+    private void updateQuiz() {
+        List<Quiz> quizzes = manager.getCompletedQuizzes();
+        int completed = 0;
+        int total = quizzes.size();
 
-    private void initViews(View v) {
-        moneySourceContainer = v.findViewById(R.id.sourceOfMoneyGrid);
-        belongingsSourceContainer = v.findViewById(R.id.belongings_container);
-        netProgress = v.findViewById(R.id.netWorthProgress);
-        netTitle = v.findViewById(R.id.net_worth_value);
-        netCard = v.findViewById(R.id.netBadge);
-        balanceAmount = v.findViewById(R.id.wallet_balance);
-        debtAmount = v.findViewById(R.id.wallet_debt);
-        quizButton = v.findViewById(R.id.quiz_btn);
-        welfareButton = v.findViewById(R.id.welfare_btn);
-        status = v.findViewById(R.id.collect_status);
+        for (Quiz q: quizzes) {
+            if (q.status == Quiz.Status.COMPLETED) completed++;
+        }
+
+        int progress = (int)((completed * 100f) / total);
+
+        quizText.setText(completed + " of " + total + " quizzes complete");
+        quizPercent.setText(progress + "%");
+//        quizProgress.setProgress(progress);
+
+        Betflix.animator().animateOnce(
+                "progress_quiz",
+                () -> quizProgress.post(() ->
+                        ObjectAnimator.ofInt(quizProgress, "progress", quizProgress.getProgress(), progress)
+                                .setDuration(3000)
+                                .start()),
+                () -> quizProgress.post(() -> quizProgress.setProgress(0))
+        );
     }
 
     private void setupButtons() {
+        // Go to quiz activity
         quizButton.setOnClickListener(v -> {
             Toast.makeText(getContext(), "Quiz started!! New Activity!", Toast.LENGTH_SHORT).show();
-            startActivity(new Intent(getContext(), MoneyQuiz.class));
+            startActivity(new Intent(getContext(), Quizzes.class));
         });
 
+        // Collect daily welfare
         welfareButton.setOnClickListener(v -> {
             LocalDate today = LocalDate.now();
-            String saved = (String) manager.getData("last_welfare");
+            String saved = manager.getWelfare();
 
-            if (saved == null || !LocalDate.parse(saved).isEqual(today)) {
+            if (saved.isEmpty() || !LocalDate.parse(saved).isEqual(today)) {
                 Toast.makeText(getContext(), "Collected welfare!", Toast.LENGTH_SHORT).show();
-                manager.saveData("last_welfare", today.toString());
-                manager.setBalance(75, "+");
+                manager.setWelfare(today);
                 welfareButton.animate().alpha(0.45f).setDuration(700).start();
             } else {
                 Toast.makeText(getContext(), "You already collected today's welfare!", Toast.LENGTH_SHORT).show();
@@ -92,96 +128,17 @@ public class WalletFragment extends Fragment {
         });
     }
 
-    private void populateWalletSources() {
-        if (moneySourceContainer.getChildCount() == 0) {
-            for (Object[] data : WALLET_DATA) {
-                String title = (String) data[0];
-                WalletMoneySource card = new WalletMoneySource(requireContext());
-                card.setTag(title);
-
-                GridLayout.LayoutParams params = new GridLayout.LayoutParams();
-                params.columnSpec = GridLayout.spec(GridLayout.UNDEFINED, 1f);
-                card.setLayoutParams(params);
-                moneySourceContainer.addView(card);
-
-                card.getSpendButton().setOnClickListener(v -> {
-                    if (manager.getBalance(title) <= 0) {
-                        Toast.makeText(getContext(), "No funds available", Toast.LENGTH_SHORT).show();
-                        return;
-                    } else if (manager.getActiveSource().equals(title)) return;
-
-                    manager.saveData("active_source", title);
-                    manager.deleteData("progress_" + title);
-                    manager.deleteData("balance_animator");
-                    manager.deleteData("progress_networth");
-                    card.progressBar.setProgress(0);
-
-                    refreshAllWallet();
-                });
-            }
-        }
-    }
-
-    private void populateBelongingsSources() {
-        belongingsSourceContainer.removeAllViews();
-
-        for (Object[] data : BELONGINGS_DATA) {
-            String title = (String) data[0];
-            int amt = (int) data[1];
-            int icon = (int) data[2];
-
-            WalletBelongings card = new WalletBelongings(requireContext()).setup(title, amt, icon);
-            card.getSellButton().setOnClickListener(v -> {
-                if (manager.hasData(title + "Sold")) {
-                    Toast.makeText(getContext(), "Already sold!", Toast.LENGTH_SHORT).show();
-                    return;
-                }
-
-                manager.saveData(title + "Sold", true);
-                manager.setBalance(amt, "+", "Pocket");
-                manager.deleteData("progress_" + manager.getActiveSource());
-
-                refreshAllWallet();
-            });
-
-            belongingsSourceContainer.addView(card);
-        }
-    }
-
-    private void updateWalletSourceCards() {
-        for (int i = 0; i < moneySourceContainer.getChildCount(); i++) {
-            WalletMoneySource card = (WalletMoneySource) moneySourceContainer.getChildAt(i);
-            String title = (String) card.getTag();
-            int amt = manager.getBalance(title);
-            int max = (int) manager.getData(title + "max");
-            int progress = (int) ((amt / (float) max) * 100);
-            card.setup(title, amt, (int) WALLET_DATA[i][2], progress);
-        }
-    }
-
-    private void updateWelfare() {
-        LocalDate today = LocalDate.now();
-        String saved = (String) manager.getData("last_welfare");
-
-        boolean available = saved == null || !LocalDate.parse(saved).isEqual(today);
-        status.setBackgroundColor(getColor(available ? R.color.green2 : R.color.red2));
-        status.setText(available ? "Available" : "Collected");
-        welfareButton.setText(available ? "Collect Today's Welfare" : "Next Rebate Tomorrow");
-        welfareButton.setAlpha(available ? 1f : 0.45f);
-    }
-
+    // Update balance, debt, net worth
     private void updateFinancialBalance() {
         int balance = manager.getBalance("Pocket");
-        int debt = 0;
-        for (Object[] wallet : WALLET_DATA)
-            debt += (int) manager.getData("debt_" + wallet[0], 0);
+        int debt = manager.getDebt();
 
         double netWorth = balance - debt;
         int color = getColor(netWorth >= 0 ? R.color.green : R.color.red);
         int progress = calculateProgress(balance, debt, netWorth);
 
         netProgress.setIndicatorColor(color);
-        animator.animateOnce(
+        Betflix.animator().animateOnce(
                 "progress_networth",
                 () -> netProgress.post(() ->
                         ObjectAnimator.ofInt(netProgress, "progress", netProgress.getProgress(), progress)
@@ -195,33 +152,103 @@ public class WalletFragment extends Fragment {
         netCard.setTextColor(netWorth >= 0 ? getColor(R.color.white) : getColor(R.color.red));
         netCard.setBackgroundColor(netWorth >= 0 ? getColor(R.color.green2) : getColor(R.color.red3));
 
-        animator.numberViewAnimate(netTitle, balance - debt, "networth");
-        animator.numberViewAnimate(balanceAmount, balance, "balance");
-        animator.numberViewAnimate(debtAmount, debt, "debt");
-        manager.deleteData("progress_networth");
+        Betflix.animator().balanceViewAnimate(netTitle, balance - debt, "networth");
+        Betflix.animator().balanceViewAnimate(balanceAmount, balance, "balance");
+        Betflix.animator().balanceViewAnimate(debtAmount, debt, "debt");
+        Betflix.animator().removeAnimation("progress_networth");
     }
 
+    // Generate cards for each wallet source
+    private void populateWalletSources() {
+        if (moneySourceContainer.getChildCount() == 0) {
+            for (MoneySource moneySource: manager.moneySources.values()) {
+                MoneySourceCard card = new MoneySourceCard(requireContext()).bind(moneySource);
+                moneySourceContainer.addView(card);
+
+                card.spendButton.setOnClickListener(v -> {
+                    if (moneySource.amount <= 0) {
+                        Toast.makeText(getContext(), "No funds available", Toast.LENGTH_SHORT).show();
+                        return;
+                    } else if (moneySource.active) return;
+
+                    manager.setActiveSource(moneySource);
+                    refreshAllWallet();
+                });
+            }
+        }
+    }
+
+    // Update cards with the current balance and progress
+    private void updateWalletSourceCards() {
+        for (int i = 0; i < moneySourceContainer.getChildCount(); i++) {
+            MoneySourceCard card = (MoneySourceCard) moneySourceContainer.getChildAt(i);
+            card.bind(manager.moneySources.get(card.titleView.getText().toString()));
+        }
+    }
+
+    // Generate cards for each belonging source to sell
+    private void populateBelongingsSources() {
+        belongingsSourceContainer.removeAllViews();
+
+        for (Belonging data : manager.belongings.values()) {
+            BelongingsCard card = new BelongingsCard(requireContext()).bind(data);
+            card.badgeView.setOnClickListener(v -> {
+                if (data.sold) {
+                    Toast.makeText(getContext(), "Already sold!", Toast.LENGTH_SHORT).show();
+                    return;
+                }
+
+                manager.setSold(data);
+                refreshAllWallet();
+            });
+
+            belongingsSourceContainer.addView(card);
+        }
+    }
+
+    // Update welfare collection status
+    private void updateWelfare() {
+        LocalDate today = LocalDate.now();
+        String saved = manager.getWelfare();
+
+        boolean available = saved.isEmpty() || !LocalDate.parse(saved).isEqual(today);
+        status.setBackgroundColor(getColor(available ? R.color.green2 : R.color.red2));
+        status.setText(available ? "Available" : "Collected");
+        welfareButton.setText(available ? "Collect Today's Welfare" : "Next Rebate Tomorrow");
+        welfareButton.setAlpha(available ? 1f : 0.45f);
+    }
+
+    // Calculate progress of net worth based on balance and debt
     private int calculateProgress(int balance, int debt, double netWorth) {
         if (balance == 0 && debt == 0) return 0;
         double ratio = netWorth >= 0 ? (netWorth / balance) * 100 : (Math.abs(netWorth) / debt) * 100;
         return (int) Math.round(Math.max(0, Math.min(100, ratio)));
     }
-    private int getColor(int colorRes) {
-        return requireContext().getColor(colorRes);
-    }
 
+    // Shorthand function for getting color resource
+    private int getColor(int colorRes) { return requireContext().getColor(colorRes); }
+
+    // Refresh views with current data
     private void refreshAllWallet() {
         updateWalletSourceCards();
         updateFinancialBalance();
         populateBelongingsSources();
         updateWelfare();
+        updateQuiz();
     }
 
-
-
+    // if user leaves application and resumes (e.g. come back tomorrow)
+    // update welfare since its a new day
     @Override
     public void onResume() {
         super.onResume();
         refreshAllWallet();
+    }
+
+
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        binding = null;
     }
 }

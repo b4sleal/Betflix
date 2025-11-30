@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -16,15 +16,16 @@
         android:padding="15dp">
 
         <!-- === Top Row: Balance + Debt === -->
-        <LinearLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="horizontal"
-            android:weightSum="2"
             android:layout_marginBottom="16dp">
 
             <!-- Current Balance -->
             <com.google.android.material.card.MaterialCardView
+                app:layout_constraintWidth_percent="0.48"
+                android:id="@+id/balCard"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -62,6 +63,7 @@
 
             <!-- Total Debt -->
             <com.google.android.material.card.MaterialCardView
+                app:layout_constraintWidth_percent="0.48"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -69,6 +71,7 @@
                 app:cardCornerRadius="16dp"
                 app:cardElevation="6dp"
                 app:cardBackgroundColor="#3d1b1b"
+                app:layout_constraintEnd_toEndOf="parent"
                 app:strokeColor="@color/card_outline">
 
                 <LinearLayout
@@ -96,7 +99,7 @@
                         android:layout_marginTop="4dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
-        </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
 
         <!-- === Credit Score === -->
         <com.google.android.material.card.MaterialCardView
@@ -200,7 +203,7 @@
                         android:layout_height="28dp"
                         android:layout_marginBottom="6dp"
                         android:src="@drawable/slot_machine"
-                        app:tint="#FFFFFF" />
+                        app:tint="@color/blue" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -215,7 +218,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="$0.00"
-                        android:textColor="#FFFFFF"
+                        android:textColor="@color/blue"
                         android:textSize="18sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -344,7 +347,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="$0.00"
-                        android:textColor="#FFFFFF"
+                        android:textColor="#ffac00"
                         android:textSize="18sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -372,7 +375,7 @@
                         android:layout_height="28dp"
                         android:layout_marginBottom="6dp"
                         android:src="@drawable/timer"
-                        app:tint="#FFFFFF" />
+                        app:tint="@color/white" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -387,7 +390,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:text="0s"
-                        android:textColor="#FFFFFF"
+                        android:textColor="@color/white"
                         android:textSize="18sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -414,22 +417,23 @@
                         android:layout_width="28dp"
                         android:layout_height="28dp"
                         android:layout_marginBottom="6dp"
-                        android:src="@drawable/timer"
-                        app:tint="#FFFFFF" />
+                        android:src="@drawable/win"
+                        app:tint="@color/green" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Time spent Gambling"
+                        android:text="Total Money Earned"
                         android:textColor="#BBBBBB"
                         android:textSize="13sp" />
 
                     <TextView
+                        android:id="@+id/stat_total_earned"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:text="0s"
-                        android:textColor="#FFFFFF"
+                        android:text="$0.00"
+                        android:textColor="@color/green"
                         android:textSize="18sp"
                         android:textStyle="bold" />
                 </LinearLayout>
@@ -456,5 +460,40 @@
                 android:textSize="15sp"
                 android:textStyle="bold" />
         </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Recycle view of transaction history"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginBottom="10dp" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="320dp"
+            app:cardBackgroundColor="@color/card_background"
+            app:strokeColor="@color/card_outline"
+            app:strokeWidth="2dp"
+            android:padding="10dp">
+            <TextView
+                android:id="@+id/noNotifs"
+                android:visibility="gone"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:textColor="#BBBBBB"
+                android:text="No Transactions!">
+            </TextView>
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/transaction_container"
+                app:layout_constraintTop_toTopOf="@id/badges_title"
+                android:layout_margin="10dp"
+                android:orientation="vertical"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"/>
+        </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
-</ScrollView>
+</androidx.core.widget.NestedScrollView>

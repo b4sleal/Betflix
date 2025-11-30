@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <string name="quiz1_name">House Edge</string>
+    <string name="quiz1_description">Description for quiz number 1 (link below)</string>
+    <string name="quiz1_edulink">https://example.com/house-edge</string>
+    <string name="quiz1_icon">house</string>
+    <string name="quiz1_reward">100</string>
+
+    <string name="quiz1_questions">
+        SELECT|What is the house edge?;
+        MULTIPLE_CHOICE|Which outcome benefits the casino?;
+        TRUE_OR_FALSE|Does house edge guarantee a loss per session?
+    </string>
+
+    <string name="quiz1_options">
+        Probability advantage for casino|Player strategy|Random chance;
+        Winning long-term outcomes|Player short-term wins|Luck-based events|Kicking out professionals;
+        Yes|No
+    </string>
+
+    <string name="quiz1_solutions">
+        1;
+        1|4;
+        2
+    </string>
+
+
+
+
+    <string name="quiz2_name">Odds &amp; Probability</string>
+    <string name="quiz2_description">Description for quiz number 2 (link below)</string>
+    <string name="quiz2_edulink">https://example.com/probability-gambling</string>
+    <string name="quiz2_icon">percent</string>
+    <string name="quiz2_reward">200</string>
+
+    <string name="quiz2_questions">
+        SELECT|What do odds represent?;
+        SELECT|Higher odds mean?;
+        SELECT|Can probability change per spin?
+    </string>
+
+    <string name="quiz2_options">
+        Chance of outcome|Payout size|House rules;
+        Lower chances|Higher chances|Guaranteed win;
+        No|Yes
+    </string>
+
+    <string name="quiz2_solutions">
+        1;
+        2;
+        3
+    </string>
+
+
+
+
+    <string name="quiz3_name">Gambler\'s Fallacy</string>
+    <string name="quiz3_description">Description for quiz number 3 (link below)</string>
+    <string name="quiz3_edulink">https://example.com/gamblers-fallacy</string>
+    <string name="quiz3_icon">gamepad</string>
+    <string name="quiz3_reward">300</string>
+
+    <string name="quiz3_questions">
+        SELECT|What is gambler’s fallacy?;
+        SELECT|After many losses, next win is?;
+        SELECT|Slot machines remember past spins?
+    </string>
+
+    <string name="quiz3_options">
+        Belief outcomes affect future results|Skill-based betting|Random variance;
+        Guaranteed|More likely|Independent;
+        Yes|No
+    </string>
+
+    <string name="quiz3_solutions">
+        1;
+        2;
+        3
+    </string>
+
+
+
+
+    <string name="quiz4_name">Responsible Gambling</string>
+    <string name="quiz4_description">Description for quiz number 4 (link below)</string>
+    <string name="quiz4_edulink">https://example.com/responsible-gambling</string>
+    <string name="quiz4_icon">heart_plus</string>
+    <string name="quiz4_reward">400</string>
+
+    <string name="quiz4_questions">
+        SELECT|What should you set before gambling?;
+        SELECT|Gambling should be viewed as?;
+        SELECT|Can losses be recovered reliably?
+    </string>
+
+    <string name="quiz4_options">
+        Budget|Mood|Confidence;
+        Entertainment|Income|Investment;
+        Yes|No
+    </string>
+
+    <string name="quiz4_solutions">
+        1;
+        2;
+        3
+    </string>
+
+
+
+
+    <string name="quiz5_name">Random Number Generators</string>
+    <string name="quiz5_description">Description for quiz number 5 (link below)</string>
+    <string name="quiz5_edulink">https://example.com/randomness-gambling</string>
+    <string name="quiz5_icon">dices</string>
+    <string name="quiz5_reward">500</string>
+
+    <string name="quiz5_questions">
+        SELECT|What does RNG stand for?;
+        SELECT|RNG results are?;
+        SELECT|Can players influence RNG?
+    </string>
+
+    <string name="quiz5_options">
+        Random Number Generator|Real Number Generator|Risk Number Gauge;
+        Predictable|Random|Pattern-based;
+        Yes|No
+    </string>
+
+    <string name="quiz5_solutions">
+        1;
+        2;
+        3
+    </string>
+</resources>

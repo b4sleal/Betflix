@@ -1,0 +1,84 @@
+package com.example.betflix.ui.home;
+
+import android.content.Context;
+import android.content.SharedPreferences;
+import android.util.Log;
+import com.example.betflix.Betflix;
+import com.example.betflix.ui.CardData;
+import com.example.betflix.ui.notifications.Notification;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
+
+public class BadgeManager {
+    public final List<Badge> list = new ArrayList<>();
+    private final Context context;
+
+    public BadgeManager(Context context) {
+        this.context = context;
+    }
+
+    public void loadAsync(Runnable callback) {
+        for (int i = 1; i <= 35; i++) {
+            String key = "badge" + i;
+            SharedPreferences prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE);
+            String date = prefs.getString(key + "_complete", "");
+
+            Badge badge = new Badge(
+                    getString(key + "_title"),
+                    getString(key + "_description"),
+                    getString(key + "_edu_text"),
+                    getString(key + "_link"),
+                    getDrawable(getString(key + "_icon")));
+
+            if (!date.isEmpty()) {
+                badge.completed = true;
+                badge.date = date;
+            }
+
+            list.add(badge);
+        }
+
+        callback.run();
+    }
+
+    public List<Badge> getBadges() { return list; }
+
+    private int getDrawable(String name) {
+        return context
+                .getResources()
+                .getIdentifier(name, "drawable", context.getPackageName());
+    }
+
+    private String getString(String name) {
+        return context.getString(context
+                .getResources()
+                .getIdentifier(name, "string", context.getPackageName()));
+    }
+
+    public void badgeComplete(int num) {
+        Badge badge = list.get(num - 1);
+
+        if (!badge.completed) {
+            Notification data1 = new Notification(CardData.Type.BADGE_UNLOCKED)
+                            .setTitle("New Badge Unlocked!")
+                            .setDescription(badge.title + "!")
+                            .setIconRes(badge.icon);
+
+            Notification data2 = new Notification(data1)
+                            .setTitle("New Badge Unlocked: " + badge.title + "!")
+                            .setDescription(badge.description);
+
+            badge.completed = true;
+            badge.date = LocalDate.now().format(DateTimeFormatter.ofPattern("MMM d, yyyy"));
+            Betflix.notifications().show(data1, data2);
+
+            SharedPreferences prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE);
+            SharedPreferences.Editor editor = prefs.edit();
+            editor.putString("badge" + num + "_complete", badge.date);
+            editor.apply();
+        }
+    }
+}

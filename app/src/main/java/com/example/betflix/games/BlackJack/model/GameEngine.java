@@ -2,8 +2,8 @@ package com.example.betflix.games.BlackJack.model;
 
 import android.os.Handler;
 import android.os.Looper;
+import com.example.betflix.Betflix;
 import com.example.betflix.games.BlackJack.state.*;
-import com.example.betflix.ui.wallet.WalletManager;
 
 import java.util.List;
 
@@ -27,7 +27,7 @@ public class GameEngine {
         void onMessageUpdated(String message);
         void onActionsEnabled(boolean enabled);
         void onBettingEnabled(boolean enabled);
-        void onScoreUpdated(int newScore);
+        void onScoreUpdated(long newScore);
         void onDealerHoleCardFlipped();
     }
     
@@ -132,7 +132,7 @@ public class GameEngine {
     
     // Betting
     public void setBet(int amount) {
-        if (WalletManager.getInstance().getBalance() >= amount) {
+        if (Betflix.wallet().getBalance() >= amount) {
             currentBet = amount;
         }
     }
@@ -142,13 +142,13 @@ public class GameEngine {
     }
     
     public void doubleBet() {
-        if (WalletManager.getInstance().getBalance() >= currentBet) {
+        if (Betflix.wallet().getBalance() >= currentBet) {
             currentBet *= 2;
         }
     }
     
     public boolean canDouble() {
-        return WalletManager.getInstance().getBalance() >= currentBet;
+        return Betflix.wallet().getBalance() >= currentBet;
     }
     
     /**
@@ -157,8 +157,8 @@ public class GameEngine {
      * @return true if deduction was successful
      */
     public boolean deductFromScore(int amount) {
-        if (WalletManager.getInstance().getBalance() >= amount) {
-            WalletManager.getInstance().setBalance(amount, "-");
+        if (Betflix.wallet().getBalance() >= amount) {
+            Betflix.transaction().lose(amount, "Blackjack");
             updateScoreDisplay();
             return true;
         }
@@ -170,7 +170,7 @@ public class GameEngine {
      * @param amount Amount to add
      */
     public void addToScore(int amount) {
-        WalletManager.getInstance().setBalance(amount, "+");
+        Betflix.transaction().win(amount, "Blackjack");
         updateScoreDisplay();
     }
     
@@ -178,10 +178,10 @@ public class GameEngine {
      * Get current player bankroll
      * @return Current score
      */
-    public int getCurrentScore() {
-        return WalletManager.getInstance().getBalance();
+    public double getCurrentScore() {
+        return Betflix.wallet().getBalance();
     }
-    
+
     public void resetBet() {
         currentBet = 0;
     }
@@ -217,7 +217,7 @@ public class GameEngine {
     }
     
     public void updateScoreDisplay() {
-        listener.onScoreUpdated(WalletManager.getInstance().getBalance());
+        listener.onScoreUpdated(Betflix.wallet().getBalance());
     }
     
     // Utility

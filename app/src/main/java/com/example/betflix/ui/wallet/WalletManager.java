@@ -1,100 +1,164 @@
 package com.example.betflix.ui.wallet;
 
-import com.example.betflix.R;
+import android.content.Context;
+import com.example.betflix.Betflix;
+import com.example.betflix.ui.CardData;
+import com.example.betflix.ui.dashboard.Transaction;
+import com.example.betflix.ui.notifications.Notification;
+import com.example.betflix.ui.quiz.Quiz;
 
 import java.text.NumberFormat;
-import java.text.ParseException;
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.Map;
+import java.time.LocalDate;
+import java.util.*;
 
 public class WalletManager {
-    private static WalletManager instance;
-    private final Map<String, Object> user_data = new HashMap<>();
 
-    public static final Object[][] WALLET_DATA = {
-            {"Pocket", 100, R.drawable.hands_coins},
-            {"Credit Card", 1000, R.drawable.credit_card},
-            {"Work Embezzlement", 7000, R.drawable.business},
-            {"Family Loans", 2600, R.drawable.users},
-            {"Close Friends", 800, R.drawable.handshake},
-            {"University Tuition", 5000, R.drawable.school}
-    };
+    public interface Callback { void run(Transaction transaction); }
 
-    public static final Object[][] BELONGINGS_DATA = {
-            {"Laptop2", 50, R.drawable.laptop},
-            {"Laptop3", 50, R.drawable.laptop},
-            {"Laptop", 700, R.drawable.laptop},
-            {"Watch", 500, R.drawable.watch},
-            {"Gaming Console", 900, R.drawable.gamepad}
-    };
+    private final List<WalletManager.Callback> listeners = new ArrayList<>();
 
-    private WalletManager() {
-        for (Object[] wallet : WALLET_DATA) {
-            String title = (String) wallet[0];
-            int amount = (int) wallet[1];
+    public void listen(WalletManager.Callback runnable) { listeners.add(runnable); }
 
-            user_data.put(title, amount);
-            user_data.put(title + "max", amount);
-        }
+    public final LinkedHashMap<String, Belonging> belongings = new LinkedHashMap<>() {{
+        put("Laptop", new Belonging("Laptop", "laptop", 50));
+        put("Watch", new Belonging("Watch", "watch", 50));
+        put("Gaming Console", new Belonging("Gaming Console", "gamepad", 100));
+        put("Laptop2", new Belonging("Laptop2", "laptop", 200));
+        put("Laptop3", new Belonging("Laptop3", "laptop", 400));
+    }};
 
-        for (Object[] wallet : BELONGINGS_DATA) {
-            String title = (String) wallet[0];
-            int amount = (int) wallet[1];
+    public final LinkedHashMap<String, MoneySource> moneySources = new LinkedHashMap<>() {{
+        put("Pocket", new MoneySource("Pocket", "hands_coins", 100, 100));
+        put("Credit Card", new MoneySource("Credit Card", "credit_card", 1000, 1000));
+        put("Work Embezzlement", new MoneySource("Work Embezzlement", "business", 7000, 7000));
+        put("Family Loan", new MoneySource("Family Loan", "users", 2600, 2600));
+        put("Close Friends", new MoneySource("Close Friends", "handshake", 800, 800));
+        put("University", new MoneySource("University", "school", 5000, 5000));
+    }};
 
-            user_data.put(title, amount);
-        }
+    private final Context context;
+
+    public WalletManager(Context context) {
+        this.context = context.getApplicationContext();
+    }
+    public void loadAsync(Runnable callback) {
+        loadMoneySource(() -> loadBelongings(callback));
     }
 
-    public static WalletManager getInstance() {
-        if (instance == null) instance = new WalletManager();
-        return instance;
+    private void loadMoneySource(Runnable callback) {
+        Betflix.moneySourcesDb().loadAllAsync(list -> {
+            if (list.isEmpty()) {
+                for (MoneySource source : moneySources.values()) {
+                    Betflix.moneySourcesDb().replace(source);
+                }
+                setActiveSource(moneySources.get("Pocket"));
+            } else {
+                for (MoneySource source : list) {
+                    for (MoneySource s : moneySources.values()) if (s.title.equals(source.title)) source.icon = s.icon;
+                    moneySources.put(source.title, source);
+                }
+                moneySources.get(getActiveSource()).setActive(true);
+            }
+
+            callback.run();
+        });
     }
 
-    public boolean hasData(String key) { return user_data.containsKey(key); }
-    public Object saveData(String key, Object value) { user_data.put(key, value); return value;}
-    public void deleteData(String key) { user_data.remove(key); }
-    public Object getData(String key) { return user_data.get(key); }
-    public Object getData(String key, Object def) { return hasData(key) ? getData(key) : saveData(key, def); }
+    private void loadBelongings(Runnable callback) {
+        Betflix.belongingsDb().loadAllAsync(list -> {
+            if (list.isEmpty()) {
+                for (Belonging belonging : belongings.values()) {
+                    Betflix.belongingsDb().replace(belonging);
+                }
+            } else {
+                for (Belonging belonging : list) {
+                    for (Belonging s : belongings.values()) if (s.title.equals(belonging.title)) belonging.icon = s.icon;
+                    belongings.put(belonging.title, belonging);
+                }
+            }
 
-    public String getActiveSource() { return (String) getData("active_source", "Pocket"); }
-    public static String formatAmount(int value) { return NumberFormat.getCurrencyInstance().format(value); }
-    public static String formatAmount(float value) { return NumberFormat.getCurrencyInstance().format(value); }
-    public String getBalanceFormat() { return formatAmount(getBalance()); }
+            callback.run();
+        });
+    }
+
+    public String getActiveSource() { return Betflix.settings().getString("active_source"); }
+    public void setActiveSource(MoneySource source) {
+        Betflix.settings().saveString("active_source", source.title);
+        moneySources.forEach((s, m) -> m.setActive(false));
+        source.setActive(true);
+    }
 
     public int getBalance() { return getBalance(getActiveSource()); }
-    public void setBalance(int value, String type) { setBalance(value, type, getActiveSource()); }
+    public int getBalance(String title) { return moneySources.get(title).amount; }
+    public int getDebt() { return Betflix.settings().getInt("debt"); }
 
+    public List<Quiz> getCompletedQuizzes() {
+        return Betflix.quizzes().getQuizList();
+    }
 
-    public int getBalance(String title) { return (int) getData(title); }
-    public void setBalance(int value, String type, String source) {
-        int amt = (int) getData(source);
-        int max = (int) getData(source + "max");
-        int new_bal = Math.max(0, value);
+    public void setBalance(Transaction data) {
+        MoneySource source = moneySources.get(data.source);
+        int newBal = source.amount + data.amount;
+        data.newBal = Math.max(0, newBal);
+        source.amount = data.newBal;
 
-        switch (type) {
-            case "+":
-                saveData(source, amt + new_bal);
-                saveData(source + "max", Math.max(max, amt + new_bal));
-                break;
-            case "-":
-                saveData(source, amt - new_bal);
-                int debt = (int) getData("debt_" + source, 0);
-                saveData("debt_" + source, debt + new_bal);
-                break;
-
-//            < optional, talk with basi (nutsogreat) if needed >
-//            case "*":
-//                saveData(source, amt * new_bal);
-//                saveData(source + "max", Math.max(max, amt * new_bal));
-//                break;
-//            case "/":
-//                saveData(source, amt / new_bal);
-//                break;
-//            case "":
-//                saveData(source, new_bal);
-//                saveData(source + "max", Math.max(max, new_bal));
-//                break;
+        if (data.amount > 0) {
+            source.max = Math.max(source.max, data.newBal);
+        } else {
+          int debt = getDebt() + data.amount;
+          Betflix.settings().saveInt("debt", debt);
         }
+
+        Betflix.moneySourcesDb().replace(source);
+        Betflix.animator().removeAnimation("progress_" + data.source);
+
+        emptyBalance(data);
+        for (WalletManager.Callback listener : listeners) listener.run(data);
+    }
+
+    public void emptyBalance(Transaction t) {
+        int i = 6;
+
+        for (MoneySource item : moneySources.values()) {
+            if (t.source.equals(item.title) && t.newBal == 0 && t.type == Transaction.Type.LOSS) {
+                Betflix.badges().badgeComplete(i);
+
+                Transaction broke = new Transaction(Transaction.Type.BROKE)
+                        .setSource(t.source);
+
+                Betflix.transaction().commit(broke);
+
+                Notification data = new Notification(CardData.Type.CRITICAL)
+                        .setTitle("Balance Depleted! ")
+                        .setDescription("Balance $0 for " + t.source);
+
+                Notification data2 = new Notification(data)
+                        .setTitle(t.source + " has been depleted! ")
+                        .setDescription("You've used up this source of money.")
+                        .setBadgeText("$0");
+
+                Betflix.notifications().show(data, data2);
+            }
+
+            i++;
+        }
+    }
+
+    public void setSold(Belonging data) {
+        data.setSold();
+        Betflix.belongingsDb().replace(data);
+        belongings.get(data.title).sold = true;
+        Betflix.transaction().belonging(data.amount, data.title);
+        Betflix.animator().removeAnimation("progress_" + getActiveSource());
+    }
+
+    public void setWelfare(LocalDate date) {
+        Betflix.settings().saveString("welfare", date.toString());
+        Betflix.transaction().pocket(75, Transaction.Type.WELFARE);
+        Betflix.animator().removeAnimation("progress_" + getActiveSource());
+    }
+
+    public String getWelfare() {
+        return Betflix.settings().getString("welfare");
     }
 }
