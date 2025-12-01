@@ -26,12 +26,12 @@ public class GamesFragment extends Fragment implements GamesMenuFragment.OnGameS
     public View onCreateView(@NonNull LayoutInflater inflater,
                              @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
-        super.onCreateView(inflater, container, savedInstanceState);
+       // super.onCreateView(inflater, container, savedInstanceState);
         View root = inflater.inflate(R.layout.fragment_games, container, false);
         isTablet = root.findViewById(R.id.games_detail_container) != null;
 
         // If first time, put the menu into the left/container area (or the only container)
-        if (savedInstanceState == null) {
+        //if (savedInstanceState == null) {
             FragmentTransaction tx = getChildFragmentManager().beginTransaction();
             tx.replace(R.id.games_menu_container, new GamesMenuFragment());
             tx.commit();
@@ -44,7 +44,7 @@ public class GamesFragment extends Fragment implements GamesMenuFragment.OnGameS
                 tx2.replace(R.id.games_detail_container, FragmentGamesInfo.newInstance(Game.Type.Slots.name()));
                 tx2.commit();
             }
-        }
+       // }
 
         return root;
     }
