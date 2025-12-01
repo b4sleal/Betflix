@@ -76,17 +76,20 @@ public class SlotsScroller extends FrameLayout {
                     @Override
                     public void onAnimationEnd(Animator animator) {
                         setImage(currentImage, old_value % 5);
-                        currentImage.setTranslationY(0);
 
                         if (old_value != rotate_count) {
+                            currentImage.setTranslationY(0);
                             old_value++; // increment before re-call
                             setValueRandom(image, rotate_count);
                         } else {
                             last_result = 0;
                             old_value = 0;
+
                             setImage(nextImage, image);
+                            currentImage.setTranslationY(-h);
+
                             if (eventEnd != null) {
-                                eventEnd.eventEnd(image % 6, rotate_count);
+                                eventEnd.eventEnd(image, rotate_count);
                             }
                         }
                     }

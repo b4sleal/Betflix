@@ -4,8 +4,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/werewolf_bg"
+    android:background="@drawable/blackjack_table_bg"
     tools:context=".games.Slots.SlotsViewScroller.SlotsFragment">
+
+    <!-- CURRENT BALANCE / SCORE -->
+
+    <!-- SLOT REEL WINDOW -->
 
     <TextView
         android:id="@+id/txt_score"
@@ -13,14 +17,13 @@
         android:layout_height="wrap_content"
         android:layout_alignParentStart="true"
         android:layout_alignParentTop="true"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
+        android:layout_marginStart="133dp"
+        android:layout_marginTop="162dp"
         android:padding="12dp"
-        android:text="1000"
-        android:background="@drawable/bg_text"
+        android:text="Balance: $1000"
+        android:textColor="@android:color/white"
         android:textSize="18sp"
-        android:textStyle="bold"
-        android:textColor="@android:color/white" />
+        android:textStyle="bold" />
 
     <FrameLayout
         android:id="@+id/frame"
@@ -56,13 +59,117 @@
         </LinearLayout>
     </FrameLayout>
 
-    <Button
-        android:id="@+id/slotsButton"
-        android:layout_width="wrap_content"
+    <!-- CURRENT BET DISPLAY (CENTERED ABOVE BUTTON ROW) -->
+    <TextView
+        android:id="@+id/txt_bet_amount"
+        android:layout_width="107dp"
         android:layout_height="wrap_content"
-        android:text="Spin"
+        android:layout_above="@id/bet_buttons"
         android:layout_centerHorizontal="true"
-        android:layout_below="@id/frame"
-        android:layout_marginTop="16dp"/>
+        android:layout_marginBottom="8dp"
+        android:paddingLeft="16dp"
+        android:paddingTop="6dp"
+        android:paddingRight="16dp"
+        android:paddingBottom="6dp"
+        android:text="Bet: $20"
+        android:textColor="#FFD700"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <!-- BET / SPIN BUTTON ROW (SIMILAR TO BLACKJACK ACTION BUTTONS) -->
+    <LinearLayout
+        android:id="@+id/bet_buttons"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="12dp"
+        android:layout_marginEnd="12dp"
+        android:layout_marginBottom="111dp"
+        android:textColor="@android:color/white"
+        android:orientation="horizontal">
+
+        <!-- -100 -->
+        <Button
+            android:id="@+id/btn_bet_minus_100"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/button_hit"
+            android:elevation="4dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:text="-100"
+            android:textColor="@android:color/white"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <!-- -10 -->
+        <Button
+            android:id="@+id/btn_bet_minus_10"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/button_stand"
+            android:elevation="4dp"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp"
+            android:text="-10"
+            android:textColor="@android:color/white"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <!-- SPIN -->
+        <Button
+            android:id="@+id/slotsButton"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/button_deal"
+            android:elevation="4dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:text="SPIN"
+            android:textColor="@android:color/white"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <!-- +10 -->
+        <Button
+            android:id="@+id/btn_bet_plus_10"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/button_double"
+            android:elevation="4dp"
+            android:paddingStart="6dp"
+            android:paddingEnd="6dp"
+            android:text="+10"
+            android:textColor="@android:color/white"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <!-- +100 -->
+        <Button
+            android:id="@+id/btn_bet_plus_100"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_marginStart="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/button_deal"
+            android:elevation="4dp"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:text="+100"
+            android:textColor="@android:color/white"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+    </LinearLayout>
 
 </RelativeLayout>

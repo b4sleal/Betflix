@@ -22,14 +22,19 @@ import java.util.Random;
 public class SlotsFragment extends Fragment implements IEventEnd {
     private int reelsFinished = 0;
     private boolean isSpinning = false; // Prevents spam clicking
-    private TextView txtScore;
-    private Button btnSpin;
+    private TextView txtScore, txtBet;
+    private Button btnSpin, btnBetMinus10, btnBetPlus10, btnBetMinus100, btnBetPlus100;
     private SlotsScroller slot1, slot2, slot3;
     private final Random rng = new Random();
     private final Handler main = new Handler(Looper.getMainLooper());
-    private static final int SPIN_COST    = 50;
-    private static final int PRIZE_BIG    = 300;
-    private static final int PRIZE_SMALL  = 100;
+    private static final int BET_MIN = 20;
+    private static final int BET_MAX = 100;
+    private int currentBet = BET_MIN;      // Default value
+    private int lastSpinBet = BET_MIN;     // Bet value updated upon spin
+
+    private static final float SMALL_PRIZE_MULTIPLIER = 0.8f;
+    private static final int   BIG_PRIZE_MULTIPLIER   = 3;
+
     private static final int SYMBOL_COUNT = 6;
     private static final int LOOPS_MIN    = 5;
     private static final int LOOPS_MAX    = 15;
@@ -47,41 +52,54 @@ public class SlotsFragment extends Fragment implements IEventEnd {
         super.onViewCreated(root, savedInstanceState);
 
         txtScore = root.findViewById(R.id.txt_score);
-        btnSpin  = root.findViewById(R.id.slotsButton);
-        slot1    = root.findViewById(R.id.slot1);
-        slot2    = root.findViewById(R.id.slot2);
-        slot3    = root.findViewById(R.id.slot3);
+        txtBet   = root.findViewById(R.id.txt_bet_amount);
+
+        btnSpin          = root.findViewById(R.id.slotsButton);
+        btnBetMinus10 = root.findViewById(R.id.btn_bet_minus_10);
+        btnBetPlus10     = root.findViewById(R.id.btn_bet_plus_10);
+        btnBetMinus100   = root.findViewById(R.id.btn_bet_minus_100);
+        btnBetPlus100    = root.findViewById(R.id.btn_bet_plus_100);
+
+        slot1 = root.findViewById(R.id.slot1);
+        slot2 = root.findViewById(R.id.slot2);
+        slot3 = root.findViewById(R.id.slot3);
+
         updateScoreUi();
+        updateBetUi();
 
         slot1.setEventEnd(this);
         slot2.setEventEnd(this);
         slot3.setEventEnd(this);
 
         btnSpin.setOnClickListener(v -> onSpinClicked());
+
+        // BET BUTTONS
+        btnBetMinus10.setOnClickListener(v -> changeBet(-10));
+        btnBetPlus10.setOnClickListener(v -> changeBet(+10));
+        btnBetMinus100.setOnClickListener(v -> changeBet(-100));
+        btnBetPlus100.setOnClickListener(v -> changeBet(+100));
     }
 
+
     private void onSpinClicked() {
-        // Prevent spam clicking - block if already spinning
-        if (isSpinning) {
-            return;
-        }
+        // Prevent Spin spam
+        if (isSpinning) return;
+
+        // Lock bet to prevent changing wager mid spin
+        lastSpinBet = currentBet;
+        int spinCost = lastSpinBet;
 
         // Check credits
-        if (Betflix.wallet().getBalance() < SPIN_COST) {
+        if (Betflix.wallet().getBalance() < spinCost) {
             Toast.makeText(requireContext(), "NOT ENOUGH CREDITS!", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        // Lock spinning state and disable button
         isSpinning = true;
-        btnSpin.setEnabled(false);
-        btnSpin.setAlpha(0.5f);
+        if (btnSpin != null) btnSpin.setEnabled(false);
 
-        // Refresh UI and deduct points
-        // they dont lose until after
-
-        Betflix.transaction().wager(SPIN_COST, "Slots");
-
+        // Update score
+        Betflix.transaction().wager(spinCost, "Slots");
         updateScoreUi();
 
         // Reset reel finished counter
@@ -95,11 +113,12 @@ public class SlotsFragment extends Fragment implements IEventEnd {
         int loops2 = randomLoops();
         int loops3 = randomLoops();
 
-        // START THE REELS
+        // Start spin
         slot1.setValueRandom(t1, loops1);
         slot2.setValueRandom(t2, loops2);
         slot3.setValueRandom(t3, loops3);
     }
+
 
     @Override
     public void eventEnd(int result, int count) {
@@ -116,29 +135,31 @@ public class SlotsFragment extends Fragment implements IEventEnd {
             int v2 = slot2.getValue();
             int v3 = slot3.getValue();
 
+            // CALCULATE PRIZES FROM THE BET USED FOR THIS SPIN
+            int spinCost   = lastSpinBet;
+            int smallPrize = Math.round(spinCost * SMALL_PRIZE_MULTIPLIER);
+            int bigPrize   = spinCost * BIG_PRIZE_MULTIPLIER;
+
             // Score outcomes
             if (v1 == v2 && v2 == v3) {
-                Betflix.transaction().win(PRIZE_BIG, "Slots");
+                Betflix.transaction().win(bigPrize, "Slots");
                 Toast.makeText(requireContext(), "RAAAHHHH BIG PRIZE", Toast.LENGTH_LONG).show();
             } else if (v1 == v2 || v2 == v3 || v1 == v3) {
-                Betflix.transaction().win(PRIZE_SMALL, "Slots");
+                Betflix.transaction().win(smallPrize, "Slots");
                 Toast.makeText(requireContext(), "YIPPEE SMALL PRIZE", Toast.LENGTH_LONG).show();
             } else {
-                Betflix.transaction().lose(SPIN_COST, "Slots");
+                Betflix.transaction().lose(spinCost, "Slots");
                 Toast.makeText(requireContext(), "YOU LOSE LOL", Toast.LENGTH_LONG).show();
             }
 
             // update score label
             updateScoreUi();
 
-            // Unlock spinning state and re-enable button
             isSpinning = false;
-            if (btnSpin != null) {
-                btnSpin.setEnabled(true);
-                btnSpin.setAlpha(1.0f);
-            }
+            if (btnSpin != null) btnSpin.setEnabled(true);
         });
     }
+
 
     private int randomLoops() {
         return rng.nextInt((LOOPS_MAX - LOOPS_MIN) + 1) + LOOPS_MIN;
@@ -146,7 +167,7 @@ public class SlotsFragment extends Fragment implements IEventEnd {
 
     private void updateScoreUi() {
         if (txtScore != null) {
-            txtScore.setText(String.valueOf(Betflix.wallet().getBalance()));
+            txtScore.setText("Balance: $" + Betflix.wallet().getBalance());
         }
     }
 
@@ -159,13 +180,31 @@ public class SlotsFragment extends Fragment implements IEventEnd {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
-        // Reset state to prevent issues on fragment recreation
-        isSpinning = false;
-        reelsFinished = 0;
         txtScore = null;
+        txtBet   = null;
         btnSpin  = null;
+        btnBetMinus10 = null;
+        btnBetPlus10  = null;
+        btnBetMinus100 = null;
+        btnBetPlus100  = null;
         slot1    = null;
         slot2    = null;
         slot3    = null;
     }
+    private void changeBet(int delta) {
+        int newBet = currentBet + delta;
+
+        if (newBet < BET_MIN) newBet = BET_MIN;
+        if (newBet > BET_MAX) newBet = BET_MAX;
+
+        currentBet = newBet;
+        updateBetUi();
+    }
+
+    private void updateBetUi() {
+        if (txtBet != null) {
+            txtBet.setText("Bet: $" + currentBet);
+        }
+    }
+
 }
