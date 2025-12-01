@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+
+    <string name="game1_type">Slots</string>
+    <string name="game1_title">Slot Machine</string>
+    <string name="game1_icon">slot_machine</string>
+    <string name="game1_link">https://example.com/slots</string>
+
+    <string name="game1_summary">
+        Classic 3-reel slots with near-miss mechanics
+    </string>
+
+    <string name="game1_description">
+        Experience the most popular casino game with realistic near-miss psychology and variable reward schedules. This simulation demonstrates how slot machines are designed to keep players engaged. • House Edge: 2-15%
+    </string>
+
+    <string name="game1_how_to_play">
+        Match 3 symbols across the center line to win;
+        Different symbols have different payout values;
+        Near-misses (2 matching symbols) trigger psychological responses;
+        Each spin is independent - past results don\'t affect future spins;
+        The house edge ensures the casino profits over time
+    </string>
+
+    <string name="game1_watch_for">
+        Notice how often you get "almost wins";
+        Pay attention to how losses feel closer to wins;
+        Track your actual win/loss ratio vs perceived success
+    </string>
+
+
+    <string name="game2_type">Roulette</string>
+    <string name="game2_title">Roulette</string>
+    <string name="game2_icon">roulette_icon</string>
+    <string name="game2_link">https://example.com/roulette</string>
+
+    <string name="game2_summary">
+        European roulette with house edge demonstration
+    </string>
+
+    <string name="game2_description">
+        Play European roulette and see how the house edge works in practice. Understanding probability and expected value is key to recognizing how casinos profit. • House Edge: 2.7%
+    </string>
+
+    <string name="game2_how_to_play">
+        Bet on numbers (0-36), colors (red/black), or ranges (odd/even, high/low);
+        The wheel spins and the ball lands on a number;
+        Number bets pay 35:1, color/range bets pay 1:1;
+        The green "0" is the house edge - it\'s neither red nor black;
+        European roulette has one zero (2.7% edge) vs American with two zeros (5.26% edge)
+    </string>
+
+    <string name="game2_watch_for">
+        The "0" gives the house its mathematical advantage;
+        No betting system can overcome the house edge;
+        Each spin is independent - "hot" or "cold" numbers don\'t exist
+    </string>
+
+
+
+    <string name="game3_type">Blackjack</string>
+    <string name="game3_title">Blackjack</string>
+    <string name="game3_icon">blackjack_cards</string>
+    <string name="game3_link">https://example.com/blackjack</string>
+
+    <string name="game3_summary">
+        21 card game with probability insights
+    </string>
+
+    <string name="game3_description">
+        One of the few casino games where player skill matters. Learn basic strategy and see how even the "best" casino game still favors the house. • House Edge: 0.5-2%
+    </string>
+
+    <string name="game3_how_to_play">
+        Goal: Get closer to 21 than the dealer without going over;
+        Number cards worth face value, face cards worth 10, Ace worth 1 or 11;
+        You can "Hit" (take a card) or "Stand" (keep current hand);
+        Dealer must hit on 16 or below, stand on 17 or above;
+        Blackjack (Ace + 10-value card) pays 3:2
+    </string>
+
+    <string name="game3_watch_for">
+        Even with perfect strategy, the house still has an edge;
+        Dealer rules give the house its advantage;
+        Card counting is difficult and often prohibited
+    </string>
+
+</resources>

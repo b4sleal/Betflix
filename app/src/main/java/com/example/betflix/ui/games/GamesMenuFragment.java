@@ -1,6 +1,8 @@
 package com.example.betflix.ui.games;
 
+import android.content.Context;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,48 +13,55 @@ import androidx.fragment.app.Fragment;
 import androidx.navigation.Navigation;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
+import com.google.android.material.card.MaterialCardView;
 
 import java.util.Locale;
 
 public class GamesMenuFragment extends Fragment {
-    public static long startTime;
+
+    public interface OnGameSelectedListener {
+        void onGameSelected(String gameId);
+    }
+
+    private OnGameSelectedListener listener;
+
+    @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        Fragment parent = getParentFragment();
+        if (parent instanceof OnGameSelectedListener) {
+            listener = (OnGameSelectedListener) parent;
+        } else {
+            throw new RuntimeException("Parent fragment must implement OnGameSelectedListener");
+        }
+    }
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater,
-                             ViewGroup container,
-                             Bundle savedInstanceState) {
+                             @Nullable ViewGroup container,
+                             @Nullable Bundle savedInstanceState) {
         View root = inflater.inflate(R.layout.fragment_games_menu, container, false);
 
-        ImageButton roulette = root.findViewById(R.id.roulette_button);
-        roulette.setOnClickListener(v ->
-                Navigation.findNavController(v).navigate(R.id.action_to_roulette));
+        MaterialCardView slots = root.findViewById(R.id.slots);
+        MaterialCardView roulette = root.findViewById(R.id.roulette);
+        MaterialCardView blackjack = root.findViewById(R.id.blackjack);
 
-        ImageButton poker = root.findViewById(R.id.poker_button);
-        poker.setOnClickListener(v ->
-                Navigation.findNavController(v).navigate(R.id.action_to_poker));
+        // Each click simply notifies the listener with the game id string
+        slots.setOnClickListener(v -> {
+            if (listener != null) listener.onGameSelected(Game.Type.Slots.name());
+        });
 
-        ImageButton blackjack = root.findViewById(R.id.blackjack_button);
-        blackjack.setOnClickListener(v ->
-                Navigation.findNavController(v).navigate(R.id.action_to_blackjack));
+        roulette.setOnClickListener(v -> {
+            Log.d("Roulette", "Roulette button clicked" + (listener != null));
+            if (listener != null) listener.onGameSelected(Game.Type.Roulette.name());
+        });
 
-        ImageButton slots = root.findViewById(R.id.slots_button);
-        slots.setOnClickListener(v ->
-                Navigation.findNavController(v).navigate(R.id.action_to_slots));
+        blackjack.setOnClickListener(v -> {
+            if (listener != null) listener.onGameSelected(Game.Type.Blackjack.name());
+        });
 
 
         return root;
-    }
-
-    @Override
-    public void onResume() {
-        super.onResume();
-        startTime = System.currentTimeMillis();
-    }
-
-    @Override
-    public void onPause() {
-        super.onPause();
-        Betflix.transaction().updateGamblingTime(System.currentTimeMillis() - startTime);
     }
 }

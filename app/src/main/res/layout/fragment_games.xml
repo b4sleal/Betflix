@@ -6,13 +6,9 @@
     android:layout_height="match_parent"
     tools:context=".ui.games.GamesFragment">
 
-    <!-- Nested NavHostFragment that handles internal game navigation -->
-    <fragment
-        android:id="@+id/games_nav_host_fragment"
-        android:name="androidx.navigation.fragment.NavHostFragment"
+    <FrameLayout
+        android:id="@+id/games_menu_container"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        app:navGraph="@navigation/games_navigation"
-        app:defaultNavHost="false" />
+        android:layout_height="wrap_content" />
 
 </FrameLayout>

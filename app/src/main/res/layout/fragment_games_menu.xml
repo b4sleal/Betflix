@@ -1,71 +1,261 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
+    android:background="@color/app_background"
     android:layout_height="match_parent"
     tools:context=".ui.games.GamesMenuFragment">
-
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:gravity="center_horizontal"
-        android:paddingTop="20dp"
-        android:paddingBottom="40dp">
-
-        <GridLayout
-            android:id="@+id/grid"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:columnCount="2"
-            android:rowCount="2"
-            android:layout_gravity="center">
-
-            <ImageButton
-                android:id="@+id/slots_button"
-                android:layout_width="160dp"
-                android:layout_height="200dp"
-                android:src="@mipmap/slots_foreground"
-                android:contentDescription="@string/slots"
-                android:scaleType="centerCrop"
-                android:layout_margin="8dp" />
-
-            <ImageButton
-                android:id="@+id/roulette_button"
-                android:layout_width="160dp"
-                android:layout_height="200dp"
-                android:src="@mipmap/roulette_foreground"
-                android:contentDescription="@string/roulette"
-                android:scaleType="centerCrop"
-                android:layout_margin="8dp" />
-
-            <ImageButton
-                android:id="@+id/poker_button"
-                android:layout_width="160dp"
-                android:layout_height="200dp"
-                android:src="@mipmap/poker_foreground"
-                android:contentDescription="@string/poker"
-                android:scaleType="centerCrop"
-                android:layout_margin="8dp" />
-
-            <ImageButton
-                android:id="@+id/blackjack_button"
-                android:layout_width="160dp"
-                android:layout_height="200dp"
-                android:src="@mipmap/blackjack_foreground"
-                android:contentDescription="@string/blackjack"
-                android:scaleType="centerCrop"
-                android:layout_margin="8dp" />
-        </GridLayout>
-
-        <TextView
-            android:id="@+id/text_games"
+        android:layout_height="wrap_content">
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:textAlignment="center"
-            android:textSize="20sp"/>
+            android:weightSum="2"
+            android:layout_height="wrap_content">
+            <com.google.android.material.card.MaterialCardView
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:id="@+id/slots"
+                android:layout_margin="10dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp"
+                app:cardBackgroundColor="@color/card_background"
+                app:strokeColor="#f92f51"
+                android:layout_width="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="16dp">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="50dp"
+                        android:gravity="center"
+                        android:layout_gravity="center"
+                        android:orientation="vertical"
+                        app:cardCornerRadius="20dp"
+                        app:strokeColor="#f92f51">
+
+                        <ImageView
+                            android:layout_width="70dp"
+                            android:layout_height="70dp"
+                            android:background="#f92f51"
+                            android:padding="14dp"
+                            android:paddingEnd="10dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/slot_machine"
+                            app:tint="#FFFFFF" />
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Slot Machine"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="7dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:layout_height="wrap_content"
+                        android:text="Classic 3-way slot"
+                        android:layout_marginBottom="50dp"
+                        android:textColor="#BBBBBB"
+                        android:textSize="13sp" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:id="@+id/roulette"
+                android:layout_margin="10dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp"
+                app:cardBackgroundColor="@color/card_background"
+                app:strokeColor="#178efc"
+                android:layout_width="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="16dp">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="50dp"
+                        android:gravity="center"
+                        android:layout_gravity="center"
+                        android:orientation="vertical"
+                        app:cardCornerRadius="20dp"
+                        app:strokeColor="#178efc">
+
+                        <ImageView
+                            android:layout_width="70dp"
+                            android:layout_height="70dp"
+                            android:background="#178efc"
+                            android:padding="14dp"
+                            android:paddingEnd="10dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/roulette_icon"
+                            app:tint="#FFFFFF" />
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Roulette"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="7dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:layout_height="wrap_content"
+                        android:text="Wheel of fortune"
+                        android:layout_marginBottom="50dp"
+                        android:textColor="#BBBBBB"
+                        android:textSize="13sp" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+            <com.google.android.material.card.MaterialCardView
+                android:layout_height="wrap_content"
+                android:id="@+id/blackjack"
+                android:layout_weight="1"
+                android:layout_margin="10dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp"
+                app:cardBackgroundColor="@color/card_background"
+                app:strokeColor="#00c563"
+                android:layout_width="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="16dp">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="50dp"
+                        android:gravity="center"
+                        android:layout_gravity="center"
+                        android:orientation="vertical"
+                        app:cardCornerRadius="20dp"
+                        app:strokeColor="#00c563">
+
+                        <ImageView
+                            android:layout_width="70dp"
+                            android:layout_height="70dp"
+                            android:background="#00c563"
+                            android:padding="14dp"
+                            android:paddingEnd="10dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/blackjack_cards"
+                            app:tint="#FFFFFF" />
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <TextView
+                        android:id="@+id/title"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Blackjack"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="7dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:layout_height="wrap_content"
+                        android:id="@+id/description"
+                        android:text="First to 21"
+                        android:layout_marginBottom="50dp"
+                        android:textColor="#BBBBBB"
+                        android:textSize="13sp" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+            <com.google.android.material.card.MaterialCardView
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_margin="10dp"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="4dp"
+                app:cardBackgroundColor="@color/card_background"
+                app:strokeColor="@color/card_outline"
+                android:alpha="0.6"
+                android:layout_width="0dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:gravity="center"
+                    android:padding="16dp">
+
+                    <com.google.android.material.card.MaterialCardView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="50dp"
+                        android:gravity="center"
+                        android:layout_gravity="center"
+                        android:orientation="vertical"
+                        app:cardCornerRadius="20dp"
+                        app:strokeColor="@color/badge_fill">
+
+                        <ImageView
+                            android:layout_width="70dp"
+                            android:layout_height="70dp"
+                            android:background="@color/badge_fill"
+                            android:padding="14dp"
+                            android:paddingEnd="10dp"
+                            android:layout_gravity="center"
+                            android:src="@drawable/gamepad"
+                            app:tint="#FFFFFF" />
+                    </com.google.android.material.card.MaterialCardView>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="More Experiences"
+                        android:textColor="#FFFFFF"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        android:layout_marginTop="7dp" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_marginTop="5dp"
+                        android:layout_height="wrap_content"
+                        android:text="Coming Soon"
+                        android:layout_marginBottom="50dp"
+                        android:textColor="#BBBBBB"
+                        android:textSize="13sp" />
+
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+         </LinearLayout>
     </LinearLayout>
-</ScrollView>
+</LinearLayout>

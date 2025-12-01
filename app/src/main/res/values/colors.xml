@@ -35,4 +35,5 @@
     <color name="quiz_red_divider">#77dc2549</color>
     <color name="grey_text_light">#BBBBBB</color>
 
+    <string name="light_blue">#6887fe</string>
 </resources>

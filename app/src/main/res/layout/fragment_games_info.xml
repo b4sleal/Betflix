@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/app_background"
+    android:fillViewport="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_margin="10dp"
+        android:layout_height="match_parent">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/container"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/card"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:cardBackgroundColor="@color/card_background"
+                app:strokeColor="#2D3748"
+                app:strokeWidth="1dp"
+                app:cardCornerRadius="16dp">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:orientation="vertical"
+                        app:layout_constraintStart_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent">
+
+                        <LinearLayout
+                            android:id="@+id/header"
+                            android:orientation="vertical"
+                            android:layout_width="match_parent"
+                            android:padding="16dp"
+                            android:background="#f92f51"
+                            android:layout_height="wrap_content">
+
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content">
+                                <ImageView
+                                    android:id="@+id/icon"
+                                    android:layout_gravity="center"
+                                    android:layout_width="25dp"
+                                    android:layout_height="25dp"
+                                    android:src="@drawable/slot_machine"
+                                    app:tint="#FFFFFF" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:id="@+id/title"
+                                    android:layout_gravity="center"
+                                    app:layout_constraintStart_toEndOf="@id/icon_card"
+                                    android:layout_marginStart="10dp"
+                                    android:text="Slot Machine"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="17sp"
+                                    android:textStyle="bold" />
+                            </LinearLayout>
+
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:id="@+id/title_description"
+                                android:text="Classic 3-way slots with near-miss mechanics"
+                                android:textColor="#FFFF"
+                                android:textSize="13sp"
+                                app:layout_constraintTop_toBottomOf="@id/icon_card"
+                                app:layout_constraintStart_toStartOf="@id/icon_card"
+                                android:layout_marginTop="10dp" />
+                        </LinearLayout>
+
+                        <androidx.core.widget.NestedScrollView
+                            android:padding="16dp"
+                            android:layout_width="match_parent"
+                            android:layout_height="0dp"
+                            android:layout_weight="1">
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:orientation="vertical">
+                                <LinearLayout
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content">
+                                    <ImageView
+                                        android:layout_gravity="center"
+                                        android:layout_width="17dp"
+                                        android:layout_height="17dp"
+                                        android:src="@drawable/circle_alert"
+                                        app:tint="#c27aff" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_gravity="center"
+                                        app:layout_constraintStart_toEndOf="@id/icon_card"
+                                        android:layout_marginStart="10dp"
+                                        android:text="About this experience"
+                                        android:textColor="#c27aff"
+                                        android:textSize="16sp" />
+                                </LinearLayout>
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="8dp"
+                                    android:id="@+id/game_description"
+                                    app:layout_constraintStart_toEndOf="@id/icon_card"
+                                    android:text="The most popular casino game with realistic near-miss psychology and variable reward schedules. This simulation demonstrates how slot machines are designed to keep players engaged."
+                                    android:textColor="#BBBBBB"
+                                    android:textSize="13sp" />
+
+                                <LinearLayout
+                                    android:layout_marginTop="10dp"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content">
+                                    <ImageView
+                                        android:layout_gravity="center"
+                                        android:layout_width="17dp"
+                                        android:layout_height="17dp"
+                                        android:src="@drawable/circle_alert"
+                                        app:tint="#00d3f3" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_gravity="center"
+                                        app:layout_constraintStart_toEndOf="@id/icon_card"
+                                        android:layout_marginStart="10dp"
+                                        android:text="How to Play"
+                                        android:textColor="#00d3f3"
+                                        android:textSize="16sp" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:id="@+id/how_to_play"
+                                    android:orientation="vertical"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content">
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:layout_marginTop="10dp"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content">
+                                    <ImageView
+                                        android:layout_gravity="center"
+                                        android:layout_width="17dp"
+                                        android:layout_height="17dp"
+                                        android:src="@drawable/circle_alert"
+                                        app:tint="@color/badge_yellow" />
+
+                                    <TextView
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:layout_gravity="center"
+                                        app:layout_constraintStart_toEndOf="@id/icon_card"
+                                        android:layout_marginStart="10dp"
+                                        android:text="What to watch for"
+                                        android:textColor="@color/badge_yellow"
+                                        android:textSize="16sp" />
+                                </LinearLayout>
+
+                                <LinearLayout
+                                    android:id="@+id/watch_for"
+                                    android:orientation="vertical"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content">
+
+                                </LinearLayout>
+                            </LinearLayout>
+                        </androidx.core.widget.NestedScrollView>
+
+                        <LinearLayout
+                            android:orientation="vertical"
+                            android:padding="16dp"
+                            android:gravity="bottom"
+                            android:minHeight="100dp"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/start_game"
+                                android:layout_width="match_parent"
+                                android:minWidth="0dp"
+                                android:visibility="visible"
+                                android:layout_height="40dp"
+                                android:backgroundTint="#f92f51"
+                                android:insetTop="0dp"
+                                android:insetBottom="0dp"
+                                android:paddingHorizontal="8dp"
+                                android:paddingVertical="0dp"
+                                android:text="Play Slots   ➜"
+                                android:textSize="15sp"
+                                app:cornerRadius="8dp"
+                                android:layout_marginTop="0dp"
+                                app:layout_constraintBottom_toTopOf="@id/resource_card"
+                                app:layout_constraintTop_toBottomOf="@id/edu_card">
+                            </com.google.android.material.button.MaterialButton>
+
+                            <com.example.betflix.ui.CardLayout
+                                android:layout_marginBottom="5dp"
+                                android:id="@+id/resource_card"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="20dp"
+                                app:layout_constraintTop_toBottomOf="@id/begin_quiz"
+                                app:layout_constraintBottom_toBottomOf="parent"
+                                app:title="More Information"
+                                app:icon="@drawable/book"
+                                app:description="Learn more about how this game works"
+                                app:type="GAME"/>
+
+                        </LinearLayout>
+                    </LinearLayout>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</FrameLayout>

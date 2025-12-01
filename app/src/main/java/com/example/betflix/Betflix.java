@@ -3,6 +3,7 @@ package com.example.betflix;
 import android.app.Application;
 import android.content.SharedPreferences;
 import com.example.betflix.db.*;
+import com.example.betflix.ui.games.GamesManager;
 import com.example.betflix.ui.home.BadgeManager;
 import com.example.betflix.ui.notifications.NotificationsManager;
 import com.example.betflix.ui.dashboard.TransactionManager;
@@ -27,6 +28,7 @@ public class Betflix extends Application {
     NotificationsDatabase notificationsDb;
     QuizzesDatabase quizzesDb;
 
+    GamesManager games;
     WalletManager wallet;
     TransactionManager transactions;
     BadgeManager badges;
@@ -53,6 +55,7 @@ public class Betflix extends Application {
         notificationsDb = new NotificationsDatabase(this, db);
         quizzesDb = new QuizzesDatabase(this, db);
 
+        games = new GamesManager(this);
         wallet = new WalletManager(this);
         badges = new BadgeManager(this);
         notifications = new NotificationsManager(this);
@@ -81,6 +84,7 @@ public class Betflix extends Application {
 //        });
     }
 
+    public static GamesManager games() { return instance.games; }
     public static WalletManager wallet() { return instance.wallet; }
     public static BadgeManager badges() { return instance.badges; }
     public static NotificationsManager notifications() { return instance.notifications; }

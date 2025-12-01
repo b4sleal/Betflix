@@ -41,20 +41,21 @@ public class Quizzes extends AppCompatActivity
         isTablet = findViewById(R.id.quiz_detail_container) != null;
         quizManager = Betflix.quizzes();
 
-        if (isTablet) {
-            getSupportFragmentManager().beginTransaction()
-                    .replace(R.id.quiz_list_container, new QuizListFragment())
-                    .commit();
-            // Tablet default detail message or blank fragment
-            getSupportFragmentManager().beginTransaction()
-                    .replace(R.id.quiz_detail_container, QuizListInfoFragment.newInstance(1))
-                    .commit();
-        } else {
-            getSupportFragmentManager().beginTransaction()
-                    .replace(R.id.quiz_container, new QuizListFragment())
-                    .commit();
+        if (savedInstanceState == null) {
+            if (isTablet) {
+                getSupportFragmentManager().beginTransaction()
+                        .replace(R.id.quiz_list_container, new QuizListFragment())
+                        .commit();
+                // Tablet default detail message or blank fragment
+                getSupportFragmentManager().beginTransaction()
+                        .replace(R.id.quiz_detail_container, QuizListInfoFragment.newInstance(1))
+                        .commit();
+            } else {
+                getSupportFragmentManager().beginTransaction()
+                        .replace(R.id.quiz_container, new QuizListFragment())
+                        .commit();
+            }
         }
-
         notif_overlay = findViewById(R.id.notification_overlay_container);
 
         notif_overlay.setLayoutManager(new LinearLayoutManager(this));

@@ -61,7 +61,7 @@ public class QuizListFragment extends Fragment {
     @Override
     public void onResume() {
         super.onResume();
-        populateList(); // or whatever method updates the UI
+        populateList();
     }
 
     private void populateList() {

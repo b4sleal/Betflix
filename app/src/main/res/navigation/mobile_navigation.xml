@@ -40,7 +40,4 @@
         android:name="com.example.betflix.ui.profile.ProfileFragment"
         android:label="Profile"
         tools:layout="@layout/fragment_profile"/>
-
-
-
 </navigation>

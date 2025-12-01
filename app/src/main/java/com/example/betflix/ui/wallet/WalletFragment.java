@@ -92,7 +92,6 @@ public class WalletFragment extends Fragment {
 
         quizText.setText(completed + " of " + total + " quizzes complete");
         quizPercent.setText(progress + "%");
-//        quizProgress.setProgress(progress);
 
         Betflix.animator().animateOnce(
                 "progress_quiz",
@@ -100,7 +99,7 @@ public class WalletFragment extends Fragment {
                         ObjectAnimator.ofInt(quizProgress, "progress", quizProgress.getProgress(), progress)
                                 .setDuration(3000)
                                 .start()),
-                () -> quizProgress.post(() -> quizProgress.setProgress(0))
+                () -> quizProgress.post(() -> quizProgress.setProgress(progress))
         );
     }
 
