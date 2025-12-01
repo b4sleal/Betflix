@@ -90,7 +90,7 @@ public class TransactionManager {
         Betflix.badges().badgeComplete(2);
         Transaction T = new Transaction(Transaction.Type.WIN)
                 .setAmount(amount)
-                .setSource("Pocket")
+                .setSource(Betflix.wallet().getActiveSource())
                 .setCategory(game)
                 .setWagers(wagerString);
 

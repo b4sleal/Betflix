@@ -1,7 +1,9 @@
 package com.example.betflix.games.BlackJack.state;
 
+import android.util.Log;
 import com.example.betflix.Betflix;
 import com.example.betflix.games.BlackJack.model.GameEngine;
+import com.example.betflix.ui.profile.ProfileManager;
 import com.example.betflix.ui.wallet.WalletManager;
 
 /**
@@ -28,35 +30,51 @@ public class GameOverState extends GameState {
         engine.enableActions(false);
         
         // SCORE SETTLEMENT LOGIC:
-        // - Initial bet was ALREADY deducted in DealingState when dealing started
-        // - If player doubled, the extra bet was ALREADY deducted in PlayerTurnState
-        // - Now we only ADD back winnings based on the outcome
+        // - Wagers are recorded in DealingState and PlayerTurnState (for doubles)
+        // - Now we settle the outcome: win adds money, lose deducts money, push is neutral
 
         int betAmount = engine.getCurrentBet();
+        long balanceBefore = Betflix.wallet().getBalance();
+        Log.d("BlackjackGame", "=== GAME OVER ===");
+        Log.d("BlackjackGame", "Result: " + message + " | playerWon=" + playerWon + " | isPush=" + isPush);
+        Log.d("BlackjackGame", "Bet amount: $" + betAmount + " | Balance BEFORE: $" + balanceBefore);
         
-//        if (isPush) {
-//            // Push - return the entire bet (player gets their money back)
-////            engine.addToScore(betAmount);
-//            Betflix.transaction().win(betAmount, "Blackjack");
-//        } else
-
-        if (playerWon) {
+        if (isPush) {
+            // Push - no money changes hands, wagers are cancelled
+            // Clear wagers without any balance change
+            Log.d("BlackjackGame", "ACTION: Push - clearing wagers with 0 win");
+            Betflix.transaction().win(0, "Blackjack"); // This clears wagers with zero win
+        } else if (playerWon) {
             if (message.contains("Blackjack")) {
-                // Blackjack pays 3:2 - return bet + win 1.5x
-                // Player gets back: bet + (bet * 1.5) = bet * 2.5
-//                engine.addToScore(betAmount + (int)(betAmount * 1.5));
-                Betflix.transaction().win(betAmount +  (int) (betAmount * 1.5), "Blackjack");
+                // Blackjack pays 3:2 - player wins 1.5x their bet as profit
+                // Net gain = bet * 1.5 (original bet + 50% bonus)
+                int winAmount = betAmount + (int)(betAmount * 1.5);
+                Log.d("BlackjackGame", "ACTION: Blackjack WIN - adding $" + winAmount);
+                Betflix.transaction().win(winAmount, "Blackjack");
             } else {
-                // Regular win pays 1:1 - return bet + win equal amount
-                // Player gets back: bet + bet = bet * 2
-//                engine.addToScore(betAmount * 2);
+                // Regular win pays 1:1 - player wins equal to their bet as profit
+                // Net gain = bet (original bet returned + bet as winnings)
+                Log.d("BlackjackGame", "ACTION: Regular WIN - adding $" + (betAmount * 2));
                 Betflix.transaction().win(betAmount * 2, "Blackjack");
             }
         } else {
+            // Player lost - deduct the bet amount
+            Log.d("BlackjackGame", "ACTION: LOSE - deducting $" + betAmount);
             Betflix.transaction().lose(betAmount, "Blackjack");
         }
-
-        // If player lost: bet was already deducted, no change needed
+        
+        long balanceAfter = Betflix.wallet().getBalance();
+        Log.d("BlackjackGame", "Balance AFTER: $" + balanceAfter + " | Change: $" + (balanceAfter - balanceBefore));
+        
+        // Record game result for profile stats (Games Played / Games Won)
+        if (!isPush) {
+            int winAmount = playerWon ? (int)(balanceAfter - balanceBefore) : 0;
+            Betflix.profile().recordGameResult(playerWon, winAmount);
+            Log.d("BlackjackGame", "Profile stats updated - Won: " + playerWon + " | Win Amount: $" + winAmount);
+        }
+        
+        // Update the score display immediately so player sees the result
+        engine.updateScoreDisplay();
         
         // Clear cards after showing result for a moment, then enable new round
         engine.postDelayed(() -> {

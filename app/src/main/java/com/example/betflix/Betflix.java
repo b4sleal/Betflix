@@ -7,6 +7,7 @@ import com.example.betflix.ui.games.GamesManager;
 import com.example.betflix.ui.home.BadgeManager;
 import com.example.betflix.ui.notifications.NotificationsManager;
 import com.example.betflix.ui.dashboard.TransactionManager;
+import com.example.betflix.ui.profile.ProfileManager;
 import com.example.betflix.ui.quiz.QuizManager;
 import com.example.betflix.ui.wallet.ViewAnimator;
 import com.example.betflix.ui.wallet.WalletManager;
@@ -35,6 +36,7 @@ public class Betflix extends Application {
     NotificationsManager notifications;
     QuizManager quizzes;
     SettingsManager settings;
+    ProfileManager profile;
 
     @Override
     public void onCreate() {
@@ -62,6 +64,7 @@ public class Betflix extends Application {
         transactions = new TransactionManager(this);
         quizzes = new QuizManager(this);
         settings = new SettingsManager(this);
+        profile = new ProfileManager(this);
 
         wallet.loadAsync(loader::onLoadComplete);
         transactions.loadAsync(loader::onLoadComplete);
@@ -91,6 +94,7 @@ public class Betflix extends Application {
     public static TransactionManager transaction() { return instance.transactions; }
     public static ViewAnimator animator() { return instance.animator; }
     public static SettingsManager settings() { return instance.settings; }
+    public static ProfileManager profile() { return instance.profile; }
     public static QuizManager quizzes() { return instance.quizzes; }
     public static Util util() { return instance.util; }
     public static BetflixDatabase db() { return instance.db; }

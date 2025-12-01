@@ -149,11 +149,14 @@ public class RouletteFragment extends Fragment {
                         Boolean status = winning_status(bet_choice, landedon[0], landedon[1]);
 
                         if (status) {
-                            Betflix.transaction().win(bet * winnings(bet_choice), "Roulette");
-                            text = "Won " + (bet * winnings(bet_choice));
+                            int winAmount = bet * winnings(bet_choice);
+                            Betflix.transaction().win(winAmount, "Roulette");
+                            Betflix.profile().recordGameResult(true, winAmount);
+                            text = "Won " + winAmount;
                         }
                         else {
                             Betflix.transaction().lose(bet, "Roulette");
+                            Betflix.profile().recordGameResult(false, 0);
                             text = "Lost " + bet;
                         }
 

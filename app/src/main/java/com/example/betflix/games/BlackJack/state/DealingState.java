@@ -1,5 +1,6 @@
 package com.example.betflix.games.BlackJack.state;
 
+import android.util.Log;
 import com.example.betflix.Betflix;
 import com.example.betflix.games.BlackJack.model.Card;
 import com.example.betflix.games.BlackJack.model.GameEngine;
@@ -17,8 +18,10 @@ public class DealingState extends GameState {
         
         // CRITICAL: Deduct bet from player's bankroll when dealing starts
         // This is the ONLY place the initial bet is deducted
-        //engine.deductFromScore(engine.getCurrentBet());
-        Betflix.transaction().wager(engine.getCurrentBet(), "Blackjack");
+        int bet = engine.getCurrentBet();
+        Log.d("BlackjackGame", "=== NEW HAND ===");
+        Log.d("BlackjackGame", "Placing wager: $" + bet + " | Balance: $" + Betflix.wallet().getBalance());
+        Betflix.transaction().wager(bet, "Blackjack");
 
         // Deal initial 2 cards to player, 2 to dealer
         // Player: face up, face up
