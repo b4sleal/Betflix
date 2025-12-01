@@ -40,6 +40,7 @@ public class SettingsManager {
     public int getInt(String key) {
         return prefs.getInt(key, 0);
     }
+    public void increaseInt(String key) { saveInt(key, getInt(key) + 1); }
 
     public long getLong(String key) {
         return prefs.getLong(key, 0L);

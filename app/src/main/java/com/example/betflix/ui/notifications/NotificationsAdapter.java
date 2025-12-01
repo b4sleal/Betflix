@@ -3,6 +3,7 @@ package com.example.betflix.ui.notifications;
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.Animation;
@@ -17,17 +18,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class NotificationsAdapter extends RecyclerView.Adapter<NotificationsAdapter.NotificationViewHolder> {
-    private final List<Notification> notifications = new ArrayList<>();
+    private final List<Notification> notifications;
     private final Context context;
 
     public NotificationsAdapter(Context context, List<Notification> notifications) {
         this.context = context;
-        this.notifications.addAll(notifications);
-        notifyItemRangeInserted(0, notifications.size());
+        this.notifications = notifications; // REFERENCE, NOT COPIED, super cool
     }
 
     void addTemp(@NonNull Notification data) {
-        notifications.add(0, data);
         notifyItemInserted(0);
 
         // auto-remove after 8 seconds
@@ -35,7 +34,8 @@ public class NotificationsAdapter extends RecyclerView.Adapter<NotificationsAdap
             int index = notifications.indexOf(data);
             if (index >= 0) {
                 notifications.remove(index);
-                notifyItemRemoved(index);
+
+                Betflix.notifications().refreshTempAdapters(index);
                 Betflix.notifications().notify(data);
             }
         }, 20000);
@@ -49,7 +49,7 @@ public class NotificationsAdapter extends RecyclerView.Adapter<NotificationsAdap
     @NonNull
     @Override
     public NotificationViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        NotificationCard card = new NotificationCard(context).bind(new Notification(CardData.Type.INFO));
+        NotificationCard card = new NotificationCard(context);
         return new NotificationViewHolder(card);
     }
 
@@ -74,6 +74,7 @@ public class NotificationsAdapter extends RecyclerView.Adapter<NotificationsAdap
 
             notifications.remove(index);
             notifyItemRemoved(index);
+            Betflix.notifications().refreshTempAdapters(index);
             Betflix.notifications().deleteNotification(data);
             Betflix.notifications().notify(data);
         });

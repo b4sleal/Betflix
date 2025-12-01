@@ -56,17 +56,20 @@ public class Quizzes extends AppCompatActivity
                         .commit();
             }
         }
-        notif_overlay = findViewById(R.id.notification_overlay_container);
 
-        notif_overlay.setLayoutManager(new LinearLayoutManager(this));
-        notif_overlay.setItemAnimator(null);
+        Betflix.notifications().createTempContainer(this, R.id.notification_overlay_container);
 
-        adapter = new NotificationsAdapter(this, new ArrayList<>());
-        notif_overlay.setAdapter(adapter);
-        Betflix.notifications().attachTempAdapter(adapter);
-        Betflix.notifications().listen(notif ->
-                notif_overlay.post(() -> notif_overlay.scrollToPosition(0))
-        );
+//        notif_overlay = findViewById(R.id.notification_overlay_container);
+//
+//        notif_overlay.setLayoutManager(new LinearLayoutManager(this));
+//        notif_overlay.setItemAnimator(null);
+//
+//        adapter = new NotificationsAdapter(this, new ArrayList<>());
+//        notif_overlay.setAdapter(adapter);
+//        Betflix.notifications().attachTempAdapter(adapter);
+//        Betflix.notifications().listen(notif ->
+//                notif_overlay.post(() -> notif_overlay.scrollToPosition(0))
+//        );
     }
 
     // User selected a quiz from the list

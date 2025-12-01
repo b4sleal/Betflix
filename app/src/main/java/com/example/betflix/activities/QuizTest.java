@@ -59,8 +59,6 @@ public class QuizTest extends AppCompatActivity
 
         current = quiz.answers.size();
 
-        Log.d("Current", "" + current);
-
         // Bind header UI
         questionStatus = findViewById(R.id.question_status);
         questionProgressText = findViewById(R.id.question_progress_text);
@@ -72,18 +70,6 @@ public class QuizTest extends AppCompatActivity
 
         showQuestion();
         updateProgress();
-
-        notif_overlay = findViewById(R.id.notification_overlay_container);
-
-        notif_overlay.setLayoutManager(new LinearLayoutManager(this));
-        notif_overlay.setItemAnimator(null);
-
-        adapter = new NotificationsAdapter(this, new ArrayList<>());
-        notif_overlay.setAdapter(adapter);
-        Betflix.notifications().attachTempAdapter(adapter);
-        Betflix.notifications().listen(notif ->
-                notif_overlay.post(() -> notif_overlay.scrollToPosition(0))
-        );
     }
 
     private void showQuestion() {
@@ -138,10 +124,15 @@ public class QuizTest extends AppCompatActivity
         for (int i = 0; i < quiz.questions.size(); i++)
             if (quiz.compareAnswers(quiz.answers.get(i), i)) score += 1;
 
+        if (score == quiz.questions.size())
+            Betflix.badges().badgeComplete("Quiz Whiz");
+
         if (score >= pass) {
             quiz.setStatus(Quiz.Status.COMPLETED);
             Quiz nextQuiz = quizManager.nextQuiz(quizId);
             if (nextQuiz != null) nextQuiz.setStatus(Quiz.Status.AVAILABLE);
+            else Betflix.badges().badgeComplete("Scholar");
+
         } else quiz.setStatus(Quiz.Status.FAILED);
 
         quiz.setTimestamp(System.currentTimeMillis());
@@ -168,7 +159,6 @@ public class QuizTest extends AppCompatActivity
         questionStatus.setText("Question " + current + "/" + total);
         questionProgressText.setText(pct + "%");
 
-       // if (current == quiz.answers.size()) progressBar.post(() -> progressBar.setProgress(0));
         progressBar.post(() ->
                 ObjectAnimator.ofInt(progressBar, "progress", progressBar.getProgress(), pct)
                         .setDuration(1500)

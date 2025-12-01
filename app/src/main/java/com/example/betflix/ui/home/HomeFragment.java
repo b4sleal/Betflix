@@ -75,7 +75,7 @@ public class HomeFragment extends Fragment {
     private void addBadges() {
         List<Badge> badges = new ArrayList<>();
         for (int i = 0; i < 10; i ++) {
-            badges.add(new Badge("", "", "", "", R.drawable.refresh_ccw));
+            badges.add(new Badge("Loading", "", "", "", R.drawable.refresh_ccw));
         }
 
         LinearLayoutManager layout = new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false);

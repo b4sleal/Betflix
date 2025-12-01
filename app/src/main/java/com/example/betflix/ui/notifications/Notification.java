@@ -10,9 +10,11 @@ public class Notification {
     public String badgeText;
     public CardData.Type type;
     public boolean animate = true;
+    long timestamp;
 
     public Notification(CardData.Type type) {
         this.type = type;
+        this.timestamp = System.currentTimeMillis();
     }
 
     public Notification(Notification data) {
@@ -22,6 +24,7 @@ public class Notification {
         this.badgeText = data.badgeText;
         this.iconRes = data.iconRes;
         this.type = data.type;
+        this.timestamp = System.currentTimeMillis();
     }
 
     public Notification setId(int id) { this.id = id; return this; }

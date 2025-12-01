@@ -112,10 +112,16 @@ public class WalletManager {
         Betflix.moneySourcesDb().replace(source);
         Betflix.animator().removeAnimation("progress_" + data.source);
 
+        updateStats(data);
         emptyBalance(data);
         for (WalletManager.Callback listener : listeners) listener.run(data);
     }
 
+    public void updateStats(Transaction t) {
+        int debt = Betflix.settings().getInt("debt");
+
+        if (debt > 1000) Betflix.badges().badgeComplete("Deep in Debt");
+    }
     public void emptyBalance(Transaction t) {
         int i = 6;
 

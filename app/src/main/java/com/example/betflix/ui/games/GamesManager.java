@@ -1,6 +1,9 @@
 package com.example.betflix.ui.games;
 
 import android.content.Context;
+import com.example.betflix.Betflix;
+import com.example.betflix.SettingsManager;
+import com.example.betflix.ui.dashboard.Transaction;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -25,6 +28,29 @@ public class GamesManager {
                     .setHowToPlay(getString(key + "_how_to_play"))
                     .setWatchFor(getString(key + "_watch_for"))
             );
+        }
+    }
+
+    public void updateGameStats(Transaction tr) {
+        SettingsManager settings = Betflix.settings();
+        if (tr.type == Transaction.Type.LOSS || tr.type == Transaction.Type.WIN) {
+            switch (Game.Type.valueOf(tr.category)) {
+                case Slots:
+                    settings.increaseInt(Game.Type.Slots.name() + "_gamesPlayed");
+                    break;
+                case Blackjack:
+                    settings.increaseInt(Game.Type.Blackjack.name() + "_gamesPlayed");
+                    break;
+                case Roulette:
+                    settings.increaseInt(Game.Type.Roulette.name() + "_gamesPlayed");
+                    break;
+            }
+
+            boolean slots = settings.getInt(Game.Type.Slots.name() + "_gamesPlayed") > 0;
+            boolean bj = settings.getInt(Game.Type.Blackjack.name() + "_gamesPlayed")> 0;
+            boolean rl = settings.getInt(Game.Type.Roulette.name() + "_gamesPlayed")> 0;
+
+            if (slots && bj && rl) Betflix.badges().badgeComplete("The Tester");
         }
     }
 

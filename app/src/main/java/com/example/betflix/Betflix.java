@@ -45,9 +45,9 @@ public class Betflix extends Application {
         animator = new ViewAnimator(this);
 
         db = new BetflixDatabase(this);
-     //   db.onUpgrade(db.getWritableDatabase(), 1, 5);
-        //SharedPreferences prefs = getSharedPreferences("settings", MODE_PRIVATE);
-       // prefs.edit().clear().apply();
+        db.onUpgrade(db.getWritableDatabase(), 1, 5);
+        SharedPreferences prefs = getSharedPreferences("settings", MODE_PRIVATE);
+        prefs.edit().clear().apply();
 
         moneySourcesDb = new MoneySourcesDatabase(this, db);
         belongingsDb = new BelongingsDatabase(this, db);

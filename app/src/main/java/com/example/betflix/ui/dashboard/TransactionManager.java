@@ -100,6 +100,7 @@ public class TransactionManager {
 
     public void lose(int amount, String game) {
         String wagerString = wagers.stream().map(s -> "" + s.id).collect(Collectors.joining(","));
+        Betflix.badges().badgeComplete(3);
         Transaction T = new Transaction(Transaction.Type.LOSS)
                 .setAmount(-amount)
                 .setSource(Betflix.wallet().getActiveSource())
@@ -172,5 +173,7 @@ public class TransactionManager {
             sessionsPlayed += 1;
             Betflix.settings().saveInt("sessionsPlayed", sessionsPlayed);
         }
+
+        Betflix.games().updateGameStats(transaction);
     }
 }

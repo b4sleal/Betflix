@@ -93,25 +93,4 @@
             android:layout_height="wrap_content"
             android:orientation="vertical"/>
     </LinearLayout>
-
-    <FrameLayout
-        android:id="@+id/notification_overlay"
-        android:layout_width="260dp"
-        android:layout_height="300dp"
-        android:clickable="false"
-        android:focusable="false"
-        android:layout_gravity="end">
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/notification_overlay_container"
-            android:layout_width="260dp"
-            android:layout_height="wrap_content"
-            android:clipToPadding="false"
-            android:padding="16dp"
-            android:overScrollMode="never"
-            android:clickable="false"
-            android:focusable="false"
-            android:clipChildren="false" />
-    </FrameLayout>
-
 </FrameLayout>

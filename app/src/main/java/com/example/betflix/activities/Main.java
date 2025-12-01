@@ -66,17 +66,20 @@ public class Main extends AppCompatActivity {
             navView.setSelectedItemId(R.id.navigation_profile);
         });
 
-        notif_overlay = findViewById(R.id.notification_overlay_container);
+        Betflix.notifications().createTempContainer(this, R.id.notification_overlay_container);
 
-        notif_overlay.setLayoutManager(new LinearLayoutManager(this));
-        notif_overlay.setItemAnimator(null);
+//        notif_overlay = findViewById(R.id.notification_overlay_container);
+//
+//        notif_overlay.setLayoutManager(new LinearLayoutManager(this));
+//        notif_overlay.setItemAnimator(null);
+//
+//        adapter = new NotificationsAdapter(this, new ArrayList<>());
+//        notif_overlay.setAdapter(adapter);
+//        Betflix.notifications().attachTempAdapter(adapter);
+//        Betflix.notifications().listen(notif ->
+//                notif_overlay.post(() -> notif_overlay.scrollToPosition(0))
+//        );
 
-        adapter = new NotificationsAdapter(this, new ArrayList<>());
-        notif_overlay.setAdapter(adapter);
-        Betflix.notifications().attachTempAdapter(adapter);
-        Betflix.notifications().listen(notif ->
-                notif_overlay.post(() -> notif_overlay.scrollToPosition(0))
-        );
     }
 
     public void showNotifs() {

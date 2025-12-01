@@ -1,11 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+<!--    TESTED -->
     <string name="badge1_title">Getting Started</string>
     <string name="badge1_description">Opened the app for the first time.</string>
     <string name="badge1_edu_text">Welcome! Let\'s see how gambling mechanics really work.</string>
     <string name="badge1_link"></string>
 	<string name="badge1_icon">star</string>
 
+    <!--    TESTED -->
     <string name="badge2_title">First Win</string>
     <string name="badge2_description">Won your first game.</string>
     <string name="badge2_edu_text">That first win feels good. This initial positive reinforcement is a powerful tactic used to keep players engaged.</string>
@@ -30,36 +32,42 @@
     <string name="badge5_link"></string>
 	<string name="badge5_icon">star</string>
 
+    <!--    TESTED -->
     <string name="badge6_title">Tapped Out</string>
     <string name="badge6_description">Pocket money hit $0 for the first time.</string>
     <string name="badge6_edu_text">You\'ve used up your pocket money. In a real-world scenario, this is a critical moment where a person might stop, or look for other sources of money.</string>
     <string name="badge6_link"></string>
 	<string name="badge6_icon">hands_coins</string>
 
+    <!--    TESTED -->
     <string name="badge7_title">Plastic Hope</string>
     <string name="badge7_description">Used a Credit Card to get funds.</string>
     <string name="badge7_edu_text">You\'ve turned to credit. 90% of people with a gambling addiction use credit cards or loans.</string>
     <string name="badge7_link">https://www.debt.org/advice/gambling-addiction/</string>
 	<string name="badge7_icon">credit_card</string>
 
+    <!--    TESTED -->
     <string name="badge8_title">Risky Business</string>
     <string name="badge8_description">Used Work Embezzlement funds.</string>
     <string name="badge8_edu_text">You\'ve stolen from work. This is a common and tragic consequence, 30% of people with a gambling addiction have stolen from their job.</string>
     <string name="badge8_link">https://www.unlv.edu/sites/default/files/2f/ProblemGambling-GamblingCrime.pdf</string>
 	<string name="badge8_icon">business</string>
 
+    <!--    TESTED -->
     <string name="badge9_title">Family Matters</string>
     <string name="badge9_description">Took a loan from Family.</string>
     <string name="badge9_edu_text">You\'re borrowing from loved ones. 51% of online gamblers borrow money from friends or family.</string>
     <string name="badge9_link">https://www.healthdirect.gov.au/gambling-addiction-impacts-on-family-and-friends</string>
 	<string name="badge9_icon">users</string>
 
+    <!--    TESTED -->
     <string name="badge10_title">Strained Friendship</string>
     <string name="badge10_description">Took a loan from Close Friends.</string>
     <string name="badge10_edu_text">Borrowing from friends can strain relationships. 51% of online gamblers borrow from friends/family, which can lead to social isolation.</string>
     <string name="badge10_link">https://www.healthdirect.gov.au/gambling-addiction-impacts-on-family-and-friends</string>
 	<string name="badge10_icon">handshake</string>
 
+    <!--    TESTED -->
     <string name="badge11_title">Student\'s Gamble</string>
     <string name="badge11_description">Used Tuition money to gamble.</string>
     <string name="badge11_edu_text">This is a high-risk move. 16.7% of students have used their student loans to gamble.</string>
@@ -85,16 +93,18 @@
 	<string name="badge14_icon">star</string>
 
     <string name="badge15_title">Chasing Funds</string>
-    <string name="badge15_description">Used 3+ different non-pocket money sources in one session.</string>
+    <string name="badge15_description">Used 3+ different non-pocket money sources.</string>
     <string name="badge15_edu_text">You\'re pulling money from multiple sources at once. This \'chasing\' behavior is a major red flag for loss of control.</string>
     <string name="badge15_link"></string>
 	<string name="badge15_icon">star</string>
 
+<!--    WHOEVER DID SLOTS HAS TO MAKE THIS A FEATURE -->
     <string name="badge16_title">So Close!</string>
     <string name="badge16_description">Experienced a \'near-miss\' in Slots.</string>
     <string name="badge16_edu_text">That was close! This \'deliberate near-miss\' is a predatory tactic designed to trick your brain into thinking you\'re about to win, encouraging you to spin again.</string>
     <string name="badge16_link">https://www.scientificamerican.com/article/how-casinos-use-psychology-to-get-you-to-gamble/</string>
 	<string name="badge16_icon">star</string>
+
 
     <string name="badge17_title">Chasing Losses</string>
     <string name="badge17_description">Placed 5 bets in a row immediately after 5 losses.</string>
@@ -103,7 +113,7 @@
 	<string name="badge17_icon">star</string>
 
     <string name="badge18_title">Rage Bet</string>
-    <string name="badge18_description">Placed a max bet immediately after losing a min bet.</string>
+    <string name="badge18_description">Placed a bigger bet immediately after losing a bet.</string>
     <string name="badge18_edu_text">This is \'ragebaiting\' or \'tilting.\' Emotional betting, often driven by frustration, leads to poor decisions and bigger losses, which casinos rely on.</string>
     <string name="badge18_link">https://www.psychologytoday.com/ca/blog/in-excess/201609/all-the-rage-0</string>
 	<string name="badge18_icon">star</string>
@@ -193,7 +203,7 @@
 	<string name="badge32_icon">star</string>
 
     <string name="badge33_title">Credit Ruined</string>
-    <string name="badge33_description">Maxed out all credit cards and ruined your credit score.</string>
+    <string name="badge33_description">Maxed credit cards and friendly loans and ruined your credit score.</string>
     <string name="badge33_edu_text">Your credit score has plummeted. This will make it difficult to get a loan, rent an apartment, or even get a phone plan for years.</string>
     <string name="badge33_link">https://www.equifax.co.uk/resources/loans-and-credit/how-can-gambling-affect-my-credit-score.html</string>
 	<string name="badge33_icon">star</string>

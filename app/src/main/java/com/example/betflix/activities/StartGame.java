@@ -48,6 +48,8 @@ public class StartGame extends AppCompatActivity {
         getSupportFragmentManager().beginTransaction()
                 .replace(R.id.game_container, gameFragment)
                 .commit();
+
+        Betflix.notifications().createTempContainer(this, R.id.notification_overlay_container);
     }
 
     public void onResume() {

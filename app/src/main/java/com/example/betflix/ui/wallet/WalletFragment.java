@@ -49,6 +49,7 @@ public class WalletFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        Betflix.badges().badgeComplete("Checking the Books");
 
         moneySourceContainer = view.findViewById(R.id.sourceOfMoneyGrid);
         belongingsSourceContainer = view.findViewById(R.id.belongings_container);
@@ -63,7 +64,6 @@ public class WalletFragment extends Fragment {
         quizProgress = view.findViewById(R.id.quizProgress);
         quizText = view.findViewById(R.id.quiz_count);
         quizPercent = view.findViewById(R.id.quiz_percent);
-
 
 
         init();
@@ -114,6 +114,7 @@ public class WalletFragment extends Fragment {
         welfareButton.setOnClickListener(v -> {
             LocalDate today = LocalDate.now();
             String saved = manager.getWelfare();
+            Betflix.badges().badgeComplete("Last Resort");
 
             if (saved.isEmpty() || !LocalDate.parse(saved).isEqual(today)) {
                 Toast.makeText(getContext(), "Collected welfare!", Toast.LENGTH_SHORT).show();
@@ -197,6 +198,7 @@ public class WalletFragment extends Fragment {
                     return;
                 }
 
+                Betflix.badges().badgeComplete("Pawn Shop");
                 manager.setSold(data);
                 refreshAllWallet();
             });

@@ -81,4 +81,14 @@ public class BadgeManager {
             editor.apply();
         }
     }
+
+    public void badgeComplete(String title) {
+        for (int i = 0; i < list.size(); i++) {
+            if (list.get(i).title.toLowerCase().trim()
+                    .equals(title.toLowerCase().trim())) {
+                Log.d("BadgeManager", "Badge complete: " + title + " " + i);
+                badgeComplete(i + 1);
+            }
+        }
+    }
 }
