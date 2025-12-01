@@ -21,6 +21,7 @@ import java.util.Random;
 
 public class SlotsFragment extends Fragment implements IEventEnd {
     private int reelsFinished = 0;
+    private boolean isSpinning = false; // Prevents spam clicking
     private TextView txtScore;
     private Button btnSpin;
     private SlotsScroller slot1, slot2, slot3;
@@ -60,11 +61,21 @@ public class SlotsFragment extends Fragment implements IEventEnd {
     }
 
     private void onSpinClicked() {
+        // Prevent spam clicking - block if already spinning
+        if (isSpinning) {
+            return;
+        }
+
         // Check credits
         if (Betflix.wallet().getBalance() < SPIN_COST) {
             Toast.makeText(requireContext(), "NOT ENOUGH CREDITS!", Toast.LENGTH_SHORT).show();
             return;
         }
+
+        // Lock spinning state and disable button
+        isSpinning = true;
+        btnSpin.setEnabled(false);
+        btnSpin.setAlpha(0.5f);
 
         // Refresh UI and deduct points
         // they dont lose until after
@@ -119,6 +130,13 @@ public class SlotsFragment extends Fragment implements IEventEnd {
 
             // update score label
             updateScoreUi();
+
+            // Unlock spinning state and re-enable button
+            isSpinning = false;
+            if (btnSpin != null) {
+                btnSpin.setEnabled(true);
+                btnSpin.setAlpha(1.0f);
+            }
         });
     }
 
@@ -141,6 +159,9 @@ public class SlotsFragment extends Fragment implements IEventEnd {
     @Override
     public void onDestroyView() {
         super.onDestroyView();
+        // Reset state to prevent issues on fragment recreation
+        isSpinning = false;
+        reelsFinished = 0;
         txtScore = null;
         btnSpin  = null;
         slot1    = null;

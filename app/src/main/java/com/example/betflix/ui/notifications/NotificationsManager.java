@@ -54,6 +54,11 @@ public class NotificationsManager {
     public void createTempContainer(AppCompatActivity context , int resId) {
         RecyclerView notif_overlay = context.findViewById(resId);
 
+        // Guard against missing notification overlay in layout
+        if (notif_overlay == null) {
+            return;
+        }
+
         notif_overlay.setLayoutManager(new LinearLayoutManager(context));
         notif_overlay.setItemAnimator(null);
 
