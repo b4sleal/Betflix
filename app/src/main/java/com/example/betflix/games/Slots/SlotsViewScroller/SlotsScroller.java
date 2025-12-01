@@ -6,13 +6,26 @@ import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.widget.FrameLayout;
 import android.widget.ImageView;
+
 import com.example.betflix.R;
 
+import java.util.Random;
+
 public class SlotsScroller extends FrameLayout {
-    private static final int ANIMATION_DURATION = 150;
+    // base spin duration
+    private static final int BASE_ANIMATION_DURATION = 300;
+    // extra long spin duration for suspense
+    private static final int LONG_SPIN_BONUS_DURATION = 200;
+    // 25% chance to do long spin animation
+    private static final float LONG_SPIN_CHANCE = 0.25f;
+    private static final int SYMBOL_COUNT = 8;
+
     private ImageView currentImage, nextImage;
     private int last_result = 0, old_value = 0;
     private IEventEnd eventEnd;
+
+    private final Random random = new Random();
+    private boolean longSpinActive = false;
 
     public SlotsScroller(Context context) {
         super(context);
@@ -42,9 +55,11 @@ public class SlotsScroller extends FrameLayout {
             return;
         }
 
-        // Defer size-based translation until after measure (getHeight() is 0 in init)
+        // Ensure nextImage starts off screen (below)
         post(() -> {
-            if (nextImage != null) nextImage.setTranslationY(getHeight());
+            if (nextImage != null) {
+                nextImage.setTranslationY(getHeight());
+            }
         });
     }
 
@@ -52,22 +67,49 @@ public class SlotsScroller extends FrameLayout {
         this.eventEnd = eventEnd;
     }
 
+    /**
+     * Starts / continues the spin animation.
+     * @param image        final symbol value (0..7) we want to end on
+     * @param rotate_count how many "steps" this reel should spin
+     */
     public void setValueRandom(int image, int rotate_count) {
         if (currentImage == null || nextImage == null) return;
 
+        // For the first step of this spin, decide if this is a "long" spin
+        if (old_value == 0) {
+            longSpinActive = random.nextFloat() < LONG_SPIN_CHANCE;
+        }
+
         final int h1 = getHeight();
-        final int h2 = nextImage.getHeight();
+        final int h2 = (nextImage != null) ? nextImage.getHeight() : 0;
         final int h  = (h1 > 0 ? h1 : (h2 > 0 ? h2 : 1));
 
+        // Total duration per step (base + optional extra duration)
+        final int duration = BASE_ANIMATION_DURATION
+                + (longSpinActive ? LONG_SPIN_BONUS_DURATION : 0);
+
+        int remainingSteps = rotate_count - old_value;
+        boolean isFinalStep = (remainingSteps <= 1);
+
+        // If final symbol, show. Otherwise, randomize symbol
+        int symbolForThisStep = isFinalStep
+                ? image
+                : random.nextInt(SYMBOL_COUNT);
+
+
+        setImage(nextImage, symbolForThisStep);
+
+        // currentImage slides out of view (upwards)
         currentImage.animate()
                 .translationY(-h)
-                .setDuration(ANIMATION_DURATION)
+                .setDuration(duration)
                 .start();
 
+        // nextImage starts below and slides into place
         nextImage.setTranslationY(h);
         nextImage.animate()
                 .translationY(0)
-                .setDuration(ANIMATION_DURATION)
+                .setDuration(duration)
                 .setListener(new Animator.AnimatorListener() {
                     @Override public void onAnimationStart(Animator animator) {}
                     @Override public void onAnimationCancel(Animator animator) {}
@@ -75,21 +117,28 @@ public class SlotsScroller extends FrameLayout {
 
                     @Override
                     public void onAnimationEnd(Animator animator) {
-                        setImage(currentImage, old_value % 5);
+                        Object tag = nextImage.getTag();
+                        int symbol = (tag == null) ? Util.SEVEN : Integer.parseInt(tag.toString());
 
-                        if (old_value != rotate_count) {
-                            currentImage.setTranslationY(0);
-                            old_value++; // increment before re-call
+                        setImage(currentImage, symbol);
+                        currentImage.setTranslationY(0);
+
+                        // MOVE nextImage BACK BELOW READY FOR THE NEXT STEP
+                        nextImage.setTranslationY(h);
+
+                        old_value++;
+
+                        if (old_value < rotate_count) {
+                            // MORE STEPS LEFT - CONTINUE SPINNING
                             setValueRandom(image, rotate_count);
                         } else {
-                            last_result = 0;
-                            old_value = 0;
-
-                            setImage(nextImage, image);
-                            currentImage.setTranslationY(-h);
+                            // SPIN FINISHED
+                            last_result = symbol;
+                            old_value   = 0;
+                            longSpinActive = false;
 
                             if (eventEnd != null) {
-                                eventEnd.eventEnd(image, rotate_count);
+                                eventEnd.eventEnd(symbol, rotate_count);
                             }
                         }
                     }
@@ -99,18 +148,21 @@ public class SlotsScroller extends FrameLayout {
     private void setImage(ImageView target, int value){
         if (target == null) return;
 
-        if (value == Util.SEVEN)            target.setImageResource(R.drawable.seven);
-        if (value == Util.ORANGE)           target.setImageResource(R.drawable.orange);
-        if (value == Util.LEMON)            target.setImageResource(R.drawable.lemon);
-        if (value == Util.TRIPLE)           target.setImageResource(R.drawable.triple);
-        if (value == Util.WATERMELON)       target.setImageResource(R.drawable.watermelon);
+        if (value == Util.SEVEN)      target.setImageResource(R.drawable.seven);
+        if (value == Util.ORANGE)     target.setImageResource(R.drawable.orange);
+        if (value == Util.LEMON)      target.setImageResource(R.drawable.lemon);
+        if (value == Util.TRIPLE)     target.setImageResource(R.drawable.triple);
+        if (value == Util.WATERMELON) target.setImageResource(R.drawable.watermelon);
+        if (value == Util.DOLLAR) target.setImageResource(R.drawable.dollar);
+        if (value == Util.DIAMOND) target.setImageResource(R.drawable.diamond);
+        if (value == Util.BAR) target.setImageResource(R.drawable.bar);
 
         target.setTag(value);
         last_result = value;
     }
 
     public int getValue(){
-        Object tag = (nextImage != null) ? nextImage.getTag() : null;
+        Object tag = (currentImage != null) ? currentImage.getTag() : null;
         return (tag == null) ? 0 : Integer.parseInt(tag.toString());
     }
 }
