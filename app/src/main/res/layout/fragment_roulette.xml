@@ -5,6 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@drawable/blackjack_table_bg"
     tools:context="com.example.betflix.activities.Main">
 
     <Button
@@ -15,7 +16,67 @@
         android:layout_centerHorizontal="true"
         android:text="@string/spin_text"
         style="@style/RouletteButtonStyleNeutral"/>
+    <LinearLayout
+        android:id="@+id/roul_table_simple"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_below="@id/imRoulette">
+        <Button
+            android:id="@+id/roul_simple_red"
+            android:layout_height="wrap_content"
+            android:layout_width="0dp"
+            android:layout_gravity="fill"
+            android:layout_weight="1"
+            android:padding="0dp"
+            android:text="@string/roul_red"
+            style="@style/RouletteButtonStyleRed"/>
+        <Button
+            android:id="@+id/roul_simple_green"
+            android:layout_height="wrap_content"
+            android:layout_width="0dp"
+            android:layout_gravity="fill"
+            android:layout_weight="1"
+            android:padding="0dp"
+            android:text="@string/roul_green"
+            style="@style/RouletteButtonStyleGreen"/>
+        <Button
+            android:id="@+id/roul_simple_black"
+            android:layout_height="wrap_content"
+            android:layout_width="0dp"
+            android:layout_gravity="fill"
+            android:layout_weight="1"
+            android:padding="0dp"
+            android:text="@string/roul_black"
+            style="@style/RouletteButtonStyleBlack"/>
+    </LinearLayout>
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/roul_toggle"
+        android:id="@+id/roul_history"
+        android:textAlignment="center"
+        android:text="@string/roul_history"
+        android:textSize="14sp"
+        android:textColor="@color/white"
+        android:layout_centerHorizontal="true"/>
+    <androidx.recyclerview.widget.RecyclerView
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@id/roul_bets"
+        android:id="@+id/roul_pastrolls"
+        android:layout_below="@id/roul_history"
+        android:layout_marginTop="10dp"
+        android:layout_marginRight="10dp"
+        android:layout_marginLeft="10dp"
+        android:layout_marginBottom="10dp">
+
+    </androidx.recyclerview.widget.RecyclerView>
+
     <GridLayout
+        android:visibility="invisible"
+        android:id="@+id/roul_table_complex"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_alignParentStart="true"
@@ -577,6 +638,27 @@
             </LinearLayout>
         </GridLayout>
     </GridLayout>
+    <LinearLayout
+        android:id="@+id/roul_toggle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/roul_table_complex">
+        <androidx.appcompat.widget.SwitchCompat
+            android:id="@+id/roul_simplify"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_gravity="fill"/>
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_weight="1"
+            android:text="@string/roul_toggle"
+            android:textColor="#FFFFFF"
+            android:textSize="24sp"/>
+    </LinearLayout>
+
     <TextView
         android:id="@+id/roll_text"
         android:layout_width="wrap_content"

@@ -63,6 +63,14 @@ public class BetflixDatabase extends SQLiteOpenHelper {
                         "timestamp INTEGER DEFAULT 0" +
                         ")"
         );
+
+        db.execSQL(
+                "CREATE TABLE roul_rolls (" +
+                        "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+                        "color INTEGER, " +
+                        "number INTEGER" +
+                        ")"
+        );
     }
 
     @Override
@@ -74,6 +82,7 @@ public class BetflixDatabase extends SQLiteOpenHelper {
         db.execSQL("DROP TABLE IF EXISTS settings");
         db.execSQL("DROP TABLE IF EXISTS complete_badges");
         db.execSQL("DROP TABLE IF EXISTS quizzes");
+        db.execSQL("DROP TABLE IF EXISTS roul_rolls");
 
         onCreate(db);
     }

@@ -68,10 +68,13 @@
     <string name="roul_odd">Odd</string>
     <string name="roul_black">Black</string>
     <string name="roul_red">Red</string>
+    <string name="roul_green">Green</string>
     <string name="roul_even">Even</string>
     <string name="roul_firsttwelve">1st 12</string>
     <string name="roul_secondtwelve">2nd 12</string>
     <string name="roul_thirdtwelve">3rd 12</string>
+    <string name="roul_toggle">Simple/Complex</string>
+    <string name="roul_history">Past Rolls</string>
 
 
     <!-- TODO: Remove or change this placeholder text -->
