@@ -53,7 +53,7 @@ public class RouletteFragment extends Fragment {
     TextView roll; TextView active_bet; TextView available_bet; TextView bet_value; TextView bet_status;
     SwitchCompat toggle;
     RouletteDatabase roul_db; BetflixDatabase main_db;
-    int bet;
+    int bet = 0;
     ImageView rouletteWheel;
     // yes this is terrorism
     int[] roul_ids = {R.id.roul_0, R.id.roul_1, R.id.roul_2, R.id.roul_3, R.id.roul_4, R.id.roul_5, R.id.roul_6, R.id.roul_7, R.id.roul_8, R.id.roul_9, R.id.roul_10, R.id.roul_11, R.id.roul_12, R.id.roul_13, R.id.roul_14, R.id.roul_15, R.id.roul_16, R.id.roul_17, R.id.roul_18, R.id.roul_19, R.id.roul_20, R.id.roul_21, R.id.roul_22, R.id.roul_23, R.id.roul_24, R.id.roul_25, R.id.roul_26, R.id.roul_27, R.id.roul_28, R.id.roul_29, R.id.roul_30, R.id.roul_31, R.id.roul_32, R.id.roul_33, R.id.roul_34, R.id.roul_35, R.id.roul_36};
@@ -164,7 +164,7 @@ public class RouletteFragment extends Fragment {
             if (bet > Betflix.wallet().getBalance()) {
                 bet_status.setText(R.string.roul_invalid_bet);
             }
-            else if (bet_choice < 0) {
+            else if (bet_choice < 0 && bet > 0) {
                 bet_status.setText(R.string.roul_make_a_bet);
             }
             else {
@@ -191,26 +191,24 @@ public class RouletteFragment extends Fragment {
                         String text = "";
                         if (landedon[1] == 0) {
                             text = getString(R.string.red) + landedon[0];
-                        }
-                        else if (landedon[1] == 1) {
+                        } else if (landedon[1] == 1) {
                             text = getString(R.string.black) + landedon[0];
-                        }
-                        else {
+                        } else {
                             text = getString(R.string.green) + landedon[0];
                         }
                         roll.setText(text);
                         Boolean status = winning_status(bet_choice, landedon[0], landedon[1]);
-
-                        if (status) {
-                            int winAmount = bet * winnings(bet_choice) - bet;
-                            Betflix.transaction().win(winAmount, "Roulette");
-                            Betflix.profile().recordGameResult(true, winAmount);
-                            text = getString(R.string.won) + winAmount;
-                        }
-                        else {
-                            Betflix.transaction().lose(bet, "Roulette");
-                            Betflix.profile().recordGameResult(false, 0);
-                            text = getString(R.string.lost) + bet;
+                        if (bet > 0) {
+                            if (status) {
+                                int winAmount = bet * winnings(bet_choice) - bet;
+                                Betflix.transaction().win(winAmount, "Roulette");
+                                Betflix.profile().recordGameResult(true, winAmount);
+                                text = getString(R.string.won) + winAmount;
+                            } else {
+                                Betflix.transaction().lose(bet, "Roulette");
+                                Betflix.profile().recordGameResult(false, 0);
+                                text = getString(R.string.lost) + bet;
+                            }
                         }
 
                         bet_status.setText(text);
