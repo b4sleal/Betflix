@@ -5,6 +5,7 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.AsyncTask;
+import android.util.Log;
 
 import com.example.betflix.games.Roulette.RouletteFragment.RouletteRoll;
 
@@ -50,8 +51,8 @@ public class RouletteDatabase {
                 if (c.moveToFirst()) {
                     do {
                         RouletteRoll roll = new RouletteRoll(
-                                c.getInt(c.getColumnIndexOrThrow("color")),
-                                c.getInt(c.getColumnIndexOrThrow("number"))
+                                c.getInt(c.getColumnIndexOrThrow("number")),
+                                c.getInt(c.getColumnIndexOrThrow("color"))
                         );
                         list.add(roll);
                     } while (c.moveToNext());
@@ -88,9 +89,10 @@ public class RouletteDatabase {
         @Override
         protected Void doInBackground(Void... voids) {
             try (SQLiteDatabase db = helper.getWritableDatabase()) {
-                ContentValues values = new ContentValues();
+                ContentValues values = new ContentValues(2);
                 values.put("color", color);
                 values.put("number", number);
+                //Log.i("roul_db", "Attempted to insert Color: " + values.getAsInteger("color") + " Value: " + values.getAsInteger("number"));
                 db.insert("roul_rolls", null, values);
             }
             return null;

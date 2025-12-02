@@ -126,9 +126,14 @@ public class RouletteFragment extends Fragment {
         main_db = new BetflixDatabase(this.getContext());
         roul_db = new RouletteDatabase(this.getContext(), main_db);
 
+        // delete the db, comment out
+        // roul_db.deleteAll();
 
         roul_db.loadAllAsync(r -> {
-            rolls.addAll(r);
+            for (int i = 0; i < r.size(); i++) {
+                Log.i(name, "Value: " + r.get(i).getNumber() + " Color: " + r.get(i).getColor());
+                rolls.add(r.get(i));
+            }
             roul_adapter.notifyDataSetChanged();
         });
 
@@ -146,7 +151,7 @@ public class RouletteFragment extends Fragment {
         }));
 
         spin_button = root.findViewById(R.id.spin_button);
-        Log.i("RouletteFragment", "Linked spin_button");
+        //Log.i("RouletteFragment", "Linked spin_button");
         roll = root.findViewById(R.id.roll_text);
         rouletteWheel = root.findViewById(R.id.imRoulette);
         bet_status = root.findViewById(R.id.bet_status);
@@ -156,7 +161,7 @@ public class RouletteFragment extends Fragment {
         r = new Random();
 
         spin_button.setOnClickListener(v -> {
-            if (bet > Betflix.wallet().getBalance()) {
+            if (bet > Betflix.wallet().getBalance() || bet == 0) {
                 bet_status.setText(R.string.roul_invalid_bet);
             }
             else {
@@ -209,7 +214,10 @@ public class RouletteFragment extends Fragment {
                         text = getString(R.string.avail) + Betflix.wallet().getBalance();
                         available_bet.setText(text);
                         spin_button.setEnabled(true);
-                        rolls.add(new RouletteRoll(landedon[0], landedon[1]));
+                        RouletteRoll roll_result = new RouletteRoll(landedon[0], landedon[1]);
+                        rolls.add(roll_result);
+                        roul_db.insert(roll_result.getColor(), roll_result.getNumber());
+                        //Log.i(name, "Attempted to insert Color: " + roll_result.getColor() + " Value: " + roll_result.getNumber());
                         roul_adapter.notifyDataSetChanged();
                     }
 
