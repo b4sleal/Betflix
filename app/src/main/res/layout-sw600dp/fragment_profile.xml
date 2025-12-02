@@ -31,8 +31,8 @@
                     android:layout_height="wrap_content"
                     app:cardCornerRadius="28dp"
                     app:cardElevation="8dp"
-                    app:cardBackgroundColor="#0F172A"
-                    app:strokeColor="#1E293B"
+                    app:cardBackgroundColor="@color/color_bg_6"
+                    app:strokeColor="@color/color_stroke_2"
                     app:strokeWidth="1dp"
                     android:layout_marginBottom="24dp">
 
@@ -85,7 +85,7 @@
                                     android:layout_height="wrap_content"
                                     android:src="@drawable/camera"
                                     android:background="@drawable/edit_btn_bg"
-                                    app:tint="#FFFFFF"
+                                    app:tint="@color/white"
                                     android:padding="8dp">
 
                                 </ImageView>
@@ -121,7 +121,7 @@
                                     android:layout_height="wrap_content"
                                     android:src="@drawable/ic_edit_pen"
                                     android:background="@drawable/edit_btn_bg"
-                                    app:tint="#FFFFFF"
+                                    app:tint="@color/white"
                                     android:padding="5dp">
                                 </ImageView>
                             </com.google.android.material.card.MaterialCardView>
@@ -153,7 +153,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="6dp"
                                 android:text="Member since Dec 01, 2025"
-                                android:textColor="#94A3B8"
+                                android:textColor="@color/grey_text_3"
                                 android:textSize="13sp"/>
                         </LinearLayout>
 
@@ -178,7 +178,7 @@
                                     android:layout_marginStart="3dp"
                                     app:layout_constraintTop_toTopOf="parent"
                                     app:layout_constraintStart_toEndOf="@id/exit_icon"
-                                    android:textColor="#FFFFFF"
+                                    android:textColor="@color/white"
                                     android:textSize="12sp"/>
 
 
@@ -189,7 +189,7 @@
                                     android:text=""
                                     app:layout_constraintEnd_toEndOf="parent"
                                     app:layout_constraintStart_toStartOf="parent"
-                                    android:textColor="#FFFFFF"
+                                    android:textColor="@color/white"
                                     android:textSize="13sp"
                                     android:layout_marginBottom="16dp"/>
 
@@ -199,7 +199,7 @@
                                     android:layout_height="wrap_content"
                                     app:layout_constraintEnd_toEndOf="parent"
                                     android:text="80% / 100%"
-                                    android:textColor="#FFFFFF"
+                                    android:textColor="@color/white"
                                     android:textSize="13sp"
                                     android:layout_marginBottom="13dp"/>
 
@@ -212,8 +212,8 @@
                                     android:layout_width="match_parent"
                                     android:layout_height="wrap_content"
                                     app:trackThickness="15dp"
-                                    app:indicatorColor="#3B82F6"
-                                    app:trackColor="#2B3A5E"
+                                    app:indicatorColor="@color/color_bg_blue_2"
+                                    app:trackColor="@color/progress_track"
                                     app:indicatorTrackGapSize="0dp"
                                     app:trackStopIndicatorSize="0dp"
                                     app:trackCornerRadius="20dp"
@@ -236,13 +236,13 @@
                     <View
                         android:layout_width="4dp"
                         android:layout_height="20dp"
-                        android:background="#3B82F6"/>
+                        android:background="@color/color_bg_blue_2"/>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
-                        android:text="Choose Avatar Style"
+                        android:text="@string/choose_avatar_style"
                         android:textColor="@android:color/white"
                         android:textSize="18sp"
                         android:textStyle="bold"
@@ -254,8 +254,8 @@
                     android:layout_height="wrap_content"
                     app:cardCornerRadius="20dp"
                     app:cardElevation="4dp"
-                    app:cardBackgroundColor="#0F172A"
-                    app:strokeColor="#1E293B"
+                    app:cardBackgroundColor="@color/color_bg_6"
+                    app:strokeColor="@color/color_stroke_2"
                     app:strokeWidth="1dp"
                     android:layout_marginBottom="28dp">
 
@@ -286,7 +286,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Adventurer"
-                                android:textColor="#94A3B8"
+                                android:textColor="@color/grey_text_3"
                                 android:textSize="9sp"
                                 android:layout_marginTop="4dp"/>
                         </LinearLayout>
@@ -310,7 +310,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Neutral"
-                                android:textColor="#94A3B8"
+                                android:textColor="@color/grey_text_3"
                                 android:textSize="9sp"
                                 android:layout_marginTop="4dp"/>
                         </LinearLayout>
@@ -334,7 +334,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Pixel Art"
-                                android:textColor="#94A3B8"
+                                android:textColor="@color/grey_text_3"
                                 android:textSize="9sp"
                                 android:layout_marginTop="4dp"/>
                         </LinearLayout>
@@ -358,7 +358,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Bottts"
-                                android:textColor="#94A3B8"
+                                android:textColor="@color/grey_text_3"
                                 android:textSize="9sp"
                                 android:layout_marginTop="4dp"/>
                         </LinearLayout>
@@ -382,7 +382,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Avataaars"
-                                android:textColor="#94A3B8"
+                                android:textColor="@color/grey_text_3"
                                 android:textSize="9sp"
                                 android:layout_marginTop="4dp"/>
                         </LinearLayout>
@@ -406,7 +406,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Lorelei"
-                                android:textColor="#94A3B8"
+                                android:textColor="@color/grey_text_3"
                                 android:textSize="9sp"
                                 android:layout_marginTop="4dp"/>
                         </LinearLayout>
@@ -430,7 +430,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Micah"
-                                android:textColor="#94A3B8"
+                                android:textColor="@color/grey_text_3"
                                 android:textSize="9sp"
                                 android:layout_marginTop="4dp"/>
                         </LinearLayout>
@@ -454,7 +454,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="Notionists"
-                                android:textColor="#94A3B8"
+                                android:textColor="@color/grey_text_3"
                                 android:textSize="9sp"
                                 android:layout_marginTop="4dp"/>
                         </LinearLayout>
@@ -472,7 +472,7 @@
                     <View
                         android:layout_width="4dp"
                         android:layout_height="20dp"
-                        android:background="#BBBBBB"/>
+                        android:background="@color/grey_text_light"/>
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -509,7 +509,7 @@
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
-                            app:tint="#BBBBBB" />
+                            app:tint="@color/grey_text_light" />
 
                         <LinearLayout
                             android:layout_width="wrap_content"
@@ -523,8 +523,8 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Disable In-App Notifications"
-                                android:textColor="#FFFFFF"
+                                android:text="@string/disable_in_app_notifications"
+                                android:textColor="@color/white"
                                 android:textSize="14sp" />
                         </LinearLayout>
 
@@ -532,7 +532,7 @@
                             android:id="@+id/notif_button"
                             android:layout_width="50dp"
                             android:layout_height="27dp"
-                            app:thumbTint="#FFFFFF"
+                            app:thumbTint="@color/white"
                             app:trackTint="@color/card_outline"
                             android:layout_marginEnd="5dp"
                             app:layout_constraintBottom_toBottomOf="parent"
@@ -564,7 +564,7 @@
                             app:layout_constraintBottom_toBottomOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent"
-                            app:tint="#BBBBBB" />
+                            app:tint="@color/grey_text_light" />
 
                         <LinearLayout
                             android:layout_width="wrap_content"
@@ -578,8 +578,8 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Toggle Light Mode"
-                                android:textColor="#FFFFFF"
+                                android:text="@string/toggle_light_mode"
+                                android:textColor="@color/white"
                                 android:textSize="14sp" />
                         </LinearLayout>
 
@@ -587,7 +587,7 @@
                             android:id="@+id/switchAppTheme"
                             android:layout_width="50dp"
                             android:layout_height="27dp"
-                            app:thumbTint="#FFFFFF"
+                            app:thumbTint="@color/white"
                             app:trackTint="@color/card_outline"
                             android:layout_marginEnd="5dp"
                             app:layout_constraintBottom_toBottomOf="parent"
@@ -597,21 +597,22 @@
                 </com.google.android.material.card.MaterialCardView>
 
 
+
                 <!-- Reset Button -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnReset"
                     android:layout_width="match_parent"
                     android:layout_height="64dp"
-                    android:text="⚠️  RESET ALL DATA"
-                    android:textColor="#EF4444"
+                    android:text="@string/reset_all_data_btn"
+                    android:textColor="@color/color_bg_red_3"
                     android:textSize="14sp"
                     android:textStyle="bold"
                     android:letterSpacing="0.05"
-                    app:backgroundTint="#1C1917"
-                    app:strokeColor="#7F1D1D"
+                    app:backgroundTint="@color/color_bg_7"
+                    app:strokeColor="@color/color_bg_red_2"
                     app:strokeWidth="1dp"
                     app:cornerRadius="20dp"
-                    app:rippleColor="#33EF4444"/>
+                    app:rippleColor="@color/color_misc_1"/>
             </LinearLayout>
         </androidx.core.widget.NestedScrollView>
 
@@ -638,19 +639,18 @@
                     <View
                         android:layout_width="4dp"
                         android:layout_height="20dp"
-                        android:background="#10B981"/>
+                        android:background="@color/color_bg_green_3"/>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="12dp"
-                        android:text="Your Stats"
+                        android:text="@string/your_stats"
                         android:textColor="@android:color/white"
                         android:textSize="18sp"
                         android:textStyle="bold"
                         android:fontFamily="sans-serif-medium"/>
                 </LinearLayout>
-
 
                 <!-- Stats Grid - 2x2 Layout -->
                 <LinearLayout
@@ -686,8 +686,8 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="BALANCE"
-                                android:textColor="#6EE7B7"
+                                android:text="@string/balance_title"
+                                android:textColor="@color/color_bg_green_5"
                                 android:textSize="11sp"
                                 android:letterSpacing="0.15"
                                 android:textStyle="bold"/>
@@ -697,7 +697,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="$100"
-                                android:textColor="#ECFDF5"
+                                android:textColor="@color/color_bg_9"
                                 android:textSize="24sp"
                                 android:textStyle="bold"
                                 android:layout_marginTop="4dp"/>
@@ -723,8 +723,8 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="TOTAL DEBT"
-                                android:textColor="#FCA5A5"
+                                android:text="@string/total_debt_title"
+                                android:textColor="@color/color_bg_red_4"
                                 android:textSize="11sp"
                                 android:letterSpacing="0.15"
                                 android:textStyle="bold"/>
@@ -734,7 +734,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="$0"
-                                android:textColor="#FEF2F2"
+                                android:textColor="@color/color_bg_10"
                                 android:textSize="24sp"
                                 android:textStyle="bold"
                                 android:layout_marginTop="4dp"/>
@@ -762,14 +762,14 @@
                                 android:layout_width="32dp"
                                 android:layout_height="32dp"
                                 android:src="@drawable/star"
-                                app:tint="#93C5FD"
+                                app:tint="@color/color_bg_blue_3"
                                 android:layout_marginBottom="8dp"/>
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="BADGES EARNED"
-                                android:textColor="#93C5FD"
+                                android:text="@string/badges_earned_title"
+                                android:textColor="@color/color_bg_blue_3"
                                 android:textSize="11sp"
                                 android:letterSpacing="0.15"
                                 android:textStyle="bold"/>
@@ -779,7 +779,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="0"
-                                android:textColor="#EFF6FF"
+                                android:textColor="@color/color_bg_blue_4"
                                 android:textSize="24sp"
                                 android:textStyle="bold"
                                 android:layout_marginTop="4dp"/>
@@ -805,8 +805,8 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="QUIZZES COMPLETE"
-                                android:textColor="#C4B5FD"
+                                android:text="@string/quizzes_complete_title"
+                                android:textColor="@color/color_bg_blue_5"
                                 android:textSize="11sp"
                                 android:letterSpacing="0.15"
                                 android:textStyle="bold"/>
@@ -816,7 +816,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="0"
-                                android:textColor="#F5F3FF"
+                                android:textColor="@color/color_bg_blue_6"
                                 android:textSize="24sp"
                                 android:textStyle="bold"
                                 android:layout_marginTop="4dp"/>
@@ -850,18 +850,17 @@
                                 android:layout_height="wrap_content"
                                 android:src="@drawable/trophy"
                                 android:layout_marginEnd="10dp"
-                                app:tint="#FFFFFF">
+                                app:tint="@color/white">
                             </ImageView>
                             <TextView
                                 android:id="@+id/journey_title"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Your Journey"
-                                android:textColor="#FFFFFF"
+                                android:text="@string/your_journey"
+                                android:textColor="@color/white"
                                 android:textSize="16sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
-
 
                         <androidx.recyclerview.widget.RecyclerView
                             android:id="@+id/journey_container"

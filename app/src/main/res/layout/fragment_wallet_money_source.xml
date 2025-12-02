@@ -28,7 +28,7 @@
                 app:trackThickness="4dp"
                 app:indicatorInset="8dp"
                 app:indicatorColor="@color/green"
-                app:trackColor="#1e2939" />
+                app:trackColor="@color/card_background_3" />
 
             <ImageView
                 android:id="@+id/cardIcon"
@@ -36,7 +36,7 @@
                 android:layout_height="20dp"
                 android:layout_gravity="center"
                 android:src="@drawable/credit_card"
-                app:tint="#FFFFFF" />
+                app:tint="@color/white" />
         </FrameLayout>
 
         <TextView
@@ -44,7 +44,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="Title"
-            android:textColor="#BBBBBB"
+            android:textColor="@color/grey_text_light"
             android:textSize="12sp" />
 
         <TextView
@@ -54,7 +54,7 @@
             android:layout_marginTop="4dp"
             android:layout_marginBottom="10dp"
             android:text="$0.00"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/white"
             android:textSize="15sp"
             android:textStyle="bold" />
 
@@ -69,7 +69,7 @@
             android:insetTop="0dp"
             android:insetBottom="0dp"
             app:cornerRadius="7dp"
-            android:backgroundTint="#1e2939"
-            android:textColor="#FFFFFF" />
+            android:backgroundTint="@color/card_background_3"
+            android:textColor="@color/white" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

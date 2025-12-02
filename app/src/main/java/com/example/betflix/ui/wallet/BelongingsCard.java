@@ -43,7 +43,7 @@ public class BelongingsCard extends CardLayout {
                     () -> animate().alpha(0.5f).setDuration(500).start(),
                     () -> setAlpha(0.5f));
         } else {
-            data.setBadgeText("Sell");
+            data.setBadgeText(getContext().getString(R.string.sell));
             data.setDescription(Util.formatAmount(belonging.amount));
         }
     }

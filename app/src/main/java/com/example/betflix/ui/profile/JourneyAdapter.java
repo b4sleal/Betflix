@@ -79,7 +79,7 @@ public class JourneyAdapter extends RecyclerView.Adapter<JourneyAdapter.JourneyV
         JourneyItem item = items.get(position);
         holder.title.setText(item.title);
         holder.description.setText(item.description);
-        holder.subtext.setText(Betflix.util().getTimeFrom(System.currentTimeMillis() - item.timestamp) + " ago");
+        holder.subtext.setText(Betflix.util().getTimeFrom(System.currentTimeMillis() - item.timestamp) + context.getString(R.string.ago));
         holder.title.setTextColor(item.color);
         holder.iconCard.setCardBackgroundColor(item.color);
         holder.iconCard.setStrokeColor(item.color);
@@ -134,8 +134,8 @@ public class JourneyAdapter extends RecyclerView.Adapter<JourneyAdapter.JourneyV
         // Add the milestones if they exist
         if (biggestWinTx != null) {
             items.add(new JourneyItem(
-                    "Your biggest win!",
-                    "Won " + Util.formatAmount(biggestWinTx.amount) + " while playing " + biggestWinTx.category,
+                    context.getString(R.string.your_biggest_win),
+                    context.getString(R.string.biggest_win, Util.formatAmount(biggestWinTx.amount), biggestWinTx.category),
                     biggestWinTx.timestamp,
                     R.drawable.win,
                     context.getColor(R.color.green)
@@ -144,7 +144,7 @@ public class JourneyAdapter extends RecyclerView.Adapter<JourneyAdapter.JourneyV
 
         if (biggestLossTx != null) {
             items.add(new JourneyItem(
-                    "Your biggest loss!",
+                    context.getString(R.string.your_biggest_loss),
                     "Lost " + Util.formatAmount(biggestLossTx.amount) + " while playing " + biggestLossTx.category,
                     biggestLossTx.timestamp,
                     R.drawable.loss,
@@ -154,7 +154,7 @@ public class JourneyAdapter extends RecyclerView.Adapter<JourneyAdapter.JourneyV
 
         if (biggestWagerTx != null) {
             items.add(new JourneyItem(
-                    "Your biggest wager!",
+                    context.getString(R.string.your_biggest_wager),
                     "Wagered " + Util.formatAmount(biggestWagerTx.amount) + " while playing " + biggestWagerTx.category,
                     biggestWagerTx.timestamp,
                     R.drawable.roulette_icon,
@@ -166,7 +166,7 @@ public class JourneyAdapter extends RecyclerView.Adapter<JourneyAdapter.JourneyV
         for (Badge b : badges) {
             if (b.completed) {
                 items.add(new JourneyItem(
-                        "Achievment Unlocked!",
+                        context.getString(R.string.achievment_unlocked),
                         b.title,
                         b.timestamp,
                         b.icon,
@@ -179,7 +179,7 @@ public class JourneyAdapter extends RecyclerView.Adapter<JourneyAdapter.JourneyV
         for (Quiz q : quizzes) {
             if (q.status == Quiz.Status.COMPLETED)
                 items.add(new JourneyItem(
-                        "Quiz Complete!",
+                        context.getString(R.string.quiz_complete),
                         "You completed " + q.title,
                         q.timestamp,
                         q.icon,

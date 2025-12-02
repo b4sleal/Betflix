@@ -151,7 +151,7 @@ public class RouletteFragment extends Fragment {
         rouletteWheel = root.findViewById(R.id.imRoulette);
         bet_status = root.findViewById(R.id.bet_status);
         available_bet = root.findViewById(R.id.roul_commonscore);
-        String t = "Avail: " + Betflix.wallet().getBalance();
+        String t = getString(R.string.avail) + Betflix.wallet().getBalance();
         available_bet.setText(t);
         r = new Random();
 
@@ -182,13 +182,13 @@ public class RouletteFragment extends Fragment {
                         Integer[] landedon = currentNumber(360 - (degree % 360));
                         String text = "";
                         if (landedon[1] == 0) {
-                            text = "Red " + landedon[0];
+                            text = getString(R.string.red) + landedon[0];
                         }
                         else if (landedon[1] == 1) {
-                            text = "Black " + landedon[0];
+                            text = getString(R.string.black) + landedon[0];
                         }
                         else {
-                            text = "Green " + landedon[0];
+                            text = getString(R.string.green) + landedon[0];
                         }
                         roll.setText(text);
                         Boolean status = winning_status(bet_choice, landedon[0], landedon[1]);
@@ -197,16 +197,16 @@ public class RouletteFragment extends Fragment {
                             int winAmount = bet * winnings(bet_choice) - bet;
                             Betflix.transaction().win(winAmount, "Roulette");
                             Betflix.profile().recordGameResult(true, winAmount);
-                            text = "Won " + winAmount;
+                            text = getString(R.string.won) + winAmount;
                         }
                         else {
                             Betflix.transaction().lose(bet, "Roulette");
                             Betflix.profile().recordGameResult(false, 0);
-                            text = "Lost " + bet;
+                            text = getString(R.string.lost) + bet;
                         }
 
                         bet_status.setText(text);
-                        text = "Avail: " + Betflix.wallet().getBalance();
+                        text = getString(R.string.avail) + Betflix.wallet().getBalance();
                         available_bet.setText(text);
                         spin_button.setEnabled(true);
                         rolls.add(new RouletteRoll(landedon[0], landedon[1]));
@@ -433,27 +433,27 @@ public class RouletteFragment extends Fragment {
                 text = "25 - 36";
             }
             if (bet_choice == 210) {
-                text = "Top Row";
+                text = getString(R.string.top_row);
             }
             if (bet_choice == 211) {
-                text = "Middle Row";
+                text = getString(R.string.middle_row);
             }
             if (bet_choice == 212) {
-                text = "Bottom Row";
+                text = getString(R.string.bottom_row);
             }
         }
         else {
             if (bet_choice == 100) {
-                text = "Even";
+                text = getString(R.string.even);
             }
             if (bet_choice == 101) {
-                text = "Odd";
+                text = getString(R.string.odd);
             }
             if (bet_choice == 102) {
-                text = "Red";
+                text = getString(R.string.red2);
             }
             if (bet_choice == 103) {
-                text = "Black";
+                text = getString(R.string.black2);
             }
             if (bet_choice == 104) {
                 text = "1 - 18";
@@ -684,13 +684,13 @@ public class RouletteFragment extends Fragment {
 
             switch (roll.getColor()) {
                 case 0:
-                    holder.itemView.setBackgroundColor(Color.parseColor("#E0080B"));
+                    holder.itemView.setBackgroundColor(getResources().getColor(R.color.color_bg_red_6));
                     break;
                 case 1:
                     holder.itemView.setBackgroundColor(Color.BLACK);
                     break;
                 case 2:
-                    holder.itemView.setBackgroundColor(Color.parseColor("#016D29"));
+                    holder.itemView.setBackgroundColor(getResources().getColor(R.color.roul_neutral));
                     break;
             }
         }

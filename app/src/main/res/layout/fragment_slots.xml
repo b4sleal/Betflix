@@ -72,7 +72,7 @@
         android:paddingRight="16dp"
         android:paddingBottom="6dp"
         android:text="Bet: $20"
-        android:textColor="#FFD700"
+        android:textColor="@color/color_text_gold_1"
         android:textSize="16sp"
         android:textStyle="bold" />
 

@@ -48,11 +48,11 @@ public class MoneySourceCard extends MaterialCardView {
         iconView.setImageResource(getDrawable(moneySource.icon));
 
         if (moneySource.amount <= 0) {
-            setVisuals(R.color.red, "Depleted");
+            setVisuals(R.color.red, getContext().getString(R.string.depleted));
         } else if (moneySource.active) {
-            setVisuals(R.color.blue, "Active");
+            setVisuals(R.color.blue, getContext().getString(R.string.active));
         } else {
-            setVisuals(R.color.green, "Spend");
+            setVisuals(R.color.green, getContext().getString(R.string.spend));
         }
         int newProgress = (int)((moneySource.amount / (float) moneySource.max) * 100);
 

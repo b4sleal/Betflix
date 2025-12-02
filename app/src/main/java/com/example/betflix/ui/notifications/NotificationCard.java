@@ -39,8 +39,8 @@ public class NotificationCard extends CardLayout {
         ));
 
         if (data.type == CardData.Type.BADGE_UNLOCKED) {
-            cardView.setCardBackgroundColor(Color.parseColor("#534321"));
-            cardView.setStrokeColor(Color.parseColor("#ffac00"));
+            cardView.setCardBackgroundColor(getResources().getColor(R.color.badge_yellow_bg));
+            cardView.setStrokeColor(getResources().getColor(R.color.badge_yellow));
             iconView.setImageResource(R.drawable.star);
             iconView.setPadding(getDp(8), getDp(8), getDp(8), getDp(8));
             iconView.setColorFilter(getResources().getColor(R.color.white));

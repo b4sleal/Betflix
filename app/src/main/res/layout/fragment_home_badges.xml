@@ -17,17 +17,17 @@
         android:orientation="vertical"
         app:cardCornerRadius="100dp"
         android:layout_marginBottom="3dp"
-        app:strokeColor="#ffac00"
+        app:strokeColor="@color/badge_yellow"
         android:gravity="center">
 
         <ImageView
             android:id="@+id/badge_icon"
             android:layout_width="30dp"
             android:layout_height="30dp"
-            android:background="#ffac00"
+            android:background="@color/badge_yellow"
             android:padding="8dp"
             android:src="@drawable/star"
-            app:tint="#FFFFFF" />
+            app:tint="@color/white" />
     </com.google.android.material.card.MaterialCardView>
 
     <TextView
@@ -36,6 +36,6 @@
         android:layout_height="wrap_content"
         android:text="Getting Started"
         android:gravity="center"
-        android:textColor="#ffac00"
+        android:textColor="@color/badge_yellow"
         android:textSize="11sp" />
 </LinearLayout>

@@ -141,7 +141,7 @@ public class ProfileManager {
     
     public String getMemberSince() {
         String memberSince = Betflix.settings().getString(KEY_MEMBER_SINCE);
-        return (memberSince == null || memberSince.isEmpty()) ? "Today" : memberSince;
+        return (memberSince == null || memberSince.isEmpty()) ? context.getString(R.string.today) : memberSince;
     }
     
     // ========== STATS ==========

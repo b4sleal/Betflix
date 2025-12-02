@@ -28,14 +28,14 @@
                     android:layout_height="36dp"
                     android:layout_marginBottom="15dp"
                     android:src="@drawable/slot_machine"
-                    app:tint="#FFFFFF" />
+                    app:tint="@color/white" />
 
                 <TextView
                     android:id="@+id/game_name"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Slot Machine"
-                    android:textColor="#FFFFFF"
+                    android:textColor="@color/white"
                     android:textStyle="bold"
                     android:textSize="14sp"
                     android:paddingTop="6dp" />
@@ -44,7 +44,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Tap to learn"
-                    android:textColor="#9E9E9E"
+                    android:textColor="@color/color_text_gray_3"
                     android:textSize="12sp"
                     android:textFontWeight="300" />
 
@@ -55,6 +55,6 @@
                 android:layout_width="120dp"
                 android:layout_height="120dp"
                 android:background="@drawable/slots_real"
-                app:tint="#FFFFFF" />
+                app:tint="@color/white" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>

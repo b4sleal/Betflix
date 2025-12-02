@@ -26,8 +26,8 @@
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:cardBackgroundColor="#1F2937"
-                app:strokeColor="#2D3748"
+                app:cardBackgroundColor="@color/card_background"
+                app:strokeColor="@color/color_stroke_1"
                 app:strokeWidth="1dp"
                 app:cardCornerRadius="16dp">
                 <View
@@ -47,7 +47,7 @@
                         android:minWidth="0dp"
                         android:visibility="visible"
                         android:layout_height="23dp"
-                        android:backgroundTint="#5B7CFA"
+                        android:backgroundTint="@color/quiz_blue"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
                         android:paddingHorizontal="8dp"
@@ -74,9 +74,9 @@
                             android:layout_width="35dp"
                             android:layout_height="35dp"
                             app:cardCornerRadius="26dp"
-                            app:strokeColor="#5B7CFA"
+                            app:strokeColor="@color/quiz_blue"
                             android:layout_marginTop="5dp"
-                            app:cardBackgroundColor="#5B7CFA"
+                            app:cardBackgroundColor="@color/quiz_blue"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toTopOf="parent">
 
@@ -86,7 +86,7 @@
                                 android:layout_height="17dp"
                                 android:layout_gravity="center"
                                 android:src="@drawable/house"
-                                app:tint="#FFFFFF" />
+                                app:tint="@color/white" />
                         </com.google.android.material.card.MaterialCardView>
 
                         <TextView
@@ -97,7 +97,7 @@
                             app:layout_constraintStart_toEndOf="@id/icon_card"
                             android:layout_marginStart="10dp"
                             android:text="Random Number Generator"
-                            android:textColor="#FFFFFF"
+                            android:textColor="@color/white"
                             android:textSize="17sp"
                             android:textStyle="bold" />
 
@@ -106,7 +106,7 @@
                             android:layout_height="wrap_content"
                             android:id="@+id/description"
                             android:text="Learn how casinos always win in the long run"
-                            android:textColor="#9CA3AF"
+                            android:textColor="@color/color_text_gray_2"
                             android:textSize="13sp"
                             app:layout_constraintTop_toBottomOf="@id/title"
                             app:layout_constraintStart_toStartOf="@id/title"
@@ -141,7 +141,7 @@
                                         android:layout_height="20dp"
                                         android:layout_marginBottom="6dp"
                                         android:src="@drawable/book"
-                                        app:tint="#5B7CFA" />
+                                        app:tint="@color/quiz_blue" />
 
                                     <TextView
                                         android:id="@+id/total_questions_title"
@@ -149,7 +149,7 @@
                                         android:layout_height="wrap_content"
                                         android:layout_marginStart="10dp"
                                         android:text="Total Questions"
-                                        android:textColor="#BBBBBB"
+                                        android:textColor="@color/grey_text_light"
                                         app:layout_constraintStart_toEndOf="@id/total_questions_icon"
                                         android:textSize="13sp" />
 
@@ -160,7 +160,7 @@
                                         app:layout_constraintTop_toBottomOf="@id/total_questions_title"
                                         android:layout_marginTop="20dp"
                                         android:text="10"
-                                        android:textColor="#5B7CFA"
+                                        android:textColor="@color/quiz_blue"
                                         android:textSize="18sp"
                                         android:textStyle="bold" />
                                 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -190,7 +190,7 @@
                                         android:layout_height="20dp"
                                         android:layout_marginBottom="6dp"
                                         android:src="@drawable/book"
-                                        app:tint="#5B7CFA" />
+                                        app:tint="@color/quiz_blue" />
 
                                     <TextView
                                         android:id="@+id/reward_title"
@@ -198,7 +198,7 @@
                                         android:layout_height="wrap_content"
                                         android:layout_marginStart="10dp"
                                         android:text=" Reward"
-                                        android:textColor="#BBBBBB"
+                                        android:textColor="@color/grey_text_light"
                                         app:layout_constraintStart_toEndOf="@id/reward_icon"
                                         android:textSize="13sp" />
 
@@ -244,7 +244,7 @@
                                     android:layout_height="20dp"
                                     android:layout_marginBottom="6dp"
                                     android:src="@drawable/book"
-                                    app:tint="#5B7CFA" />
+                                    app:tint="@color/quiz_blue" />
 
                                 <TextView
                                     android:id="@+id/question_types_title"
@@ -252,7 +252,7 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginStart="10dp"
                                     android:text="Question Types"
-                                    android:textColor="#BBBBBB"
+                                    android:textColor="@color/grey_text_light"
                                     app:layout_constraintStart_toEndOf="@id/question_types_icon"
                                     android:textSize="13sp" />
 
@@ -264,7 +264,7 @@
                                     app:layout_constraintTop_toBottomOf="@id/question_types_title"
                                     android:layout_marginTop="20dp"
                                     android:text="Select Answer"
-                                    android:textColor="#FFFF"
+                                    android:textColor="@color/white"
                                     android:textSize="14sp"/>
 
                                 <TextView
@@ -274,7 +274,7 @@
                                     app:layout_constraintTop_toTopOf="@id/qtype_1"
                                     app:layout_constraintEnd_toEndOf="parent"
                                     android:text="5"
-                                    android:textColor="#FFFF"
+                                    android:textColor="@color/white"
                                     android:textSize="14sp"/>
 
                                 <TextView
@@ -284,7 +284,7 @@
                                     app:layout_constraintTop_toBottomOf="@id/qtype_1"
                                     android:layout_marginTop="5dp"
                                     android:text="Multiple Choice"
-                                    android:textColor="#FFFF"
+                                    android:textColor="@color/white"
                                     android:textSize="14sp"/>
                                 <TextView
                                     android:id="@+id/qtype_2_amount"
@@ -293,7 +293,7 @@
                                     app:layout_constraintTop_toTopOf="@id/qtype_2"
                                     app:layout_constraintEnd_toEndOf="parent"
                                     android:text="3"
-                                    android:textColor="#FFFF"
+                                    android:textColor="@color/white"
                                     android:textSize="14sp"/>
                                 <TextView
                                     android:id="@+id/qtype_3"
@@ -302,7 +302,7 @@
                                     app:layout_constraintTop_toBottomOf="@id/qtype_2"
                                     android:layout_marginTop="5dp"
                                     android:text="True/False"
-                                    android:textColor="#FFFF"
+                                    android:textColor="@color/white"
                                     android:textSize="14sp"/>
                                 <TextView
                                     android:id="@+id/qtype_3_amount"
@@ -311,7 +311,7 @@
                                     app:layout_constraintTop_toTopOf="@id/qtype_3"
                                     app:layout_constraintEnd_toEndOf="parent"
                                     android:text="2"
-                                    android:textColor="#FFFF"
+                                    android:textColor="@color/white"
                                     android:textSize="14sp"/>
                             </androidx.constraintlayout.widget.ConstraintLayout>
                         </com.google.android.material.card.MaterialCardView>
@@ -334,7 +334,7 @@
                             android:minWidth="0dp"
                             android:visibility="visible"
                             android:layout_height="40dp"
-                            android:backgroundTint="#5B7CFA"
+                            android:backgroundTint="@color/quiz_blue"
                             android:insetTop="0dp"
                             android:insetBottom="0dp"
                             android:paddingHorizontal="8dp"

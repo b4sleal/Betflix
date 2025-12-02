@@ -95,7 +95,7 @@ public class HomeFragment extends Fragment {
     private void addBadges() {
         List<Badge> badges = new ArrayList<>();
         for (int i = 0; i < 10; i ++) {
-            badges.add(new Badge("Loading", "", "", "", R.drawable.refresh_ccw));
+            badges.add(new Badge(getString(R.string.loading), "", "", "", R.drawable.refresh_ccw));
         }
 
         LinearLayoutManager layout = new LinearLayoutManager(getContext(), LinearLayoutManager.HORIZONTAL, false);
@@ -108,7 +108,7 @@ public class HomeFragment extends Fragment {
                     .count();
 
             badgesContainer.setAdapter(new BadgeAdapter(getContext(), Betflix.badges().getBadges()));
-            badgesAmount.setText(badgesTotal + " of " + Betflix.badges().getBadges().size() + " badges");
+            badgesAmount.setText(getString(R.string.total_badges,  badgesTotal,Betflix.badges().getBadges().size() ));
         });
 
     }
@@ -127,7 +127,7 @@ public class HomeFragment extends Fragment {
 
             // Click listener
             cardView.setOnClickListener(v -> {
-                Toast.makeText(requireContext(), game.title + "Navigating to Games!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(), game.title + getString(R.string.navigating_to_games), Toast.LENGTH_SHORT).show();
                 listener.onGameSelected(game.type.name());
             });
 

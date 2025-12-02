@@ -16,8 +16,8 @@
             android:layout_marginBottom="20dp"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="Graphs/Charts"
-            android:textColor="#FFFFFF"
+            android:text="@string/graphs_charts"
+            android:textColor="@color/white"
             android:textSize="18sp"
             android:textStyle="bold" />
 
@@ -49,8 +49,8 @@
                             android:id="@+id/title_wins_losses"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Total Wins vs Losses"
-                            android:textColor="#FFFFFF"
+                            android:text="@string/total_wins_vs_losses"
+                            android:textColor="@color/white"
                             android:textSize="16sp"
                             android:textStyle="bold" />
 
@@ -83,8 +83,8 @@
                             android:id="@+id/title_balance"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Balance Over Time"
-                            android:textColor="#FFFFFF"
+                            android:text="@string/balance_over_time"
+                            android:textColor="@color/white"
                             android:textSize="16sp"
                             android:textStyle="bold" />
 
@@ -117,8 +117,8 @@
                             android:id="@+id/title_games_played"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Games Played"
-                            android:textColor="#FFFFFF"
+                            android:text="@string/games_played"
+                            android:textColor="@color/white"
                             android:textSize="16sp"
                             android:textStyle="bold" />
 
@@ -126,8 +126,8 @@
                             android:id="@+id/games_most_played"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Most played: -"
-                            android:textColor="#AAAAAA"
+                            android:text="@string/most_played_none"
+                            android:textColor="@color/grey_text_2"
                             android:textSize="13sp"
                             android:layout_marginTop="4dp" />
 

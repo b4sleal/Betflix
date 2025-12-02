@@ -91,7 +91,7 @@ public class SlotsFragment extends Fragment implements IEventEnd {
 
         // Check credits
         if (Betflix.wallet().getBalance() < spinCost) {
-            Toast.makeText(requireContext(), "NOT ENOUGH CREDITS!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(requireContext(), R.string.not_enough_credits, Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -143,13 +143,13 @@ public class SlotsFragment extends Fragment implements IEventEnd {
             // Score outcomes
             if (v1 == v2 && v2 == v3) {
                 Betflix.transaction().win(bigPrize, "Slots");
-                Toast.makeText(requireContext(), "RAAAHHHH BIG PRIZE", Toast.LENGTH_LONG).show();
+                Toast.makeText(requireContext(), R.string.raaahhhh_big_prize, Toast.LENGTH_LONG).show();
             } else if (v1 == v2 || v2 == v3 || v1 == v3) {
                 Betflix.transaction().win(smallPrize, "Slots");
-                Toast.makeText(requireContext(), "YIPPEE SMALL PRIZE", Toast.LENGTH_LONG).show();
+                Toast.makeText(requireContext(), R.string.yippee_small_prize, Toast.LENGTH_LONG).show();
             } else {
                 Betflix.transaction().lose(spinCost, "Slots");
-                Toast.makeText(requireContext(), "YOU LOSE LOL", Toast.LENGTH_LONG).show();
+                Toast.makeText(requireContext(), R.string.you_lose_lol, Toast.LENGTH_LONG).show();
             }
 
             // update score label
@@ -167,7 +167,8 @@ public class SlotsFragment extends Fragment implements IEventEnd {
 
     private void updateScoreUi() {
         if (txtScore != null) {
-            txtScore.setText("Balance: $" + Betflix.wallet().getBalance());
+            Betflix.animator().balanceViewAnimate(txtScore, Betflix.wallet().getBalance(), "slot_bal");
+           // txtScore.setText("Balance: $" + Betflix.wallet().getBalance());
         }
     }
 
@@ -203,7 +204,7 @@ public class SlotsFragment extends Fragment implements IEventEnd {
 
     private void updateBetUi() {
         if (txtBet != null) {
-            txtBet.setText("Bet: $" + currentBet);
+            txtBet.setText(getString(R.string.bet2) + currentBet);
         }
     }
 

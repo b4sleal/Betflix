@@ -18,12 +18,15 @@
     <color name="belonging_card_background">#222e3f</color>
     <color name="red">#FF5252</color>
     <color name="green">#00E676</color>
+    <color name="green_bg">#0f4131</color>
     <color name="blue">#2b7fff</color>
     <color name="red2">#d4183d</color>
+    <color name="red2_bg">#3d1b21</color>
     <color name="green2">#00a63e</color>
     <color name="blue2">#155dfc</color>
     <color name="red3">#441b20</color>
     <color name="badge_yellow">#ffac00</color>
+    <color name="badge_yellow_bg">#534321</color>
     <color name="badge_text">#6a727b</color>
     <color name="badge_fill">#364153</color>
 
@@ -37,4 +40,64 @@
 
     <color name="light_blue">#6887fe</color>
     <color name="purple">#6c2aa0</color>
+    <color name="purple_bg">#24203e</color>
+    <color name="light_blue_bg">#335B7CFA</color>
+
+    <color name="game_color">#c27aff</color>
+    <color name="game_color_bg">#33c27aff</color>
+    <color name="stat_blue">#1b35cd</color>
+    <color name="stat_blue_bg">#172462</color>
+    <color name="progress_track">#2B3A5E</color>
+    <color name="grey_text_2">#AAAAAA</color>
+    <color name="grey_text_3">#94A3B8</color>
+    <color name="card_background_3">#1e2939</color>
+
+    <color name="color_bg_1">#000000</color>
+    <color name="color_bg_2">#01431E</color>
+    <color name="color_bg_3">#016D29</color>
+    <color name="color_bg_4">#193d2b</color>
+    <color name="color_bg_5">#3d1b1b</color>
+    <color name="color_bg_6">#0F172A</color>
+    <color name="color_bg_7">#1C1917</color>
+    <color name="color_bg_8">#6F6F6F</color>
+    <color name="color_bg_9">#ECFDF5</color>
+    <color name="color_bg_10">#FEF2F2</color>
+
+    <color name="color_bg_green_1">#1B5E20</color>
+    <color name="color_bg_green_2">#00c563</color>
+    <color name="color_bg_green_3">#10B981</color>
+    <color name="color_bg_green_4">#A8E6A1</color>
+    <color name="color_bg_green_5">#6EE7B7</color>
+
+    <color name="color_bg_red_1">#f92f51</color>
+    <color name="color_bg_red_2">#7F1D1D</color>
+    <color name="color_bg_red_3">#EF4444</color>
+    <color name="color_bg_red_4">#FCA5A5</color>
+    <color name="color_bg_red_5">#FF9999</color>
+
+    <color name="color_bg_blue_1">#178efc</color>
+    <color name="color_bg_blue_2">#3B82F6</color>
+    <color name="color_bg_blue_3">#93C5FD</color>
+    <color name="color_bg_blue_4">#EFF6FF</color>
+    <color name="color_bg_blue_5">#C4B5FD</color>
+    <color name="color_bg_blue_6">#F5F3FF</color>
+
+    <color name="color_text_gold_1">#FFD700</color>
+    <color name="color_text_gold_2">#d6b400</color>
+
+    <color name="color_text_gray_1">#6B7280</color>
+    <color name="color_text_gray_2">#9CA3AF</color>
+    <color name="color_text_gray_3">#9E9E9E</color>
+
+    <color name="color_stroke_1">#2D3748</color>
+    <color name="color_stroke_2">#1E293B</color>
+    <color name="color_misc_1">#33EF4444</color>
+    <color name="color_misc_2">#00d3f3</color>
+    <color name="track_progress">#222222</color>
+    <color name="color_bg_red_6">#E0080B</color>
+
+    <color name="color_graph_blue">#4FC3F7</color>
+    <color name="color_graph_orange">#FFB74D</color>
+    <color name="color_graph_purple">#CE93D8</color>
+    <color name="color_graph_green">#81C784</color>
 </resources>

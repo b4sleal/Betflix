@@ -99,24 +99,24 @@ public class QuizListInfoFragment extends Fragment {
                 listener.onQuizTest(quiz.id);
             });
             binding.card.setAlpha(1f);
-            binding.beginQuiz.setText("Begin Quiz");
+            binding.beginQuiz.setText(R.string.begin_quiz);
             binding.beginQuiz.setBackgroundColor(getContext().getColor(R.color.quiz_blue));
             binding.badge.setBackgroundColor(getContext().getColor(R.color.quiz_blue));
 
             if (quiz.status == Quiz.Status.ACTIVE) {
-                binding.beginQuiz.setText("Continue Quiz");
+                binding.beginQuiz.setText(R.string.continue_quiz);
             } else if (quiz.status == Quiz.Status.COMPLETED) {
                 binding.badge.setBackgroundColor(getResources().getColor(R.color.quiz_green));
                 binding.beginQuiz.setBackgroundColor(getResources().getColor(R.color.quiz_green));
-                binding.beginQuiz.setText("Repeat Quiz");
+                binding.beginQuiz.setText(R.string.repeat_quiz);
             } else if (quiz.status == Quiz.Status.FAILED) {
-                binding.beginQuiz.setText("Retry Quiz");
+                binding.beginQuiz.setText(R.string.retry_quiz);
                 binding.badge.setBackgroundColor(getResources().getColor(R.color.quiz_red));
                 binding.beginQuiz.setBackgroundColor(getResources().getColor(R.color.quiz_red));
             }
         } else {
             binding.card.setAlpha(0.5f);
-            binding.beginQuiz.setText("Complete Previous Quiz");
+            binding.beginQuiz.setText(R.string.complete_previous_quiz);
             binding.beginQuiz.setBackgroundColor(getContext().getColor(R.color.badge_fill));
             binding.badge.setBackgroundColor(getContext().getColor(R.color.badge_fill));
             binding.qtype1Amount.setText("???");

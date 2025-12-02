@@ -655,7 +655,7 @@
             android:layout_gravity="center_vertical"
             android:layout_weight="1"
             android:text="@string/roul_toggle"
-            android:textColor="#FFFFFF"
+            android:textColor="@color/white"
             android:textSize="24sp"/>
     </LinearLayout>
 
@@ -666,7 +666,7 @@
         android:layout_below="@id/imPointer"
         android:layout_centerHorizontal="true"
         android:text="@string/roul_roll_placeholder"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/white"
         android:textSize="32sp"/>
     <TextView
         android:id="@+id/bet_text"
@@ -675,7 +675,7 @@
         android:layout_below="@id/roll_text"
         android:layout_centerHorizontal="true"
         android:text="@string/roul_activebet"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/white"
         android:textSize="32sp"/>
     <TextView
         android:id="@+id/bet_status"
@@ -684,7 +684,7 @@
         android:layout_below="@id/bet_text"
         android:layout_centerHorizontal="true"
         android:text="@string/roul_betstatus"
-        android:textColor="#FFFFFF"
+        android:textColor="@color/white"
         android:textSize="32sp"/>
     <ImageView
         android:id="@+id/imRoulette"
@@ -773,7 +773,7 @@
             android:textAlignment="center"
             android:text="@string/roul_score_placeholder"
             android:textColor="@color/white"
-            android:background="#016D29"
+            android:background="@color/color_bg_3"
             android:textSize="20sp"/>
         <TextView
             android:id="@+id/roul_currentbet"
@@ -784,7 +784,7 @@
             android:textAlignment="center"
             android:text="@string/roul_bet_amount"
             android:textColor="@color/white"
-            android:background="#01431E"
+            android:background="@color/color_bg_2"
             android:textSize="20sp"/>
         <Button
             android:id="@+id/roul_clearbet"

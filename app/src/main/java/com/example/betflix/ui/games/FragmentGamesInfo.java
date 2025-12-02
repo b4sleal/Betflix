@@ -58,7 +58,7 @@ public class FragmentGamesInfo extends Fragment {
         populateGameInfo();
 
         // Start game action
-        binding.startGame.setText("Play " + game.type + "   ➜");
+        binding.startGame.setText(getString(R.string.play) + game.type + getString(R.string.arrow));
         binding.startGame.setOnClickListener(v -> openGame());
     }
 
@@ -77,22 +77,22 @@ public class FragmentGamesInfo extends Fragment {
 
         switch (game.type) {
             case Slots:
-                binding.header.setBackgroundColor(Color.parseColor("#f92f51"));
-                binding.startGame.setBackgroundColor(Color.parseColor("#f92f51"));
+                binding.header.setBackgroundColor(getResources().getColor(R.color.color_bg_red_1));
+                binding.startGame.setBackgroundColor(getResources().getColor(R.color.color_bg_red_1));
                 break;
             case Roulette:
-                binding.header.setBackgroundColor(Color.parseColor("#178efc"));
-                binding.startGame.setBackgroundColor(Color.parseColor("#178efc"));
+                binding.header.setBackgroundColor(getResources().getColor(R.color.color_bg_blue_1));
+                binding.startGame.setBackgroundColor(getResources().getColor(R.color.color_bg_blue_1));
                 break;
             case Blackjack:
-                binding.header.setBackgroundColor(Color.parseColor("#00c563"));
-                binding.startGame.setBackgroundColor(Color.parseColor("#00c563"));
+                binding.header.setBackgroundColor(getResources().getColor(R.color.color_bg_green_2));
+                binding.startGame.setBackgroundColor(getResources().getColor(R.color.color_bg_green_2));
                 break;
         }
 
 
 
-        insertBulletList(binding.howToPlay, game.howToPlay, Color.parseColor("#00d3f3"));
+        insertBulletList(binding.howToPlay, game.howToPlay, getResources().getColor(R.color.color_misc_2));
         insertBulletList(binding.watchFor, game.watchFor, R.color.badge_yellow);
     }
 

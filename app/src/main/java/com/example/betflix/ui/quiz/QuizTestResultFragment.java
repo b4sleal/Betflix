@@ -69,7 +69,7 @@ public class QuizTestResultFragment extends Fragment {
 
         boolean last = current >= quiz.questions.size();
 
-        b.nextQuestion.setText(last ? "Finish" : "Next");
+        b.nextQuestion.setText(last ? R.string.finish : R.string.next);
         b.nextQuestion.setOnClickListener(c -> {
             if (last) listener.quizComplete();
             else listener.onNextQuestionRequested();
@@ -102,11 +102,11 @@ public class QuizTestResultFragment extends Fragment {
         // X icon stays grey
         b.iconx.setColorFilter(getColor(R.color.grey_text_light));
 
-        b.title.setText("Correct!");
+        b.title.setText(R.string.correct);
         b.title.setTextColor(green);
 
         // points / reward
-        b.points.setText("+10 points");
+        b.points.setText(R.string._10_points);
         b.points.setTextColor(green);
 
         b.reward.setText("+$5");
@@ -119,7 +119,7 @@ public class QuizTestResultFragment extends Fragment {
         b.nextQuestion.setBackgroundTintList(android.content.res.ColorStateList.valueOf(green));
 
         // edu card (green type)
-        b.eduCard.setTitle("Educational Fact");
+        b.eduCard.setTitle(getString(R.string.educational_fact));
         b.eduCard.data.setType(CardData.Type.LEARN);
         b.eduCard.setIcon(R.drawable.brain);
         b.eduCard.bind(b.eduCard.data);
@@ -154,10 +154,10 @@ public class QuizTestResultFragment extends Fragment {
         b.nextQuestion.setBackgroundTintList(android.content.res.ColorStateList.valueOf(red));
 
         // edu card (red type)
-        b.eduCard.setTitle("Good try!");
+        b.eduCard.setTitle(getString(R.string.good_try));
         b.eduCard.data.setType(CardData.Type.CRITICAL);
         b.eduCard.setIcon(R.drawable.book);
-        b.eduCard.setDescription("Theres no shame in being wrong! Having trouble? You can go back and learn from the source.");
+        b.eduCard.setDescription(getString(R.string.wrong_trouble));
         b.eduCard.bind(b.eduCard.data);
     }
 

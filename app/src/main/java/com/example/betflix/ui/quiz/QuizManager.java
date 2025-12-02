@@ -82,12 +82,10 @@ public class QuizManager {
 
     public void showNotif(Quiz quiz, boolean pass) {
         CardData.Type type = pass ? CardData.Type.INFO : CardData.Type.CRITICAL;
-        String title = pass ? "Quiz Completed!" : "Quiz Failed!";
-        String title2 = "Quiz " + quiz.title + (pass ? " Completed!" : " Failed!");
-        String description = pass ? "Good job!" : "Nice try!";
-        String description2 = pass ?
-                "Congratulations on passing! You've been awarded $" + quiz.reward + " in your wallet! The next quiz is available to learn and take!"
-                : "You didnt meet the requirements to pass this quiz, a link is posted if you wish to learn more and try again!";
+        String title = context.getString(pass ? (R.string.quiz_completed) : (R.string.quiz_failed));
+        String title2 = context.getString(R.string.quiz) + quiz.title +  context.getString(pass ? R.string.completed : R.string.failed);
+        String description = pass ? context.getString(R.string.good_job) : context.getString(R.string.nice_try);
+        String description2 = context.getString(pass ? (R.string.quiz_congrats) : (R.string.quiz_nice_try), quiz.reward);
         Notification data1 = new Notification(type)
                 .setTitle(title)
                 .setDescription(description)

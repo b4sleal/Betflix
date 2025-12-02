@@ -11,7 +11,7 @@
 
     <stroke
         android:width="5dp"
-        android:color="#6887fe"/>
-    <solid android:color="#FFFFFF"/>
+        android:color="@color/light_blue"/>
+    <solid android:color="@color/white"/>
 
 </shape>

@@ -46,7 +46,7 @@ public class TransactionCard extends CardLayout {
     }
 
     public void setupData() {
-        timestamp = Betflix.util().getTimeFrom(System.currentTimeMillis() - trData.timestamp) + " ago";
+        timestamp = Betflix.util().getTimeFrom(System.currentTimeMillis() - trData.timestamp) + getContext().getString(R.string.ago);
         amountTxt = Util.formatAmount(trData.amount);
 
         switch (trData.type) {
@@ -63,74 +63,74 @@ public class TransactionCard extends CardLayout {
 
     public void lossStyle() {
         data.type = CardData.Type.CRITICAL;
-        data.setTitle("Lost " + amountTxt);
-        data.setDescription(trData.category + " • Used " + trData.source);
+        data.setTitle(getContext().getString(R.string.lost) + amountTxt);
+        data.setDescription(trData.category + getContext().getString(R.string.used) + trData.source);
         data.setIconRes(R.drawable.roulette_icon);
         data.setBadgeText("-$" + -trData.amount);
-        data.setSubtext(0, null, "Time • " + timestamp);
+        data.setSubtext(0, null, getContext().getString(R.string.time) + timestamp);
     }
 
     public void winStyle() {
         data.type = CardData.Type.SUCCESS;
-        data.setTitle("Won " + amountTxt);
+        data.setTitle(getContext().getString(R.string.won) + amountTxt);
         data.setIconRes(R.drawable.roulette_icon);
-        data.setDescription(trData.category + " • Added to " + trData.source);
+        data.setDescription(trData.category + getContext().getString(R.string.added_to) + trData.source);
         data.setBadgeText("+$" + trData.amount);
-        data.setSubtext(0, null, "Time • " + timestamp);
+        data.setSubtext(0, null, getContext().getString(R.string.time) + timestamp);
     }
 
     public void soldStyle() {
         data.type = CardData.Type.SUCCESS;
-        data.setTitle("Sold " + trData.category + " for +" + amountTxt);
-        data.setDescription("Belongings • Amount added to pocket");
+        data.setTitle(getContext().getString(R.string.sold) + trData.category + getContext().getString(R.string.for_text) + amountTxt);
+        data.setDescription(getContext().getString(R.string.belongings_amount_added_to_pocket));
         data.setBadgeText("+$" + trData.amount);
-        data.setSubtext(0, null, "Time • " + timestamp);
+        data.setSubtext(0, null, getContext().getString(R.string.time) + timestamp);
 
         data.setIconRes(getDrawable(Betflix.wallet().belongings.get(trData.category).icon));
     }
 
     public void welfareStyle() {
         data.type = CardData.Type.SUCCESS;
-        data.setTitle("Claimed Welfare " + amountTxt);
-        data.setDescription("Welfare • Amount added to pocket");
+        data.setTitle(getContext().getString(R.string.claimed_welfare) + amountTxt);
+        data.setDescription(getContext().getString(R.string.welfare_amount_added_to_pocket));
         data.setIconRes(R.drawable.landmark);
         data.setBadgeText("+$" + trData.amount);
-        data.setSubtext(0, null, "Time • " + timestamp);
+        data.setSubtext(0, null, getContext().getString(R.string.time) + timestamp);
     }
 
     public void quizStyle() {
         data.type = CardData.Type.INFO;
         data.setIconRes(R.drawable.book);
-        data.setTitle("Quiz " + trData.category + " complete!");
-        data.setDescription(amountTxt + " • Amount added to pocket");
+        data.setTitle(getContext().getString(R.string.quiz) + trData.category + getContext().getString(R.string.complete));
+        data.setDescription(amountTxt + getContext().getString(R.string.amount_added_to_pocket));
         data.setBadgeText("+$" + trData.amount);
-        data.setSubtext(0, null, "Time • " + timestamp);
+        data.setSubtext(0, null, getContext().getString(R.string.time) + timestamp);
     }
 
     public void wagerStyle() {
         data.type = CardData.Type.STAT;
-        data.setTitle("Wager of  " + trData.amount + " on " + trData.category);
-        data.setDescription("New bet • Used " + trData.source);
+        data.setTitle(getContext().getString(R.string.wager_of) + trData.amount + getContext().getString(R.string.on) + trData.category);
+        data.setDescription(getContext().getString(R.string.new_bet_used) + trData.source);
         data.setIconRes(R.drawable.roulette_icon);
         data.setBadgeText("$" + trData.amount);
-        data.setSubtext(0, null, "Time • " + timestamp);
+        data.setSubtext(0, null, getContext().getString(R.string.time) + timestamp);
     }
 
     public void quitStyle() {
         data.type = CardData.Type.STAT;
-        data.setTitle("Left game of " + trData.category);
-        data.setDescription("$0 was deducted");
+        data.setTitle(getContext().getString(R.string.left_game_of) + trData.category);
+        data.setDescription(getContext().getString(R.string._0_was_deducted));
         data.setIconRes(R.drawable.arrow_hyperlink);
-        data.setBadgeText("Left");
-        data.setSubtext(0, null, "Time • " + timestamp);
+        data.setBadgeText(getContext().getString(R.string.left));
+        data.setSubtext(0, null, getContext().getString(R.string.time) + timestamp);
     }
 
     public void brokeStyle() {
         data.type = CardData.Type.CRITICAL;
-        data.setTitle("Balance depleted for " + trData.source);
-        data.setDescription("You've exhausted this funding");
+        data.setTitle(getContext().getString(R.string.balance_depleted_for) + trData.source);
+        data.setDescription(getContext().getString(R.string.you_ve_exhausted_this_funding));
         data.setBadgeText("$0");
-        data.setSubtext(0, null, "Time • " + timestamp);
+        data.setSubtext(0, null, getContext().getString(R.string.time) + timestamp);
         data.setIconRes(getDrawable(Betflix.wallet().moneySources.get(trData.source).icon));
     }
 

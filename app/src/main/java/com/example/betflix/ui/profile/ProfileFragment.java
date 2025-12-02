@@ -128,7 +128,7 @@ public class ProfileFragment extends Fragment {
                         launchCamera();
                     } else {
                         Toast.makeText(getContext(),
-                                "Camera Permission Denied! Check your settings?",
+                               R.string.camera_permission_denied_check_your_settings,
                                 Toast.LENGTH_SHORT).show();
                     }
                 });
@@ -141,7 +141,7 @@ public class ProfileFragment extends Fragment {
                         if (bitmap != null) saveCameraPhoto(bitmap);
                     } else {
                         Toast.makeText(getContext(),
-                                "Picture not saved! Check your app permissions?",
+                                R.string.picture_not_saved_check_your_app_permissions,
                                 Toast.LENGTH_SHORT).show();
                     }
                 });
@@ -167,7 +167,7 @@ public class ProfileFragment extends Fragment {
             Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
             cameraLauncher.launch(intent);
         } catch (Exception e) {
-            Toast.makeText(getContext(), "Camera unavailable", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), R.string.camera_unavailable, Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -190,7 +190,7 @@ public class ProfileFragment extends Fragment {
                     .into(binding.imgMainAvatar);
 
         } catch (Exception e) {
-            Toast.makeText(getContext(), "Failed to save photo", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), R.string.failed_to_save_photo, Toast.LENGTH_SHORT).show();
         }
     }
 
@@ -229,7 +229,7 @@ public class ProfileFragment extends Fragment {
                 profileManager.setAvatarStyleIndex(idx);
                 updateStyleUI();
                 loadMainAvatar();
-                toastOnce(styleLabels[idx].getText() + " selected!");
+                toastOnce(styleLabels[idx].getText() + getString(R.string.selected));
                 if (listener != null) {
                     listener.onProfilePictureChanged(null);
                 }
@@ -290,7 +290,7 @@ public class ProfileFragment extends Fragment {
     // ------------------------------------------------------------------------
     private void loadProfileData() {
         binding.txtUsername.setText(profileManager.getUsername());
-        binding.txtMemberSince.setText("Member since " + profileManager.getMemberSince());
+        binding.txtMemberSince.setText(getString(R.string.member_since) + profileManager.getMemberSince());
 
         selectedStyleIndex = profileManager.getAvatarStyleIndex();
         updateStyleUI();
@@ -335,9 +335,9 @@ public class ProfileFragment extends Fragment {
         input.setTextColor(getResources().getColor(android.R.color.white, null));
 
         new AlertDialog.Builder(requireContext())
-                .setTitle("Edit Username")
+                .setTitle(R.string.edit_username)
                 .setView(input)
-                .setPositiveButton("Save", (dialog, which) -> {
+                .setPositiveButton(R.string.save, (dialog, which) -> {
                     String newName = input.getText().toString().trim();
                     if (newName.length() >= 2) {
                         profileManager.setUsername(newName);
@@ -347,7 +347,7 @@ public class ProfileFragment extends Fragment {
                         loadAvatarPreviews();
                     }
                 })
-                .setNegativeButton("Cancel", null)
+                .setNegativeButton(R.string.cancel, null)
                 .show();
     }
 
@@ -357,16 +357,16 @@ public class ProfileFragment extends Fragment {
     private void setupButtons() {
         binding.btnReset.setOnClickListener(v -> {
             new AlertDialog.Builder(requireContext())
-                    .setTitle("Reset All Data?")
-                    .setMessage("This will permanently erase all progress.")
-                    .setPositiveButton("Reset", (d, w) -> {
+                    .setTitle(R.string.reset_all_data)
+                    .setMessage(R.string.this_will_permanently_erase_all_progress)
+                    .setPositiveButton(R.string.reset, (d, w) -> {
                         profileManager.resetProfile();
                         Betflix.settings().saveInt("debt", 0);
                         loadProfileData();
                         loadStats();
-                        Toast.makeText(getContext(), "Reset complete!", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getContext(), R.string.reset_complete, Toast.LENGTH_SHORT).show();
                     })
-                    .setNegativeButton("Cancel", null)
+                    .setNegativeButton(R.string.cancel, null)
                     .show();
         });
     }

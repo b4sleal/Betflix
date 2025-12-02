@@ -28,8 +28,8 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="Your Wallet"
-                    android:textColor="#FFFFFF"
+                    android:text="@string/your_wallet"
+                    android:textColor="@color/white"
                     android:textSize="18sp"
                     android:textStyle="bold"
                     android:paddingBottom="8dp" />
@@ -61,8 +61,8 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Your Balance"
-                                android:textColor="#BBBBBB"
+                                android:text="@string/your_balance"
+                                android:textColor="@color/grey_text_light"
                                 android:textSize="14sp" />
 
                             <TextView
@@ -70,7 +70,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="$1000.00"
-                                android:textColor="#00E676"
+                                android:textColor="@color/green"
                                 android:textSize="18sp"
                                 android:textStyle="bold" />
 
@@ -88,8 +88,8 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Total Debt"
-                                android:textColor="#BBBBBB"
+                                android:text="@string/total_debt"
+                                android:textColor="@color/grey_text_light"
                                 android:textSize="14sp" />
 
                             <TextView
@@ -97,7 +97,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:text="$0.00"
-                                android:textColor="#FF5252"
+                                android:textColor="@color/red"
                                 android:textSize="18sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
@@ -107,8 +107,8 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="🧠 Your Learning Summary"
-                    android:textColor="#FFFFFF"
+                    android:text="@string/your_learning_summary"
+                    android:textColor="@color/white"
                     android:textSize="18sp"
                     android:textStyle="bold"
                     android:paddingTop="10dp"
@@ -132,8 +132,8 @@
                             android:id="@+id/awarenessLabel"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Awareness Level"
-                            android:textColor="#FFFFFF"
+                            android:text="@string/awareness_level"
+                            android:textColor="@color/white"
                             android:textStyle="bold"
                             android:textSize="15sp"
                             app:layout_constraintStart_toStartOf="parent"
@@ -173,7 +173,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="20dp"
                             android:text="4% Complete"
-                            android:textColor="#AAAAAA"
+                            android:textColor="@color/grey_text_2"
                             android:textSize="13sp"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@id/awarenessProgress" />
@@ -183,7 +183,7 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="12dp"
-                            android:text="⭐ Keep learning about gambling risks!"
+                            android:text="@string/keep_learning_about_gambling_risks"
                             android:textColor="#d6b400"
                             android:textSize="13sp"
                             app:layout_constraintEnd_toEndOf="parent"
@@ -214,7 +214,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="10dp"
                             android:text="Earned Badges"
-                            android:textColor="#FFFFFF"
+                            android:textColor="@color/white"
                             android:textStyle="bold"
                             android:textSize="15sp" />
 
@@ -243,7 +243,7 @@
                             android:layout_width="15dp"
                             android:layout_height="15dp"
                             android:layout_marginTop="20dp"
-                            app:tint="#ffac00"
+                            app:tint="@color/badge_yellow"
                             app:layout_constraintTop_toBottomOf="@id/badges_divider"
                             android:src="@drawable/trophy"/>
 
@@ -256,7 +256,7 @@
                             android:layout_marginTop="20dp"
                             android:layout_marginLeft="5dp"
                             android:text=" 1 of 4 badges"
-                            android:textColor="#AAAAAA"
+                            android:textColor="@color/grey_text_2"
                             android:textSize="12sp"/>
 
 <!--                        <ImageView-->
@@ -266,7 +266,7 @@
 <!--                            android:src="@drawable/arrow_hyperlink"-->
 <!--                            app:layout_constraintEnd_toStartOf="@id/badges_link_text"-->
 <!--                            app:layout_constraintBottom_toBottomOf="parent"-->
-<!--                            app:tint="#FFFFFF" />-->
+<!--                            app:tint="@color/white" />-->
 <!--                        <TextView-->
 <!--                            android:id="@+id/badges_link_text"-->
 <!--                            android:layout_width="wrap_content"-->
@@ -274,7 +274,7 @@
 <!--                            app:layout_constraintEnd_toEndOf="parent"-->
 <!--                            app:layout_constraintBottom_toBottomOf="parent"-->
 <!--                            android:text="View all badges"-->
-<!--                            android:textColor="#FFFFFF"-->
+<!--                            android:textColor="@color/white"-->
 <!--                            android:textSize="11sp"-->
 <!--                            android:textStyle="bold" />-->
 
@@ -301,8 +301,8 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="What you'll see"
-                    android:textColor="#FFFFFF"
+                    android:text="@string/what_you_ll_see"
+                    android:textColor="@color/white"
                     android:textSize="18sp"
                     android:textStyle="bold"
                     android:paddingBottom="8dp" />
@@ -323,8 +323,8 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="💡 Did You Know?"
-                    android:textColor="#FFFFFF"
+                    android:text="@string/did_you_know"
+                    android:textColor="@color/white"
                     android:textSize="18sp"
                     android:textStyle="bold"
                     android:layout_marginTop="20dp"
@@ -335,7 +335,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="facts here"
-                    android:textColor="#FFFFFF"
+                    android:textColor="@color/white"
                     android:textSize="13sp"
                     android:textStyle="bold"
                     android:layout_marginTop="20dp"
@@ -344,8 +344,8 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="🔗 Resources And Help"
-                    android:textColor="#FFFFFF"
+                    android:text="@string/resources_and_help"
+                    android:textColor="@color/white"
                     android:textSize="18sp"
                     android:textStyle="bold"
                     android:layout_marginTop="20dp"
@@ -384,8 +384,8 @@
                                     android:id="@+id/link1"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="link1"
-                                    android:textColor="#FFFFFF"
+                                    android:text="@string/link1"
+                                    android:textColor="@color/white"
                                     android:textSize="14sp"
                                     app:layout_constraintStart_toStartOf="parent"
                                     app:layout_constraintTop_toTopOf="parent"
@@ -395,7 +395,7 @@
                                     android:layout_width="18dp"
                                     android:layout_height="18dp"
                                     android:src="@drawable/external_link"
-                                    app:tint="#BBBBBB"
+                                    app:tint="@color/grey_text_light"
                                     android:contentDescription="External Link"
                                     app:layout_constraintEnd_toEndOf="parent"
                                     app:layout_constraintTop_toTopOf="parent"
@@ -422,8 +422,8 @@
                                     android:id="@+id/link2"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="link2"
-                                    android:textColor="#FFFFFF"
+                                    android:text="@string/link2"
+                                    android:textColor="@color/white"
                                     android:textSize="14sp"
                                     app:layout_constraintStart_toStartOf="parent"
                                     app:layout_constraintTop_toTopOf="parent"
@@ -433,7 +433,7 @@
                                     android:layout_width="18dp"
                                     android:layout_height="18dp"
                                     android:src="@drawable/external_link"
-                                    app:tint="#BBBBBB"
+                                    app:tint="@color/grey_text_light"
                                     android:contentDescription="External Link"
                                     app:layout_constraintEnd_toEndOf="parent"
                                     app:layout_constraintTop_toTopOf="parent"
@@ -460,8 +460,8 @@
                                     android:id="@+id/link3"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:text="link3"
-                                    android:textColor="#FFFFFF"
+                                    android:text="@string/link3"
+                                    android:textColor="@color/white"
                                     android:textSize="14sp"
                                     app:layout_constraintStart_toStartOf="parent"
                                     app:layout_constraintTop_toTopOf="parent"
@@ -471,7 +471,7 @@
                                     android:layout_width="18dp"
                                     android:layout_height="18dp"
                                     android:src="@drawable/external_link"
-                                    app:tint="#BBBBBB"
+                                    app:tint="@color/grey_text_light"
                                     android:contentDescription="External Link"
                                     app:layout_constraintEnd_toEndOf="parent"
                                     app:layout_constraintTop_toTopOf="parent"
@@ -484,8 +484,8 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="🚀 Mission"
-                    android:textColor="#FFFFFF"
+                    android:text="@string/mission"
+                    android:textColor="@color/white"
                     android:textSize="18sp"
                     android:textStyle="bold"
                     android:layout_marginTop="20dp"
@@ -494,8 +494,8 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="mission statement"
-                    android:textColor="#FFFFFF"
+                    android:text="@string/mission_statement"
+                    android:textColor="@color/white"
                     android:textSize="13sp"
                     android:textStyle="bold"
                     android:paddingBottom="8dp" />

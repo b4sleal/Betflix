@@ -168,8 +168,8 @@ public class QuizTestInfoFragment extends Fragment {
 
     private void setOptionUI(MaterialCardView card, android.widget.ImageView icon, boolean active) {
         if (active) {
-            card.setCardBackgroundColor(Color.parseColor("#335B7CFA"));
-            card.setStrokeColor(Color.parseColor("#6887fe"));
+            card.setCardBackgroundColor(getResources().getColor(R.color.light_blue_bg));
+            card.setStrokeColor(getResources().getColor(R.color.light_blue));
             icon.setImageResource(type == Quiz.Type.MULTIPLE_CHOICE ? R.drawable.radio_checked2 : R.drawable.radio_checked);
         } else {
             card.setCardBackgroundColor(getResources().getColor(R.color.card_background_inner));

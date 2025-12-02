@@ -9,7 +9,6 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:id="@+id/container"
         android:layout_width="match_parent"
-        android:layout_marginBottom="10dp"
         android:layout_height="wrap_content">
 
         <com.google.android.material.card.MaterialCardView
@@ -17,8 +16,8 @@
             android:layout_width="40dp"
             android:layout_height="40dp"
             app:cardCornerRadius="26dp"
-            app:strokeColor="#5B7CFA"
-            app:cardBackgroundColor="#5B7CFA"
+            app:strokeColor="@color/quiz_blue"
+            app:cardBackgroundColor="@color/quiz_blue"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
@@ -28,14 +27,13 @@
                 android:layout_height="22dp"
                 android:layout_gravity="center"
                 android:src="@drawable/house"
-                app:tint="#FFFFFF" />
+                app:tint="@color/white" />
         </com.google.android.material.card.MaterialCardView>
 
         <View
             android:id="@+id/divider"
             android:layout_width="2dp"
             android:layout_height="0dp"
-            android:layout_marginTop="10dp"
             android:background="@color/card_outline"
             app:layout_constraintTop_toBottomOf="@id/icon_card"
             app:layout_constraintStart_toStartOf="@id/icon_card"
@@ -77,7 +75,7 @@
                         app:layout_constraintWidth_percent="0.7"
                         android:id="@+id/title"
                         android:text="Random Number Generator"
-                        android:textColor="#5B7CFA"
+                        android:textColor="@color/quiz_blue"
                         android:textSize="12sp"
                         android:textStyle="bold" />
 
@@ -87,7 +85,7 @@
                         android:id="@+id/description"
                         app:layout_constraintTop_toBottomOf="@id/title"
                         android:text="Started your Betflix journey!."
-                        android:textColor="#FFFFFF"
+                        android:textColor="@color/white"
                         android:textSize="15sp"
                         android:layout_marginTop="4dp" />
                     <TextView
@@ -97,7 +95,7 @@
                         android:id="@+id/subtext"
                         android:layout_marginTop="10dp"
                         android:text="3 days ago"
-                        android:textColor="#6B7280"
+                        android:textColor="@color/color_text_gray_1"
                         android:textSize="11sp"/>
 
                 </androidx.constraintlayout.widget.ConstraintLayout>

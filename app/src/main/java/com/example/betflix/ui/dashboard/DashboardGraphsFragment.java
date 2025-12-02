@@ -73,7 +73,7 @@ public class DashboardGraphsFragment extends Fragment {
             Legend l = p.getLegend();
             l.setVerticalAlignment(Legend.LegendVerticalAlignment.BOTTOM);
             l.setHorizontalAlignment(Legend.LegendHorizontalAlignment.CENTER);
-            l.setTextColor(Color.parseColor("#BBBBBB"));
+            l.setTextColor(getResources().getColor(R.color.grey_text_light));
         }
 
         // Line chart defaults
@@ -81,8 +81,8 @@ public class DashboardGraphsFragment extends Fragment {
         lineBalance.setTouchEnabled(false);
         lineBalance.setDrawGridBackground(false);
         lineBalance.getAxisRight().setEnabled(false);
-        lineBalance.getXAxis().setTextColor(Color.parseColor("#BBBBBB"));
-        lineBalance.getAxisLeft().setTextColor(Color.parseColor("#BBBBBB"));
+        lineBalance.getXAxis().setTextColor(getResources().getColor(R.color.grey_text_light));
+        lineBalance.getAxisLeft().setTextColor(getResources().getColor(R.color.grey_text_light));
         lineBalance.getLegend().setEnabled(false);
     }
 
@@ -100,19 +100,19 @@ public class DashboardGraphsFragment extends Fragment {
 
     private void setupWinsLossPie(int winsCount, int lossesCount) {
         List<PieEntry> entries = new ArrayList<>();
-        Log.d("test", "" + lossesCount + " " + winsCount);
+
         if ((winsCount + lossesCount) > 0) {
-            if (winsCount > 0) entries.add(new PieEntry(winsCount, "Wins"));
-            if (lossesCount > 0) entries.add(new PieEntry(lossesCount, "Losses"));
+            if (winsCount > 0) entries.add(new PieEntry(winsCount, getString(R.string.wins)));
+            if (lossesCount > 0) entries.add(new PieEntry(lossesCount, getString(R.string.losses)));
         } else {
-            entries.add(new PieEntry(0.1f, "Wins"));
-            entries.add(new PieEntry(0.1f, "Losses"));
+            entries.add(new PieEntry(0.1f, getString(R.string.wins)));
+            entries.add(new PieEntry(0.1f, getString(R.string.losses)));
         }
 
         PieDataSet ds = new PieDataSet(entries, "");
         ds.setSliceSpace(2f);
         ds.setSelectionShift(6f);
-        ds.setColors(Color.parseColor("#00E676"), Color.parseColor("#FF5252"));
+        ds.setColors(getResources().getColor(R.color.green), getResources().getColor(R.color.red2));
         ds.setValueTextColor(Color.WHITE);
         ds.setValueTextSize(12f);
 
@@ -142,19 +142,19 @@ public class DashboardGraphsFragment extends Fragment {
 
         if (entries.isEmpty()) {
             // fallback: use sessions per game from Betflix.settings or zeroed sample
-            entries.add(new PieEntry(0.1f, "Slots"));
-            entries.add(new PieEntry(0.1f, "Blackjack"));
-            entries.add(new PieEntry(0.1f, "Roulette"));
+            entries.add(new PieEntry(0.1f, Game.Type.Slots.name()));
+            entries.add(new PieEntry(0.1f, Game.Type.Slots.name()));
+            entries.add(new PieEntry(0.1f, Game.Type.Slots.name()));
             ds = new PieDataSet(entries, "");
-            ds.setColors(Color.parseColor("#4FC3F7"), Color.parseColor("#FFB74D"), Color.parseColor("#CE93D8"));
+            ds.setColors(getResources().getColor(R.color.color_graph_blue), getResources().getColor(R.color.color_graph_orange), getResources().getColor(R.color.color_graph_purple));
             ds.setValueTextColor(Color.WHITE);
             pieGamesPlayed.setData(new PieData(ds));
             pieGamesPlayed.invalidate();
             pieGamesPlayed.animateY(600);
-            mostPlayedText.setText("Most played: None");
+            mostPlayedText.setText(R.string.most_played_none);
         } else {
             ds = new PieDataSet(entries, "");
-            ds.setColors(Color.parseColor("#4FC3F7"), Color.parseColor("#FFB74D"), Color.parseColor("#CE93D8"), Color.parseColor("#81C784"));
+            ds.setColors(getResources().getColor(R.color.color_graph_blue), getResources().getColor(R.color.color_graph_orange), getResources().getColor(R.color.color_graph_purple), getResources().getColor(R.color.color_graph_green));
             ds.setValueTextColor(Color.WHITE);
             ds.setSliceSpace(2f);
 
@@ -163,7 +163,7 @@ public class DashboardGraphsFragment extends Fragment {
             pieGamesPlayed.animateY(600);
 
             if (most != null) mostPlayedText.setText(getString(R.string.most_played_fmt, most, mostCount));
-            else mostPlayedText.setText("Most played: -");
+            else mostPlayedText.setText(getString(R.string.most_played_none));
         }
     }
 
@@ -184,7 +184,7 @@ public class DashboardGraphsFragment extends Fragment {
         for (Transaction t : hist) {
             switch (t.type) {
                 case LOSS:
-                    if ("Pocket".equals(t.source)) running += t.amount;
+                    if (getString(R.string.pocket).equals(t.source)) running += t.amount;
                     break;
                 case WIN:
                 case QUIZ:
@@ -205,13 +205,13 @@ public class DashboardGraphsFragment extends Fragment {
         }
 
         // === Create and style the line ===
-        LineDataSet ds = new LineDataSet(entries, "Balance");
+        LineDataSet ds = new LineDataSet(entries, getString(R.string.balance));
         ds.setMode(LineDataSet.Mode.CUBIC_BEZIER);
         ds.setDrawFilled(true);
         ds.setDrawCircles(false);
         ds.setLineWidth(2f);
-        ds.setColor(Color.parseColor("#00E676"));
-        ds.setFillColor(Color.parseColor("#00E676"));
+        ds.setColor(getResources().getColor(R.color.green));
+        ds.setFillColor(getResources().getColor(R.color.green));
         ds.setFillAlpha(30);
         ds.setDrawValues(false);
 

@@ -179,7 +179,7 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
             // Create value TextView
             TextView valueText = new TextView(requireContext());
             valueText.setText(String.valueOf(chipValue));
-            valueText.setTextColor(0xFFFFFFFF);
+            valueText.setTextColor(getResources().getColor(R.color.white));
             // Scale text size based on chip value length
             float textSize = chipValue >= 100 ? 10f : 12f;
             valueText.setTextSize(textSize);
@@ -206,7 +206,7 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
                 
                 if (Betflix.wallet().getBalance() >= chipValue) {
                     selectedBet = chipValue;
-                    tvCurrentBet.setText("Bet: $" + selectedBet);
+                    tvCurrentBet.setText(getString(R.string.bet) + selectedBet);
                     
                     // Update selection state for all chips
                     for (int j = 0; j < chipSelector.getChildCount(); j++) {
@@ -214,7 +214,7 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
                     }
                     chipContainer.setSelected(true);
                 } else {
-                    Toast.makeText(requireContext(), "Insufficient funds", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(requireContext(), R.string.insufficient_funds, Toast.LENGTH_SHORT).show();
                 }
             });
             
@@ -251,11 +251,11 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
                     gameEngine.dealNewRound();
                 } else {
                     Toast.makeText(requireContext(), 
-                        "Insufficient funds! You have $" + Betflix.wallet().getBalance(),
+                        getString(R.string.insufficient_funds_you_have) + Betflix.wallet().getBalance(),
                         Toast.LENGTH_SHORT).show();
                 }
             } else {
-                Toast.makeText(requireContext(), "Please select a bet", Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(), R.string.please_select_a_bet, Toast.LENGTH_SHORT).show();
             }
         });
     }
@@ -265,7 +265,7 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
         animationController = new AnimationController(gameEngine.getMainHandler());
         
         // Update initial score display
-        tvCurrentScore.setText("Score: $" + Betflix.wallet().getBalance());
+        tvCurrentScore.setText(getString(R.string.score) + Betflix.wallet().getBalance());
     }
 
     // GameEngine.GameEngineListener implementation
@@ -348,7 +348,7 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
 
     @Override
     public void onScoreUpdated(long newScore) {
-        tvCurrentScore.setText("Score: $" + newScore);
+        tvCurrentScore.setText(getString(R.string.score) + newScore);
     }
 
     @Override
@@ -426,7 +426,7 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
         super.onResume();
         // Refresh score display when returning to fragment
         if (tvCurrentScore != null) {
-            tvCurrentScore.setText("Score: $" + Betflix.wallet().getBalance());
+            tvCurrentScore.setText(getString(R.string.score) + Betflix.wallet().getBalance());
         }
     }
     
@@ -452,12 +452,12 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
     
     private void restoreGameState(Bundle savedState) {
         // Display current global score
-        tvCurrentScore.setText("Score: $" + Betflix.wallet().getBalance());
+        tvCurrentScore.setText(getString(R.string.score) + Betflix.wallet().getBalance());
         
         // Restore selected bet and current bet
         selectedBet = savedState.getInt(KEY_SELECTED_BET, 0);
         if (selectedBet > 0) {
-            tvCurrentBet.setText("Bet: $" + selectedBet);
+            tvCurrentBet.setText(getString(R.string.bet) + selectedBet);
         }
         
         int currentBet = savedState.getInt(KEY_CURRENT_BET, 0);

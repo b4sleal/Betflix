@@ -4,6 +4,6 @@
     <size android:width="22dp" android:height="22dp"/>
     <stroke
         android:width="6dp"
-        android:color="#6887fe"/>
-    <solid android:color="#FFFFFF"/>
+        android:color="@color/light_blue"/>
+    <solid android:color="@color/white"/>
 </shape>

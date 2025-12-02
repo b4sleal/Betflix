@@ -20,15 +20,15 @@
                 android:id="@+id/icon"
                 android:layout_height="28dp"
                 android:src="@drawable/timer"
-                app:tint="#FFFFFF"
+                app:tint="@color/white"
                 android:layout_marginBottom="6dp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:id="@+id/title"
-                android:text="Time spent"
-                android:textColor="#BBBBBB"
+                android:text="@string/time_spent"
+                android:textColor="@color/grey_text_light"
                 android:textSize="13sp" />
 
             <TextView
@@ -36,7 +36,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="0s"
-                android:textColor="#FFFFFF"
+                android:textColor="@color/white"
                 android:textSize="18sp"
                 android:textStyle="bold"
                 android:layout_marginTop="4dp" />

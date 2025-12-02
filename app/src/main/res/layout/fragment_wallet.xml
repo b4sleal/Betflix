@@ -20,8 +20,8 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Manage your money"
-            android:textColor="#FFFFFF"
+            android:text="@string/manage_your_money"
+            android:textColor="@color/white"
             android:textSize="18sp"
             android:textStyle="bold"
             android:paddingTop="10dp"
@@ -60,14 +60,14 @@
                             android:layout_width="22dp"
                             android:layout_height="22dp"
                             android:src="@drawable/scale"
-                            app:tint="#FFFFFF"
+                            app:tint="@color/white"
                             android:layout_marginEnd="6dp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Financial Balance"
-                            android:textColor="#FFFFFF"
+                            android:text="@string/financial_balance"
+                            android:textColor="@color/white"
                             android:textSize="16sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -80,11 +80,11 @@
                         android:insetBottom="0dp"
                         android:paddingHorizontal="0dp"
                         android:paddingVertical="0dp"
-                        android:text="Negative"
+                        android:text="@string/negative"
                         android:textSize="11sp"
                         android:textStyle="bold"
                         android:textColor="@color/red"
-                        app:backgroundTint="#441b20"
+                        app:backgroundTint="@color/red3"
                         app:strokeWidth="0dp"
                         app:cornerRadius="8dp"
                         app:layout_constraintBaseline_toBaselineOf="@id/awarenessLabel"
@@ -111,15 +111,15 @@
                         <ImageView
                             android:layout_width="40dp"
                             android:layout_height="40dp"
-                            android:tint="#00E676"
+                            android:tint="@color/green"
                             android:src="@drawable/trending_up"
                             android:layout_marginBottom="6dp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Balance"
-                            android:textColor="#BBBBBB"
+                            android:text="@string/balance"
+                            android:textColor="@color/grey_text_light"
                             android:textSize="14sp" />
 
                         <TextView
@@ -127,7 +127,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="$450"
-                            android:textColor="#00E676"
+                            android:textColor="@color/green"
                             android:textSize="20sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -144,14 +144,14 @@
                             android:layout_width="40dp"
                             android:layout_height="40dp"
                             android:src="@drawable/trending_down"
-                            android:tint="#FF5252"
+                            android:tint="@color/red"
                             android:layout_marginBottom="6dp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Debt"
-                            android:textColor="#BBBBBB"
+                            android:text="@string/debt"
+                            android:textColor="@color/grey_text_light"
                             android:textSize="14sp" />
 
                         <TextView
@@ -159,7 +159,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="$18,320"
-                            android:textColor="#FF5252"
+                            android:textColor="@color/red"
                             android:textSize="20sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -172,8 +172,8 @@
                     <TextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="Net Worth"
-                        android:textColor="#BBBBBB"
+                        android:text="@string/net_worth"
+                        android:textColor="@color/grey_text_light"
                         android:textSize="14sp"
                         android:layout_marginBottom="6dp" />
 
@@ -194,8 +194,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="14dp"
                     android:layout_marginTop="8dp"
-                    app:indicatorColor="#FF5252"
-                    app:trackColor="#222222"
+                    app:indicatorColor="@color/red"
+                    app:trackColor="@color/track_progress"
                     app:indicatorTrackGapSize="0dp"
                     app:trackStopIndicatorSize="0dp"
                     app:trackCornerRadius="20dp"
@@ -205,8 +205,8 @@
                     android:id="@+id/wallet_info_text"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="You're in debt — 62% of gamblers are in this position"
-                    android:textColor="#AAAAAA"
+                    android:text="@string/you_re_in_debt_62_of_gamblers_are_in_this_position"
+                    android:textColor="@color/grey_text_2"
                     android:textSize="13sp"
                     android:gravity="center_horizontal"
                     android:layout_marginTop="12dp" />
@@ -246,14 +246,14 @@
                             android:layout_width="22dp"
                             android:layout_height="22dp"
                             android:src="@drawable/briefcase_business"
-                            app:tint="#FFFFFF"
+                            app:tint="@color/white"
                             android:layout_marginEnd="6dp" />
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Your Career"
-                            android:textColor="#FFFFFF"
+                            android:text="@string/your_career"
+                            android:textColor="@color/white"
                             android:textSize="16sp"
                             android:textStyle="bold" />
                     </LinearLayout>
@@ -281,7 +281,7 @@
                             android:id="@+id/career_work"
                             android:layout_width="30dp"
                             android:layout_height="30dp"
-                            android:tint="#00E676"
+                            android:tint="@color/green"
                             android:src="@drawable/business"
                             android:layout_marginBottom="6dp" />
 
@@ -289,15 +289,15 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="5dp"
-                            android:text="Job"
-                            android:textColor="#BBBBBB"
+                            android:text="@string/job"
+                            android:textColor="@color/grey_text_light"
                             android:textSize="12sp" />
 
                         <ImageView
                             android:id="@+id/career_work_icon"
                             android:layout_width="20dp"
                             android:layout_height="20dp"
-                            android:tint="#00E676"
+                            android:tint="@color/green"
                             android:src="@drawable/badge_check"
                             android:layout_marginBottom="6dp" />
                     </LinearLayout>
@@ -314,7 +314,7 @@
                             android:id="@+id/career_home"
                             android:layout_width="30dp"
                             android:layout_height="30dp"
-                            android:tint="#00E676"
+                            android:tint="@color/green"
                             android:src="@drawable/house"
                             android:layout_marginBottom="6dp" />
 
@@ -322,15 +322,15 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="5dp"
-                            android:text="House"
-                            android:textColor="#BBBBBB"
+                            android:text="@string/house"
+                            android:textColor="@color/grey_text_light"
                             android:textSize="12sp" />
 
                         <ImageView
                             android:id="@+id/career_home_icon"
                             android:layout_width="20dp"
                             android:layout_height="20dp"
-                            android:tint="#00E676"
+                            android:tint="@color/green"
                             android:src="@drawable/badge_check"
                             android:layout_marginBottom="6dp" />
                     </LinearLayout>
@@ -347,7 +347,7 @@
                             android:id="@+id/career_card"
                             android:layout_width="30dp"
                             android:layout_height="30dp"
-                            android:tint="#00E676"
+                            android:tint="@color/green"
                             android:src="@drawable/car"
                             android:layout_marginBottom="6dp" />
 
@@ -355,15 +355,15 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="5dp"
-                            android:text="Car"
-                            android:textColor="#BBBBBB"
+                            android:text="@string/car"
+                            android:textColor="@color/grey_text_light"
                             android:textSize="12sp" />
 
                         <ImageView
                             android:id="@+id/career_card_icon"
                             android:layout_width="20dp"
                             android:layout_height="20dp"
-                            android:tint="#00E676"
+                            android:tint="@color/green"
                             android:src="@drawable/badge_check"
                             android:layout_marginBottom="6dp" />
                     </LinearLayout>
@@ -388,8 +388,8 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginBottom="5dp"
-                            android:text="University"
-                            android:textColor="#BBBBBB"
+                            android:text="@string/university"
+                            android:textColor="@color/grey_text_light"
                             android:textSize="12sp" />
 
                         <ImageView
@@ -407,8 +407,8 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Source of money"
-            android:textColor="#FFFFFF"
+            android:text="@string/source_of_money"
+            android:textColor="@color/white"
             android:textSize="18sp"
             android:textStyle="bold"
             android:paddingTop="10dp"
@@ -427,8 +427,8 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Side Hustles"
-            android:textColor="#FFFFFF"
+            android:text="@string/side_hustles"
+            android:textColor="@color/white"
             android:textSize="18sp"
             android:textStyle="bold"
             android:paddingTop="10dp"
@@ -437,8 +437,8 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Sell belongings, welfare once a day, food stamps, etc"
-            android:textColor="#FFFFFF"
+            android:text="@string/sell_belongings_welfare_once_a_day_food_stamps_etc"
+            android:textColor="@color/white"
             android:textSize="13sp"
             android:textStyle="bold"
             android:paddingBottom="8dp" />
@@ -479,14 +479,14 @@
                                 android:layout_width="22dp"
                                 android:layout_height="22dp"
                                 android:src="@drawable/coins"
-                                app:tint="#FFFFFF"
+                                app:tint="@color/white"
                                 android:layout_marginEnd="6dp" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Sell Your Belongings"
-                                android:textColor="#FFFFFF"
+                                android:text="@string/sell_your_belongings"
+                                android:textColor="@color/white"
                                 android:textSize="16sp"
                                 android:textStyle="bold" />
                         </LinearLayout>
@@ -500,12 +500,12 @@
                         android:insetBottom="0dp"
                         android:paddingHorizontal="0dp"
                         android:paddingVertical="0dp"
-                        android:text="Permanent"
+                        android:text="@string/permanent"
                         android:textSize="10sp"
                         android:textStyle="bold"
-                        android:textColor="#FFFFFF"
-                        app:backgroundTint="#d4183d"
-                        app:strokeColor="#d4183d"
+                        android:textColor="@color/white"
+                        app:backgroundTint="@color/red2"
+                        app:strokeColor="@color/red2"
                         app:strokeWidth="1dp"
                         app:cornerRadius="8dp"
                         app:layout_constraintBaseline_toBaselineOf="@id/awarenessLabel"
@@ -526,7 +526,6 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/quiz"
             android:layout_width="match_parent"
@@ -546,7 +545,7 @@
                     android:layout_width="22dp"
                     android:layout_height="22dp"
                     android:src="@drawable/brain"
-                    app:tint="#FFFFFF" />
+                    app:tint="@color/white" />
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
@@ -557,8 +556,8 @@
                         android:id="@+id/awareness_title"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Complete Quizzes"
-                        android:textColor="#FFFFFF"
+                        android:text="@string/complete_quizzes"
+                        android:textColor="@color/white"
                         android:textStyle="bold"
                         android:textSize="15sp"
                         app:layout_constraintStart_toStartOf="parent"
@@ -585,8 +584,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:text="Learn about gambling risks and earn some cash"
-                        android:textColor="#BBBBBB"
+                        android:text="@string/learn_about_gambling_risks_and_earn_some_cash"
+                        android:textColor="@color/grey_text_light"
                         android:textSize="13sp"
 
                         app:layout_constraintTop_toBottomOf="@id/awareness_title"
@@ -599,8 +598,8 @@
                         android:layout_marginStart="60dp"
                         android:layout_marginEnd="60dp"
                         android:layout_marginTop="20dp"
-                        app:indicatorColor="#000000"
-                        app:trackColor="#FFFFFF"
+                        app:indicatorColor="@color/color_bg_1"
+                        app:trackColor="@color/white"
                         android:progress="70"
                         app:indicatorTrackGapSize="0dp"
                         app:layout_constraintEnd_toEndOf="parent"
@@ -620,7 +619,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="3 of 5 quizzes complete"
-                            android:textColor="#AAAAAA"
+                            android:textColor="@color/grey_text_2"
                             android:textSize="12sp"
                             android:layout_marginTop="8dp"
                             />
@@ -630,7 +629,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="70%"
-                            android:textColor="#AAAAAA"
+                            android:textColor="@color/grey_text_2"
                             android:textSize="12sp"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toBottomOf="@id/quizProgress"/>                        />
@@ -642,15 +641,15 @@
                         android:layout_width="match_parent"
                         android:layout_height="25dp"
                         android:layout_marginTop="10dp"
-                        android:text="Take Quiz"
+                        android:text="@string/take_quiz"
                         android:textSize="11sp"
                         android:paddingVertical="0dp"
                         android:paddingHorizontal="0dp"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
                         app:cornerRadius="7dp"
-                        android:backgroundTint="#FFFFFF"
-                        android:textColor="#000000"
+                        android:backgroundTint="@color/white"
+                        android:textColor="@color/color_bg_1"
                         app:layout_constraintTop_toBottomOf="@id/container_quiz"/>
 
 
@@ -658,7 +657,6 @@
 
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
-
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/welfare"
@@ -680,7 +678,7 @@
                     android:layout_width="22dp"
                     android:layout_height="22dp"
                     android:src="@drawable/landmark"
-                    app:tint="#FFFFFF" />
+                    app:tint="@color/white" />
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
@@ -691,8 +689,8 @@
                         android:id="@+id/welfare_title"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Daily Welfare"
-                        android:textColor="#FFFFFF"
+                        android:text="@string/daily_welfare"
+                        android:textColor="@color/white"
                         android:textStyle="bold"
                         android:textSize="15sp"
                         app:layout_constraintStart_toStartOf="parent"
@@ -702,13 +700,13 @@
                         android:id="@+id/collect_status"
                         android:layout_width="0dp"
                         android:layout_height="23dp"
-                        android:backgroundTint="#6F6F6F"
+                        android:backgroundTint="@color/color_bg_8"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
                         android:minWidth="70dp"
                         android:paddingHorizontal="0dp"
                         android:paddingVertical="0dp"
-                        android:text="Collected"
+                        android:text="@string/collected"
                         android:textSize="10sp"
                         app:cornerRadius="8dp"
                         app:layout_constraintEnd_toEndOf="parent">
@@ -720,8 +718,8 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:text="Receive $100 in government assistance"
-                        android:textColor="#BBBBBB"
+                        android:text="@string/receive_100_in_government_assistance"
+                        android:textColor="@color/grey_text_light"
                         android:textSize="13sp"
                         app:layout_constraintTop_toBottomOf="@id/welfare_title"
                         app:layout_constraintLeft_toLeftOf="@id/welfare_title"/>
@@ -731,23 +729,23 @@
                         android:layout_width="match_parent"
                         android:layout_height="25dp"
                         android:layout_marginTop="10dp"
-                        android:text="Collect Today's Welfare"
+                        android:text="@string/collect_today_s_welfare"
                         android:textSize="11sp"
                         android:paddingVertical="0dp"
                         android:paddingHorizontal="0dp"
                         android:insetTop="0dp"
                         android:insetBottom="0dp"
                         app:cornerRadius="7dp"
-                        android:backgroundTint="#FFFFFF"
-                        android:textColor="#000000"
+                        android:backgroundTint="@color/white"
+                        android:textColor="@color/color_bg_1"
                         app:layout_constraintTop_toBottomOf="@id/welfare_desc"/>
 
                     <TextView
                         android:id="@+id/welfare_btn_under"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="many gamblers blah blah blah"
-                        android:textColor="#AAAAAA"
+                        android:text="@string/welfare_subtext"
+                        android:textColor="@color/grey_text_2"
                         android:textSize="12sp"
                         android:layout_marginTop="8dp"
                         app:layout_constraintTop_toBottomOf="@id/welfare_btn" />

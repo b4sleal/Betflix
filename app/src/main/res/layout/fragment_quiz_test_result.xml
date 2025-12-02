@@ -13,7 +13,7 @@
             android:id="@+id/badges_container"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
-            app:cardBackgroundColor="#3300bc7d"
+            app:cardBackgroundColor="@color/quiz_green_transparent"
             app:strokeColor="@color/card_outline" >
 
             <androidx.constraintlayout.widget.ConstraintLayout
@@ -30,7 +30,7 @@
                     android:src="@drawable/x"
                     app:layout_constraintEnd_toEndOf="parent"
                     app:layout_constraintTop_toTopOf="parent"
-                    app:tint="#BBBBBB" />
+                    app:tint="@color/grey_text_light" />
 
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/icon_card"
@@ -50,10 +50,10 @@
                         android:id="@+id/icon"
                         android:layout_width="60dp"
                         android:layout_height="60dp"
-                        android:background="#00bc7d"
+                        android:background="@color/quiz_green"
                         android:padding="10dp"
                         android:src="@drawable/circle_check"
-                        app:tint="#FFFFFF" />
+                        app:tint="@color/white" />
                 </com.google.android.material.card.MaterialCardView>
 
                 <TextView
@@ -63,7 +63,7 @@
                     android:layout_marginTop="10dp"
                     android:gravity="center"
                     android:text="Correct!"
-                    android:textColor="#00bc7d"
+                    android:textColor="@color/quiz_green"
                     android:textSize="13sp"
                     app:layout_constraintBottom_toTopOf="@id/desc_group"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -87,7 +87,7 @@
                         android:layout_marginTop="5dp"
                         android:gravity="center"
                         android:text="You earned: "
-                        android:textColor="#BBBBBB"
+                        android:textColor="@color/grey_text_light"
                         android:textSize="12sp"
                         app:layout_constraintStart_toStartOf="parent" />
 
@@ -97,7 +97,7 @@
                         android:layout_height="wrap_content"
                         android:gravity="center"
                         android:text="+10 points"
-                        android:textColor="#00bc7d"
+                        android:textColor="@color/quiz_green"
                         android:textSize="13sp"
                         app:layout_constraintStart_toEndOf="@id/description"
                         app:layout_constraintTop_toTopOf="@id/description" />
@@ -108,7 +108,7 @@
                         android:layout_height="wrap_content"
                         android:gravity="center"
                         android:text="  • "
-                        android:textColor="#BBBBBB"
+                        android:textColor="@color/grey_text_light"
                         android:textSize="12sp"
                         app:layout_constraintStart_toEndOf="@id/points" />
 
@@ -117,7 +117,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:text="+$5"
-                        android:textColor="#00bc7d"
+                        android:textColor="@color/quiz_green"
                         android:textSize="13sp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toEndOf="@id/desc_divider"
@@ -153,11 +153,11 @@
                     android:layout_width="0dp"
                     android:layout_height="44dp"
                     android:layout_marginTop="10dp"
-                    android:backgroundTint="#00bc7d"
+                    android:backgroundTint="@color/quiz_green"
                     android:insetTop="0dp"
                     android:insetBottom="0dp"
                     android:text="Next Question"
-                    android:textColor="#FFFFFF"
+                    android:textColor="@color/white"
                     android:textSize="14sp"
                     android:textStyle="bold"
                     app:cornerRadius="10dp"
@@ -181,7 +181,7 @@
                         android:layout_marginStart="140dp"
                         android:layout_marginBottom="10dp"
                         android:src="@drawable/right"
-                        android:tint="#FFFFFF"
+                        android:tint="@color/white"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintStart_toStartOf="parent" />

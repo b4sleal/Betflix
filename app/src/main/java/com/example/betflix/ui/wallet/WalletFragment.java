@@ -90,7 +90,7 @@ public class WalletFragment extends Fragment {
 
         int progress = (int)((completed * 100f) / total);
 
-        quizText.setText(completed + " of " + total + " quizzes complete");
+        quizText.setText(completed + getString(R.string.of) + total + getString(R.string.quizzes_complete));
         quizPercent.setText(progress + "%");
 
         Betflix.animator().animateOnce(
@@ -106,7 +106,7 @@ public class WalletFragment extends Fragment {
     private void setupButtons() {
         // Go to quiz activity
         quizButton.setOnClickListener(v -> {
-            Toast.makeText(getContext(), "Quiz started!! New Activity!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), R.string.quiz_activity_opened_good_luck, Toast.LENGTH_SHORT).show();
             startActivity(new Intent(getContext(), Quizzes.class));
         });
 
@@ -117,11 +117,11 @@ public class WalletFragment extends Fragment {
             Betflix.badges().badgeComplete("Last Resort");
 
             if (saved.isEmpty() || !LocalDate.parse(saved).isEqual(today)) {
-                Toast.makeText(getContext(), "Collected welfare!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getContext(), R.string.collected_welfare, Toast.LENGTH_SHORT).show();
                 manager.setWelfare(today);
                 welfareButton.animate().alpha(0.45f).setDuration(700).start();
             } else {
-                Toast.makeText(getContext(), "You already collected today's welfare!", Toast.LENGTH_SHORT).show();
+                Toast.makeText(getContext(), R.string.you_already_collected_today_s_welfare, Toast.LENGTH_SHORT).show();
             }
 
             refreshAllWallet();
@@ -148,7 +148,7 @@ public class WalletFragment extends Fragment {
         );
 
         netTitle.setTextColor(color);
-        netCard.setText(netWorth >= 0 ? "Positive" : "Negative");
+        netCard.setText(netWorth >= 0 ? getString(R.string.positive) : getString(R.string.negative));
         netCard.setTextColor(netWorth >= 0 ? getColor(R.color.white) : getColor(R.color.red));
         netCard.setBackgroundColor(netWorth >= 0 ? getColor(R.color.green2) : getColor(R.color.red3));
 
@@ -167,7 +167,7 @@ public class WalletFragment extends Fragment {
 
                 card.spendButton.setOnClickListener(v -> {
                     if (moneySource.amount <= 0) {
-                        Toast.makeText(getContext(), "No funds available", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(getContext(), R.string.no_funds_available, Toast.LENGTH_SHORT).show();
                         return;
                     } else if (moneySource.active) return;
 
@@ -194,7 +194,7 @@ public class WalletFragment extends Fragment {
             BelongingsCard card = new BelongingsCard(requireContext()).bind(data);
             card.badgeView.setOnClickListener(v -> {
                 if (data.sold) {
-                    Toast.makeText(getContext(), "Already sold!", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(getContext(), R.string.already_sold, Toast.LENGTH_SHORT).show();
                     return;
                 }
 
@@ -214,8 +214,8 @@ public class WalletFragment extends Fragment {
 
         boolean available = saved.isEmpty() || !LocalDate.parse(saved).isEqual(today);
         status.setBackgroundColor(getColor(available ? R.color.green2 : R.color.red2));
-        status.setText(available ? "Available" : "Collected");
-        welfareButton.setText(available ? "Collect Today's Welfare" : "Next Rebate Tomorrow");
+        status.setText(available ? getString(R.string.available) : getString(R.string.collected));
+        welfareButton.setText(available ? getString(R.string.collect_today_s_welfare) : getString(R.string.next_rebate_tomorrow));
         welfareButton.setAlpha(available ? 1f : 0.45f);
     }
 

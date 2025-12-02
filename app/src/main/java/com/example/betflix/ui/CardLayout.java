@@ -158,7 +158,7 @@ public class CardLayout extends LinearLayout {
     public void setupStyle() {
         switch (data.type) {
             case CRITICAL:
-                cardView.setCardBackgroundColor(Color.parseColor("#3d1b21"));
+                cardView.setCardBackgroundColor(getResources().getColor(R.color.red2_bg));
                 cardView.setStrokeColor(getResources().getColor(R.color.red2));
                 iconView.setImageResource(R.drawable.triangle_alert);
                 iconView.setColorFilter(getResources().getColor(R.color.red2));
@@ -166,7 +166,7 @@ public class CardLayout extends LinearLayout {
                 break;
 
             case SUCCESS:
-                cardView.setCardBackgroundColor(Color.parseColor("#0f4131"));
+                cardView.setCardBackgroundColor(getResources().getColor(R.color.green_bg));
                 cardView.setStrokeColor(getResources().getColor(R.color.green));
                 iconView.setImageResource(R.drawable.circle_check);
                 iconView.setColorFilter(getResources().getColor(R.color.green));
@@ -175,35 +175,34 @@ public class CardLayout extends LinearLayout {
                 break;
 
             case INFO:
-                cardView.setCardBackgroundColor(Color.parseColor("#24203e"));
-                cardView.setStrokeColor(Color.parseColor("#6c2aa0"));
+                cardView.setCardBackgroundColor(getResources().getColor(R.color.purple_bg));
+                cardView.setStrokeColor(getResources().getColor(R.color.purple));
                 iconView.setImageResource(R.drawable.brain);
-                iconView.setColorFilter(R.color.purple);
-                badgeView.setBackgroundColor(Color.parseColor("#6c2aa0"));
+                iconView.setColorFilter(getResources().getColor(R.color.purple));
+                badgeView.setBackgroundColor(getResources().getColor(R.color.purple));
                 break;
 
             case STAT:
-                cardView.setCardBackgroundColor(Color.parseColor("#172462"));
-                cardView.setStrokeColor(Color.parseColor("#1b35cd"));
+                cardView.setCardBackgroundColor(getResources().getColor(R.color.stat_blue_bg));
+                cardView.setStrokeColor(getResources().getColor(R.color.stat_blue));
                 iconView.setImageResource(R.drawable.percent);
-                iconView.setColorFilter(Color.parseColor("#1b35cd"));
-                badgeView.setBackgroundColor(Color.parseColor("#1b35cd"));
+                iconView.setColorFilter(getResources().getColor(R.color.stat_blue));
+                badgeView.setBackgroundColor(getResources().getColor(R.color.stat_blue));
                 break;
             case LEARN:
-                //# 5B7CFA
                 iconxView.setVisibility(GONE);
             case LINK:
-                cardView.setCardBackgroundColor(Color.parseColor("#335B7CFA"));
+                cardView.setCardBackgroundColor(getResources().getColor(R.color.light_blue_bg));
                 cardView.setStrokeColor(getResources().getColor(R.color.light_blue));
-                iconView.setColorFilter(Color.parseColor("#6887fe"));
+                iconView.setColorFilter(getResources().getColor(R.color.light_blue));
                 iconxView.setImageResource(R.drawable.external_link);
                 break;
 
             case GAME:
-                iconxView.setImageResource(R.drawable.external_link);//c27aff
-                cardView.setCardBackgroundColor(Color.parseColor("#33c27aff"));
-                cardView.setStrokeColor(Color.parseColor("#c27aff"));
-                iconView.setColorFilter(Color.parseColor("#c27aff"));
+                iconxView.setImageResource(R.drawable.external_link);
+                cardView.setCardBackgroundColor(getResources().getColor(R.color.game_color_bg));
+                cardView.setStrokeColor(getResources().getColor(R.color.game_color));
+                iconView.setColorFilter(getResources().getColor(R.color.game_color));
                 break;
         }
     }

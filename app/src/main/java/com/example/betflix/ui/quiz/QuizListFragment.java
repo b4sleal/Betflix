@@ -82,22 +82,22 @@ public class QuizListFragment extends Fragment {
             MaterialButton badge = view.findViewById(R.id.badge);
             View divider = view.findViewById(R.id.divider);
             MaterialCardView iconCard = view.findViewById(R.id.icon_card);
-
+            int amount = Math.max(1, (int)Math.floor(quiz.questions.size() / 5f));
             title.setText(quiz.title);
             desc.setText(quiz.description);
-            subtext.setText(quiz.questions.size() + " questions • ~5 min");
+            subtext.setText(quiz.questions.size() + getString(R.string.questions) + amount + getString(R.string.min));
             icon.setImageResource(quiz.icon);
 
             switch (quiz.status) {
                 case COMPLETED:
-                    badge.setText("Completed");
+                    badge.setText(R.string.completed);
                     badge.setBackgroundColor(getResources().getColor(R.color.quiz_green));
                     break;
                 case ACTIVE:
-                    badge.setText("In Progress");
+                    badge.setText(R.string.in_progress);
                     break;
                 case FAILED:
-                    badge.setText("Failed");
+                    badge.setText(R.string.failed);
                     badge.setBackgroundColor(getResources().getColor(R.color.quiz_red));
                     break;
                 case UNAVAILABLE:
@@ -109,7 +109,7 @@ public class QuizListFragment extends Fragment {
             }
 
             if (quiz.status == Quiz.Status.UNAVAILABLE) {
-                subtext.setText("Complete previous quiz to unlock");
+                subtext.setText(R.string.complete_previous_quiz_to_unlock);
                 divider.setBackgroundColor(getContext().getColor(R.color.card_background_inner));
                 card.setAlpha(0.5f);
                 icon.setImageResource(R.drawable.lock);
@@ -117,7 +117,7 @@ public class QuizListFragment extends Fragment {
                 iconCard.setCardBackgroundColor(getContext().getColor(R.color.card_background_inner));
                 iconCard.setStrokeColor(getContext().getColor(R.color.badge_fill));
                 card.setOnClickListener(v -> {
-                    Toast toast = Toast.makeText(getContext(), "Complete the previous quiz to unlock", Toast.LENGTH_SHORT);
+                    Toast toast = Toast.makeText(getContext(), R.string.complete_the_previous_quiz_to_unlock, Toast.LENGTH_SHORT);
                     toast.show();
                 });
             }

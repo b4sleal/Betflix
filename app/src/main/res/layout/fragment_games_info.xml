@@ -26,7 +26,7 @@
                 app:layout_constraintTop_toTopOf="parent"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:cardBackgroundColor="@color/card_background"
-                app:strokeColor="#2D3748"
+                app:strokeColor="@color/color_stroke_1"
                 app:strokeWidth="1dp"
                 app:cardCornerRadius="16dp">
 
@@ -46,7 +46,7 @@
                             android:orientation="vertical"
                             android:layout_width="match_parent"
                             android:padding="16dp"
-                            android:background="#f92f51"
+                            android:background="@color/color_bg_red_1"
                             android:layout_height="wrap_content">
 
                             <LinearLayout
@@ -58,7 +58,7 @@
                                     android:layout_width="25dp"
                                     android:layout_height="25dp"
                                     android:src="@drawable/slot_machine"
-                                    app:tint="#FFFFFF" />
+                                    app:tint="@color/white" />
 
                                 <TextView
                                     android:layout_width="wrap_content"
@@ -68,7 +68,7 @@
                                     app:layout_constraintStart_toEndOf="@id/icon_card"
                                     android:layout_marginStart="10dp"
                                     android:text="Slot Machine"
-                                    android:textColor="#FFFFFF"
+                                    android:textColor="@color/white"
                                     android:textSize="17sp"
                                     android:textStyle="bold" />
                             </LinearLayout>
@@ -79,7 +79,7 @@
                                 android:layout_height="wrap_content"
                                 android:id="@+id/title_description"
                                 android:text="Classic 3-way slots with near-miss mechanics"
-                                android:textColor="#FFFF"
+                                android:textColor="@color/white"
                                 android:textSize="13sp"
                                 app:layout_constraintTop_toBottomOf="@id/icon_card"
                                 app:layout_constraintStart_toStartOf="@id/icon_card"
@@ -103,7 +103,7 @@
                                         android:layout_width="17dp"
                                         android:layout_height="17dp"
                                         android:src="@drawable/circle_alert"
-                                        app:tint="#c27aff" />
+                                        app:tint="@color/game_color_bg" />
 
                                     <TextView
                                         android:layout_width="wrap_content"
@@ -112,7 +112,7 @@
                                         app:layout_constraintStart_toEndOf="@id/icon_card"
                                         android:layout_marginStart="10dp"
                                         android:text="About this experience"
-                                        android:textColor="#c27aff"
+                                        android:textColor="@color/game_color_bg"
                                         android:textSize="16sp" />
                                 </LinearLayout>
 
@@ -123,7 +123,7 @@
                                     android:id="@+id/game_description"
                                     app:layout_constraintStart_toEndOf="@id/icon_card"
                                     android:text="The most popular casino game with realistic near-miss psychology and variable reward schedules. This simulation demonstrates how slot machines are designed to keep players engaged."
-                                    android:textColor="#BBBBBB"
+                                    android:textColor="@color/grey_text_light"
                                     android:textSize="13sp" />
 
                                 <LinearLayout
@@ -135,7 +135,7 @@
                                         android:layout_width="17dp"
                                         android:layout_height="17dp"
                                         android:src="@drawable/circle_alert"
-                                        app:tint="#00d3f3" />
+                                        app:tint="@color/color_misc_2" />
 
                                     <TextView
                                         android:layout_width="wrap_content"
@@ -144,7 +144,7 @@
                                         app:layout_constraintStart_toEndOf="@id/icon_card"
                                         android:layout_marginStart="10dp"
                                         android:text="How to Play"
-                                        android:textColor="#00d3f3"
+                                        android:textColor="@color/color_misc_2"
                                         android:textSize="16sp" />
                                 </LinearLayout>
 
@@ -201,7 +201,7 @@
                                 android:minWidth="0dp"
                                 android:visibility="visible"
                                 android:layout_height="40dp"
-                                android:backgroundTint="#f92f51"
+                                android:backgroundTint="@color/color_bg_red_1"
                                 android:insetTop="0dp"
                                 android:insetBottom="0dp"
                                 android:paddingHorizontal="8dp"
