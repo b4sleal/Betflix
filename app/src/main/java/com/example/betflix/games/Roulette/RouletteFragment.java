@@ -57,7 +57,7 @@ public class RouletteFragment extends Fragment {
     ImageView rouletteWheel;
     // yes this is terrorism
     int[] roul_ids = {R.id.roul_0, R.id.roul_1, R.id.roul_2, R.id.roul_3, R.id.roul_4, R.id.roul_5, R.id.roul_6, R.id.roul_7, R.id.roul_8, R.id.roul_9, R.id.roul_10, R.id.roul_11, R.id.roul_12, R.id.roul_13, R.id.roul_14, R.id.roul_15, R.id.roul_16, R.id.roul_17, R.id.roul_18, R.id.roul_19, R.id.roul_20, R.id.roul_21, R.id.roul_22, R.id.roul_23, R.id.roul_24, R.id.roul_25, R.id.roul_26, R.id.roul_27, R.id.roul_28, R.id.roul_29, R.id.roul_30, R.id.roul_31, R.id.roul_32, R.id.roul_33, R.id.roul_34, R.id.roul_35, R.id.roul_36};
-    int bet_choice;
+    int bet_choice = -1;
     Random r;
     int degree = 0, degree_old = 0;
     private static final float FACTOR = 4.7368f;
@@ -130,7 +130,7 @@ public class RouletteFragment extends Fragment {
         // roul_db.deleteAll();
 
         roul_db.loadAllAsync(r -> {
-            for (int i = 0; i < r.size(); i++) {
+            for (int i = r.size() - 1; i >= 0 ; i--) {
                 Log.i(name, "Value: " + r.get(i).getNumber() + " Color: " + r.get(i).getColor());
                 rolls.add(r.get(i));
             }
@@ -161,8 +161,11 @@ public class RouletteFragment extends Fragment {
         r = new Random();
 
         spin_button.setOnClickListener(v -> {
-            if (bet > Betflix.wallet().getBalance() || bet == 0) {
+            if (bet > Betflix.wallet().getBalance()) {
                 bet_status.setText(R.string.roul_invalid_bet);
+            }
+            else if (bet_choice < 0) {
+                bet_status.setText(R.string.roul_make_a_bet);
             }
             else {
                 Betflix.transaction().wager(bet, "Roulette");
