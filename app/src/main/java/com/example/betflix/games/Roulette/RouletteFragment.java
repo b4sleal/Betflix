@@ -1,10 +1,18 @@
 package com.example.betflix.games.Roulette;
 
+import static android.view.View.INVISIBLE;
+import static android.view.View.VISIBLE;
+
+import android.content.Context;
+import android.graphics.Color;
 import android.os.Bundle;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.widget.SwitchCompat;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -13,36 +21,38 @@ import android.view.ViewGroup;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
 import com.example.betflix.databinding.FragmentHomeBinding;
+import com.example.betflix.db.BetflixDatabase;
+import com.example.betflix.db.RouletteDatabase;
 import com.example.betflix.ui.home.HomeViewModel;
 
 import android.view.animation.Animation;
 import android.view.animation.DecelerateInterpolator;
 import android.view.animation.RotateAnimation;
+import android.widget.ArrayAdapter;
 import android.widget.Button;
+import android.widget.GridLayout;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
+import android.widget.Switch;
 import android.widget.TextView;
 
+import java.util.ArrayList;
 import java.util.Random;
 
-/**
- * A simple {@link Fragment} subclass.
- * Use the {@link RouletteFragment#newInstance} factory method to
- * create an instance of this fragment.
- *
- */
+
 public class RouletteFragment extends Fragment {
 
-    // TODO: Rename parameter arguments, choose names that match
-    // the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
+    private static final String name = "RouletteFragment";
     private static final String ARG_PARAM1 = "param1";
     private static final String ARG_PARAM2 = "param2";
     static String blank = "";
+    public ArrayList<RouletteRoll> rolls;
+    RecyclerView roul_history;
+    LinearLayout simple_table; GridLayout complex_table;
     Button spin_button;
-    TextView roll;
-    TextView active_bet;
-    TextView available_bet;
-    TextView bet_value;
-    TextView bet_status;
+    TextView roll; TextView active_bet; TextView available_bet; TextView bet_value; TextView bet_status;
+    SwitchCompat toggle;
+    RouletteDatabase roul_db; BetflixDatabase main_db;
     int bet;
     ImageView rouletteWheel;
     // yes this is terrorism
@@ -50,29 +60,30 @@ public class RouletteFragment extends Fragment {
     int bet_choice;
     Random r;
     int degree = 0, degree_old = 0;
-    // this was 37 but i had an extra zero
-    // because there is 38 sectors on the wheel (9.47 degrees each)
     private static final float FACTOR = 4.7368f;
 
     private FragmentHomeBinding binding;
 
-    // TODO: Rename and change types of parameters
     private String mParam1;
     private String mParam2;
+
+    public static class RouletteRoll {
+        private final int number;   // 0–36
+        private final int color; // 0, 1, 2
+
+        public RouletteRoll(int number, int color) {
+            this.number = number;
+            this.color = color;
+        }
+
+        public int getNumber() { return number; }
+        public int getColor() { return color; }
+    }
 
     public RouletteFragment() {
         // Required empty public constructor
     }
 
-    /**
-     * Use this factory method to create a new instance of
-     * this fragment using the provided parameters.
-     *
-     * @param param1 Parameter 1.
-     * @param param2 Parameter 2.
-     * @return A new instance of fragment RouletteFragment.
-     */
-    // TODO: Rename and change types and number of parameters
     public static RouletteFragment newInstance(String param1, String param2) {
         RouletteFragment fragment = new RouletteFragment();
         Bundle args = new Bundle();
@@ -94,12 +105,45 @@ public class RouletteFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
         HomeViewModel homeViewModel =
                 new ViewModelProvider(this).get(HomeViewModel.class);
 
         binding = FragmentHomeBinding.inflate(inflater, container, false);
         View root = inflater.inflate(R.layout.fragment_roulette, container, false);
+        simple_table = root.findViewById(R.id.roul_table_simple);
+        complex_table = root.findViewById(R.id.roul_table_complex);
+        complex_table.setVisibility(INVISIBLE);
+        simple_table.setVisibility(VISIBLE);
+        rolls = new ArrayList<>();
+        RouletteAdapter roul_adapter = new RouletteAdapter(rolls);
+        roul_history = root.findViewById(R.id.roul_pastrolls);
+
+        LinearLayoutManager layoutManager =
+                new LinearLayoutManager(this.getContext(), LinearLayoutManager.HORIZONTAL, false);
+
+        roul_history.setLayoutManager(layoutManager);
+        roul_history.setAdapter(roul_adapter);
+        main_db = new BetflixDatabase(this.getContext());
+        roul_db = new RouletteDatabase(this.getContext(), main_db);
+
+
+        roul_db.loadAllAsync(r -> {
+            rolls.addAll(r);
+            roul_adapter.notifyDataSetChanged();
+        });
+
+        toggle = root.findViewById(R.id.roul_simplify);
+
+        toggle.setOnCheckedChangeListener(((buttonView, isChecked) -> {
+            Log.i(name, "Switch toggled");
+            if (isChecked) {
+                complex_table.setVisibility(VISIBLE);
+                simple_table.setVisibility(INVISIBLE);
+            } else {
+                simple_table.setVisibility(VISIBLE);
+                complex_table.setVisibility(INVISIBLE);
+            }
+        }));
 
         spin_button = root.findViewById(R.id.spin_button);
         Log.i("RouletteFragment", "Linked spin_button");
@@ -129,6 +173,7 @@ public class RouletteFragment extends Fragment {
 
                     @Override
                     public void onAnimationStart(Animation animation) {
+                        spin_button.setEnabled(false);
                         roll.setText(blank);
                     }
 
@@ -149,7 +194,7 @@ public class RouletteFragment extends Fragment {
                         Boolean status = winning_status(bet_choice, landedon[0], landedon[1]);
 
                         if (status) {
-                            int winAmount = bet * winnings(bet_choice);
+                            int winAmount = bet * winnings(bet_choice) - bet;
                             Betflix.transaction().win(winAmount, "Roulette");
                             Betflix.profile().recordGameResult(true, winAmount);
                             text = "Won " + winAmount;
@@ -163,6 +208,9 @@ public class RouletteFragment extends Fragment {
                         bet_status.setText(text);
                         text = "Avail: " + Betflix.wallet().getBalance();
                         available_bet.setText(text);
+                        spin_button.setEnabled(true);
+                        rolls.add(new RouletteRoll(landedon[0], landedon[1]));
+                        roul_adapter.notifyDataSetChanged();
                     }
 
                     @Override
@@ -186,6 +234,10 @@ public class RouletteFragment extends Fragment {
             });
         }
         // handle the other bets
+        Button roul_simple_red = root.findViewById(R.id.roul_simple_red);
+        Button roul_simple_green = root.findViewById(R.id.roul_simple_green);
+        Button roul_simple_black = root.findViewById(R.id.roul_simple_black);
+
         Button roul_even = root.findViewById(R.id.roul_even);
         Button roul_odd = root.findViewById(R.id.roul_odd);
         Button roul_red = root.findViewById(R.id.roul_red);
@@ -199,6 +251,10 @@ public class RouletteFragment extends Fragment {
         Button roul_firsteightteen = root.findViewById(R.id.roul_first18);
         Button roul_lasteightteen = root.findViewById(R.id.roul_last18);
 
+        roul_simple_green.setOnClickListener(v -> {
+            bet_choice = 0;
+            active_bet.setText(currentBet(bet_choice));
+        });
         roul_even.setOnClickListener(v -> {
             bet_choice = 100;
             active_bet.setText(currentBet(bet_choice));
@@ -211,7 +267,15 @@ public class RouletteFragment extends Fragment {
             bet_choice = 102;
             active_bet.setText(currentBet(bet_choice));
         });
+        roul_simple_red.setOnClickListener(v -> {
+            bet_choice = 102;
+            active_bet.setText(currentBet(bet_choice));
+        });
         roul_black.setOnClickListener(v -> {
+            bet_choice = 103;
+            active_bet.setText(currentBet(bet_choice));
+        });
+        roul_simple_black.setOnClickListener(v -> {
             bet_choice = 103;
             active_bet.setText(currentBet(bet_choice));
         });
@@ -292,6 +356,7 @@ public class RouletteFragment extends Fragment {
         binding = null;
     }
     Boolean winning_status(int bet_choice, int landed, int color) {
+        Log.i(name, "bet_choice = " + bet_choice + " landed on = " + landed + " color = " + color);
         if (bet_choice < 37) {
             return landed == bet_choice;
         }
@@ -326,7 +391,7 @@ public class RouletteFragment extends Fragment {
             else if (bet_choice == 102 && color == 0) {
                 return true;
             }
-            else if (bet_choice == 103 && color == 0) {
+            else if (bet_choice == 103 && color == 1) {
                return true;
             }
             else if (bet_choice == 104 && (1 <= landed && landed <= 18)) {
@@ -593,5 +658,59 @@ public class RouletteFragment extends Fragment {
             values[1] = 2;
         }
         return values;
+    }
+
+    public class RouletteAdapter extends RecyclerView.Adapter<RouletteAdapter.RollViewHolder> {
+
+        private ArrayList<RouletteRoll> rolls;
+
+        public RouletteAdapter(ArrayList<RouletteRoll> rolls) {
+            this.rolls = rolls;
+        }
+
+        @NonNull
+        @Override
+        public RollViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+            View view = LayoutInflater.from(parent.getContext())
+                    .inflate(R.layout.roul_square, parent, false);
+            return new RollViewHolder(view);
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull RollViewHolder holder, int position) {
+            RouletteRoll roll = rolls.get(position);
+
+            holder.textNumber.setText(String.valueOf(roll.getNumber()));
+
+            switch (roll.getColor()) {
+                case 0:
+                    holder.itemView.setBackgroundColor(Color.parseColor("#E0080B"));
+                    break;
+                case 1:
+                    holder.itemView.setBackgroundColor(Color.BLACK);
+                    break;
+                case 2:
+                    holder.itemView.setBackgroundColor(Color.parseColor("#016D29"));
+                    break;
+            }
+        }
+
+        public void setData(ArrayList<RouletteRoll> rolls) {
+            this.rolls = rolls;
+        }
+
+        @Override
+        public int getItemCount() {
+            return rolls.size();
+        }
+
+        class RollViewHolder extends RecyclerView.ViewHolder {
+            TextView textNumber;
+
+            public RollViewHolder(@NonNull View itemView) {
+                super(itemView);
+                textNumber = itemView.findViewById(R.id.roul_square_text);
+            }
+        }
     }
 }
