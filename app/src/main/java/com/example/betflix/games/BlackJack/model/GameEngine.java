@@ -29,6 +29,7 @@ public class GameEngine {
         void onBettingEnabled(boolean enabled);
         void onScoreUpdated(long newScore);
         void onDealerHoleCardFlipped();
+        void onHandValueUpdated(int playerValue, int dealerValue, boolean dealerHoleCardHidden);
     }
     
     public GameEngine(GameEngineListener listener) {
@@ -218,6 +219,12 @@ public class GameEngine {
     
     public void updateScoreDisplay() {
         listener.onScoreUpdated(Betflix.wallet().getBalance());
+    }
+    
+    public void updateHandValues(boolean dealerHoleCardHidden) {
+        int playerValue = playerHand.calculateValue();
+        int dealerValue = dealerHoleCardHidden ? getDealerVisibleValue(true) : dealerHand.calculateValue();
+        listener.onHandValueUpdated(playerValue, dealerValue, dealerHoleCardHidden);
     }
     
     // Utility

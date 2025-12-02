@@ -16,3 +16,11 @@ local.properties
 .png
 app/build.gradle.kts
 .idea/
+
+# Unit Tests
+app/src/test/
+app/src/androidTest/
+
+# Documentation
+docs/
+

@@ -16,6 +16,9 @@ public class DealerTurnState extends GameState {
         // Flip dealer's face-down card
         engine.flipDealerHoleCard();
         
+        // Update hand values to show full dealer value
+        engine.postDelayed(() -> engine.updateHandValues(false), 400);
+        
         // Start dealer's automated play after flip animation
         engine.postDelayed(() -> playDealerHand(engine), 500);
     }
@@ -27,6 +30,9 @@ public class DealerTurnState extends GameState {
         if (dealerValue < 17) {
             Card card = engine.dealCardToDealer(true);
             engine.getListener().onCardDealt(card, false, true, 0);
+            
+            // Update hand value display
+            engine.postDelayed(() -> engine.updateHandValues(false), 300);
             
             // Continue after animation
             engine.postDelayed(() -> playDealerHand(engine), 800);

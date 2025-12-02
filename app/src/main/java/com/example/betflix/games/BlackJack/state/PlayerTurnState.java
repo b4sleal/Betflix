@@ -25,6 +25,9 @@ public class PlayerTurnState extends GameState {
         Card card = engine.dealCardToPlayer(true);
         engine.getListener().onCardDealt(card, true, true, 0);
         
+        // Update hand value display after card is dealt
+        engine.postDelayed(() -> engine.updateHandValues(true), 300);
+        
         // Check for bust after animation
         engine.postDelayed(() -> {
             if (engine.getPlayerHand().isBusted()) {
@@ -62,6 +65,9 @@ public class PlayerTurnState extends GameState {
 
             Card card = engine.dealCardToPlayer(true);
             engine.getListener().onCardDealt(card, true, true, 0);
+            
+            // Update hand value display after card is dealt
+            engine.postDelayed(() -> engine.updateHandValues(true), 300);
             
             engine.postDelayed(() -> {
                 if (engine.getPlayerHand().isBusted()) {

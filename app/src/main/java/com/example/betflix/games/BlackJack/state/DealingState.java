@@ -46,6 +46,9 @@ public class DealingState extends GameState {
         Card dealerCard2 = engine.dealCardToDealer(false);
         engine.getListener().onCardDealt(dealerCard2, false, false, 450);
         
+        // Update hand values display (dealer hole card hidden)
+        engine.postDelayed(() -> engine.updateHandValues(true), 500);
+        
         // Check for blackjack after dealing (600ms delay for animations)
         engine.postDelayed(() -> checkInitialState(engine), 600);
     }

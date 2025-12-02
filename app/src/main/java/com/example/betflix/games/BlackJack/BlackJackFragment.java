@@ -2,6 +2,7 @@ package com.example.betflix.games.BlackJack;
 
 import android.os.Bundle;
 import android.util.DisplayMetrics;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -358,6 +359,13 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
                 flipCard(dealerHoleCard, true);
             });
         }
+    }
+
+    @Override
+    public void onHandValueUpdated(int playerValue, int dealerValue, boolean dealerHoleCardHidden) {
+        // Log hand values for debugging (not displayed on UI per real blackjack rules)
+        String dealerDisplay = dealerHoleCardHidden ? dealerValue + "+?" : String.valueOf(dealerValue);
+        Log.d("BlackjackGame", "Hand Values - Player: " + playerValue + " | Dealer: " + dealerDisplay);
     }
 
     // Helper methods
