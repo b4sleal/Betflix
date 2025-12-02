@@ -7,10 +7,16 @@ import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Toolbar;
 import androidx.annotation.Nullable;
+import com.bumptech.glide.Glide;
+import com.example.betflix.Betflix;
 import com.example.betflix.R;
+import com.example.betflix.ui.profile.ProfileManager;
 import com.google.android.material.appbar.MaterialToolbar;
 
+import java.io.File;
+
 public class BetflixToolbar {
+    ImageView profileIconView;
     public BetflixToolbar(MaterialToolbar toolbar) {
         setup(toolbar);
     }
@@ -29,7 +35,7 @@ public class BetflixToolbar {
             toolbarListener.onLogoClick();
         });
 
-        ImageView profileIconView = toolbar.findViewById(R.id.tb_profile_icon);
+        profileIconView = toolbar.findViewById(R.id.tb_profile_icon);
         ImageView notificationIconView = toolbar.findViewById(R.id.tb_notfication_icon);
 
         notificationIconView.setOnClickListener(v -> {
@@ -40,6 +46,33 @@ public class BetflixToolbar {
             toolbarListener.onProfileClick();
         });
     }
+
+    public void updateProfileIcon(Context context) {
+        ProfileManager pm = Betflix.profile();
+        Object imageSource;
+
+// Determine what to load (File or URL)
+        if (pm.hasUserCustomPhoto()) {
+            File file = new File(context.getFilesDir(), "profile_photo.jpg");
+            if (file.exists() && file.length() > 0) { // Ensure file exists and not empty
+                imageSource = file;
+            } else {
+                imageSource = pm.getAvatarUrl(); // Fallback to DiceBear
+            }
+        } else {
+            imageSource = pm.getAvatarUrl();
+        }
+
+// Update Toolbar Icon (ImageView)
+        Glide.with(context)
+                .load(imageSource)
+                .circleCrop()
+                .placeholder(R.mipmap.betflix_logo_round) // fallback while loading
+                .error(R.mipmap.betflix_logo_round)       // fallback if loading fails
+                .into(profileIconView);
+    }
+
+
 
     private ToolbarListener toolbarListener;
     public void listen(ToolbarListener listener) {

@@ -1,6 +1,7 @@
 package com.example.betflix.activities;
 
 import android.content.Intent;
+import android.graphics.Bitmap;
 import android.os.Bundle;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -8,12 +9,15 @@ import android.widget.Toast;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
+import com.bumptech.glide.Glide;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
 import com.example.betflix.ui.CardData;
 import com.example.betflix.ui.home.HomeFragment;
 import com.example.betflix.ui.notifications.Notification;
 import com.example.betflix.ui.notifications.NotificationsAdapter;
+import com.example.betflix.ui.profile.ProfileFragment;
+import com.example.betflix.ui.profile.ProfileManager;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 import androidx.appcompat.app.AppCompatActivity;
@@ -24,12 +28,13 @@ import com.google.android.material.card.MaterialCardView;
 
 import java.util.ArrayList;
 
-public class Main extends AppCompatActivity implements HomeFragment.OnGameInfoListener{
+public class Main extends AppCompatActivity implements HomeFragment.OnGameInfoListener
+, ProfileFragment.OnProfilePictureChangedListener {
 
     private NotificationsAdapter adapter;
     private RecyclerView notif_overlay;
     ImageView profileIconView, notificationIconView;
-    MaterialToolbar toolbar;
+    BetflixToolbar toolbar;
     BottomNavigationView navView;
     NavHostFragment navHostFragment;
     NavController navController;
@@ -42,6 +47,7 @@ public class Main extends AppCompatActivity implements HomeFragment.OnGameInfoLi
         getWindow().setNavigationBarColor(getColor(R.color.navbar_background));
         getWindow().setStatusBarColor(getColor(R.color.navbar_background));
         setupToolbar();
+        onProfilePictureChanged(null);
 
         Betflix.loader().onReady(() -> {
             initViews();
@@ -63,8 +69,8 @@ public class Main extends AppCompatActivity implements HomeFragment.OnGameInfoLi
     }
 
     public void setupToolbar() {
-        toolbar = findViewById(R.id.main_toolbar);
-        new BetflixToolbar(toolbar).listen(new BetflixToolbar.ToolbarListener() {
+        toolbar = new BetflixToolbar(findViewById(R.id.main_toolbar));
+        toolbar.listen(new BetflixToolbar.ToolbarListener() {
             @Override public void onBackClick() { onBackPressed();}
             @Override public void onLogoClick() { navigate(R.id.navigation_home); }
             @Override public void onNotifClick() { navigate(R.id.navigation_notifications); }
@@ -90,5 +96,10 @@ public class Main extends AppCompatActivity implements HomeFragment.OnGameInfoLi
 
     public void gettingStarted() {
         Betflix.badges().badgeComplete(1);
+    }
+
+    @Override
+    public void onProfilePictureChanged(Bitmap newPhoto) {
+        toolbar.updateProfileIcon(this);
     }
 }

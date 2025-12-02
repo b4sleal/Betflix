@@ -10,6 +10,7 @@ public class Badge {
     public String date = "";
     public Type type = Type.MINI;
     public boolean completed = false;
+    public long timestamp;
 
     public Badge(String title, String description, String eduText, String link, int icon) {
         this.title = title;

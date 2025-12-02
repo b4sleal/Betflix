@@ -1,38 +1,80 @@
 package com.example.betflix.ui.profile;
 
+import android.app.Activity;
 import android.app.AlertDialog;
+import android.content.Context;
+import android.content.Intent;
+import android.graphics.Bitmap;
 import android.os.Bundle;
+import android.provider.MediaStore;
 import android.view.View;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.bumptech.glide.request.RequestOptions;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
 import com.example.betflix.databinding.FragmentProfileBinding;
+import com.example.betflix.ui.home.Badge;
+import com.example.betflix.ui.quiz.Quiz;
 
+import java.io.File;
+import java.io.FileOutputStream;
 import java.text.NumberFormat;
 import java.util.Locale;
 
 
 public class ProfileFragment extends Fragment {
+    public interface OnProfilePictureChangedListener {
+        void onProfilePictureChanged(Bitmap newPhoto);
+    }
+    private OnProfilePictureChangedListener listener;
+
+    @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+        if (context instanceof OnProfilePictureChangedListener) {
+            listener = (OnProfilePictureChangedListener) context;
+        } else {
+            throw new RuntimeException(context.toString()
+                    + " must implement OnProfilePictureChangedListener");
+        }
+    }
+
+    @Override
+    public void onDetach() {
+        super.onDetach();
+        listener = null;
+    }
+
     FragmentProfileBinding binding;
     private ProfileManager profileManager;
-    private int selectedStyleIndex = 0;
+
     private ImageView[] styleViews;
     private TextView[] styleLabels;
-    private long lastToastTime = 0;
-    private static final long TOAST_DEBOUNCE_MS = 500;
+
+    private int selectedStyleIndex = 0;
+    private long lastToast = 0;
+
+    private static final long TOAST_LIMIT = 500;
+
+    // === CAMERA RESULT HANDLER ===
+    private ActivityResultLauncher<Intent> cameraLauncher;
+    private ActivityResultLauncher<String> requestPermissionLauncher;
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
@@ -43,204 +85,303 @@ public class ProfileFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-     //   super.onViewCreated(view, savedInstanceState);
-        
+
         profileManager = new ProfileManager(requireContext());
-        
-        setupAvatarStyleSelection();
+        JourneyAdapter adapter = new JourneyAdapter(getContext());
+        binding.journeyContainer.setAdapter(adapter);
+
+        LinearLayoutManager layoutManager = new LinearLayoutManager(getContext());
+        layoutManager.setStackFromEnd(false);
+        layoutManager.setReverseLayout(true);
+        binding.journeyContainer.setLayoutManager(layoutManager);
+        binding.journeyContainer.post(() -> binding.journeyContainer.scrollToPosition(0));
+
+        setupAvatarSelection();
         setupButtons();
+        setupCameraLauncher();
+
         loadProfileData();
+        loadStats();
+
+        binding.notifButton.setChecked(!Betflix.settings().getBoolean("notifEnabled", true));
+        binding.notifButton.setOnCheckedChangeListener((v, disabled) -> {
+            Betflix.settings().saveBoolean("notifEnabled", !disabled);
+        });
     }
-    
+
     @Override
     public void onResume() {
         super.onResume();
-        loadStats();
         loadProfileData();
+        loadStats();
     }
-    
-    private void setupAvatarStyleSelection() {
-        // Avatar style ImageViews (note: XML IDs like avatar_1 become avatar1 in binding)
-        styleViews = new ImageView[] {
-            binding.avatar1,
-            binding.avatar2,
-            binding.avatar3,
-            binding.avatar4,
-            binding.avatar5,
-            binding.avatar6,
-            binding.avatar7,
-            binding.avatar8
-        };
-        
-        // Style labels (note: XML IDs like styleLabel1 stay styleLabel1 in binding)
-        styleLabels = new TextView[] {
-            binding.styleLabel1,
-            binding.styleLabel2,
-            binding.styleLabel3,
-            binding.styleLabel4,
-            binding.styleLabel5,
-            binding.styleLabel6,
-            binding.styleLabel7,
-            binding.styleLabel8
-        };
-        
-        // Set click listeners for each avatar style
-        for (int i = 0; i < styleViews.length && i < ProfileManager.AVATAR_STYLES.length; i++) {
-            final int styleIndex = i;
-            
-            // Click listener to select style
-            styleViews[i].setOnClickListener(v -> selectAvatarStyle(styleIndex));
+
+    // ------------------------------------------------------------------------
+    // CAMERA HANDLING
+    // ------------------------------------------------------------------------
+    private void setupCameraLauncher() {
+
+        // Permission handler (old way you used in previous project)
+        requestPermissionLauncher =
+                registerForActivityResult(new ActivityResultContracts.RequestPermission(), isGranted -> {
+                    if (isGranted) {
+                        launchCamera();
+                    } else {
+                        Toast.makeText(getContext(),
+                                "Camera Permission Denied! Check your settings?",
+                                Toast.LENGTH_SHORT).show();
+                    }
+                });
+
+        // Camera result handler (same as old project)
+        cameraLauncher =
+                registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+                    if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {
+                        Bitmap bitmap = (Bitmap) result.getData().getExtras().get("data");
+                        if (bitmap != null) saveCameraPhoto(bitmap);
+                    } else {
+                        Toast.makeText(getContext(),
+                                "Picture not saved! Check your app permissions?",
+                                Toast.LENGTH_SHORT).show();
+                    }
+                });
+
+        binding.btnEditIcon.setOnClickListener(v -> checkCameraPermission());
+    }
+
+    private void checkCameraPermission() {
+        String permission = android.Manifest.permission.CAMERA;
+
+        if (requireContext().checkSelfPermission(permission)
+                == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+
+            launchCamera();
+
+        } else {
+            requestPermissionLauncher.launch(permission);
         }
-        
-        // Edit button shows name dialog
+    }
+
+    private void launchCamera() {
+        try {
+            Intent intent = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+            cameraLauncher.launch(intent);
+        } catch (Exception e) {
+            Toast.makeText(getContext(), "Camera unavailable", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    private void saveCameraPhoto(Bitmap bitmap) {
+        try {
+            File file = new File(requireContext().getFilesDir(), "profile_photo.jpg");
+            FileOutputStream out = new FileOutputStream(file);
+            bitmap.compress(Bitmap.CompressFormat.JPEG, 90, out);
+            out.close();
+
+            profileManager.setUserCustomPhoto(true);
+
+            if (listener != null) {
+                listener.onProfilePictureChanged(bitmap);
+            }
+
+            Glide.with(this)
+                    .load(file)
+                    .circleCrop()
+                    .into(binding.imgMainAvatar);
+
+        } catch (Exception e) {
+            Toast.makeText(getContext(), "Failed to save photo", Toast.LENGTH_SHORT).show();
+        }
+    }
+
+    // ------------------------------------------------------------------------
+    // AVATAR SELECTION
+    // ------------------------------------------------------------------------
+    private void setupAvatarSelection() {
+
+        styleViews = new ImageView[]{
+                binding.avatar1,
+                binding.avatar2,
+                binding.avatar3,
+                binding.avatar4,
+                binding.avatar5,
+                binding.avatar6,
+                binding.avatar7,
+                binding.avatar8
+        };
+
+        styleLabels = new TextView[]{
+                binding.styleLabel1,
+                binding.styleLabel2,
+                binding.styleLabel3,
+                binding.styleLabel4,
+                binding.styleLabel5,
+                binding.styleLabel6,
+                binding.styleLabel7,
+                binding.styleLabel8
+        };
+
+        for (int i = 0; i < styleViews.length; i++) {
+            int idx = i;
+            styleViews[i].setOnClickListener(v -> {
+                profileManager.setUserCustomPhoto(false);
+                selectedStyleIndex = idx;
+                profileManager.setAvatarStyleIndex(idx);
+                updateStyleUI();
+                loadMainAvatar();
+                toastOnce(styleLabels[idx].getText() + " selected!");
+                if (listener != null) {
+                    listener.onProfilePictureChanged(null);
+                }
+            });
+        }
+
         binding.btnEditProfile.setOnClickListener(v -> showEditNameDialog());
     }
-    
-    private void selectAvatarStyle(int styleIndex) {
-        selectedStyleIndex = styleIndex;
-        updateStyleSelectionVisual();
-        
-        // Update main avatar with new style
-        loadMainAvatar();
-        
-        // Save immediately
-        profileManager.setAvatarStyleIndex(styleIndex);
-        
-        // Debounce toast to prevent spam when rapidly tapping
-        long now = System.currentTimeMillis();
-        if (now - lastToastTime > TOAST_DEBOUNCE_MS) {
-            Toast.makeText(getContext(), styleLabels[styleIndex].getText() + " style selected!", Toast.LENGTH_SHORT).show();
-            lastToastTime = now;
-        }
-    }
-    
-    private void updateStyleSelectionVisual() {
+
+    private void updateStyleUI() {
         for (int i = 0; i < styleViews.length; i++) {
-            if (i == selectedStyleIndex) {
-                styleViews[i].setAlpha(1.0f);
-                styleViews[i].setScaleX(1.15f);
-                styleViews[i].setScaleY(1.15f);
-                styleLabels[i].setTextColor(0xFF3B82F6); // Blue highlight
-            } else {
-                styleViews[i].setAlpha(0.7f);
-                styleViews[i].setScaleX(1.0f);
-                styleViews[i].setScaleY(1.0f);
-                styleLabels[i].setTextColor(0xFF94A3B8); // Gray
-            }
+            boolean selected = (i == selectedStyleIndex);
+
+            styleViews[i].setAlpha(selected ? 1f : 0.7f);
+            styleViews[i].setScaleX(selected ? 1.15f : 1f);
+            styleViews[i].setScaleY(selected ? 1.15f : 1f);
+            styleLabels[i].setTextColor(selected ? 0xFF3B82F6 : 0xFF94A3B8);
         }
     }
-    
+
     private void loadAvatarPreviews() {
-        // Load avatar preview for each style using DiceBear
-        RequestOptions options = new RequestOptions()
-            .diskCacheStrategy(DiskCacheStrategy.ALL)
-            .placeholder(R.mipmap.betflix_logo_round)
-            .error(R.mipmap.betflix_logo_round)
-            .circleCrop();
-        
-        for (int i = 0; i < styleViews.length && i < ProfileManager.AVATAR_STYLES.length; i++) {
-            String avatarUrl = profileManager.getAvatarUrlForStyle(i);
+        RequestOptions opt = new RequestOptions()
+                .diskCacheStrategy(DiskCacheStrategy.ALL)
+                .circleCrop()
+                .placeholder(R.mipmap.betflix_logo_round);
+
+        for (int i = 0; i < styleViews.length; i++) {
+            String url = profileManager.getAvatarUrlForStyle(i);
             Glide.with(this)
-                .load(avatarUrl)
-                .apply(options)
-                .into(styleViews[i]);
+                    .load(url)
+                    .apply(opt)
+                    .into(styleViews[i]);
         }
     }
-    
+
     private void loadMainAvatar() {
-        // Load main avatar using DiceBear
-        String avatarUrl = profileManager.getAvatarUrl();
-        
-        Glide.with(this)
-            .load(avatarUrl)
-            .diskCacheStrategy(DiskCacheStrategy.ALL)
-            .placeholder(R.mipmap.betflix_logo_round)
-            .error(R.mipmap.betflix_logo_round)
-            .circleCrop()
-            .into(binding.imgMainAvatar);
-    }
-    
-    private void setupButtons() {
-        binding.btnReset.setOnClickListener(v -> showResetConfirmation());
-    }
-    
-    private void showEditNameDialog() {
-        AlertDialog.Builder builder = new AlertDialog.Builder(requireContext());
-        builder.setTitle("Edit Username");
 
-        final EditText input = new EditText(requireContext());
-        input.setText(binding.txtUsername.getText());
-        input.setTextColor(getResources().getColor(android.R.color.white, null));
-        builder.setView(input);
-
-        builder.setPositiveButton("Save", (dialog, which) -> {
-            String newName = input.getText().toString().trim();
-            if (!newName.isEmpty() && newName.length() >= 2) {
-                profileManager.setUsername(newName);
-                binding.txtUsername.setText(newName);
-                
-                // Reload avatars with new username (DiceBear generates based on username)
-                loadMainAvatar();
-                loadAvatarPreviews();
-                
-                Toast.makeText(getContext(), "Username updated! Avatar regenerated.", Toast.LENGTH_SHORT).show();
-            } else {
-                Toast.makeText(getContext(), "Username must be at least 2 characters", Toast.LENGTH_SHORT).show();
+        if (profileManager.hasUserCustomPhoto()) {
+            File file = new File(requireContext().getFilesDir(), "profile_photo.jpg");
+            if (file.exists()) {
+                Glide.with(this)
+                        .load(file)
+                        .circleCrop()
+                        .into(binding.imgMainAvatar);
+                return;
             }
-        });
-        builder.setNegativeButton("Cancel", (dialog, which) -> dialog.cancel());
+        }
 
-        builder.show();
+        String url = profileManager.getAvatarUrl();
+        Glide.with(this)
+                .load(url)
+                .circleCrop()
+                .into(binding.imgMainAvatar);
     }
-    
-    private void showResetConfirmation() {
-        new AlertDialog.Builder(requireContext())
-            .setTitle("Reset Data?")
-            .setMessage("This will wipe your stats permanently. Are you sure?")
-            .setPositiveButton("Reset", (dialog, which) -> {
-                resetAllData();
-            })
-            .setNegativeButton("Cancel", null)
-            .show();
-    }
-    
-    private void resetAllData() {
-        profileManager.resetProfile();
-        Betflix.settings().saveInt("debt", 0);
-        loadProfileData();
-        Toast.makeText(getContext(), "Data Reset!", Toast.LENGTH_SHORT).show();
-    }
-    
+
+    // ------------------------------------------------------------------------
+    // PROFILE DATA
+    // ------------------------------------------------------------------------
     private void loadProfileData() {
-        // Load username
-        String username = profileManager.getUsername();
-        binding.txtUsername.setText(username);
-        
-        // Load avatar style
+        binding.txtUsername.setText(profileManager.getUsername());
+        binding.txtMemberSince.setText("Member since " + profileManager.getMemberSince());
+
         selectedStyleIndex = profileManager.getAvatarStyleIndex();
+        updateStyleUI();
+
         loadMainAvatar();
         loadAvatarPreviews();
-        updateStyleSelectionVisual();
-        
-        // Load member since
-        binding.txtMemberSince.setText("Member since " + profileManager.getMemberSince());
-        
-        loadStats();
+
+        // Awareness progress TODO
     }
-    
+
+    // ------------------------------------------------------------------------
+    // STATS (BADGES, QUIZZES, MONEY)
+    // ------------------------------------------------------------------------
     private void loadStats() {
-        NumberFormat currencyFormat = NumberFormat.getCurrencyInstance(Locale.US);
-        currencyFormat.setMaximumFractionDigits(0);
-        
-        // Balance and Debt
-        int balance = Betflix.wallet().getBalance();
-        int debt = Betflix.wallet().getDebt();
-        
-        binding.txtBalance.setText(currencyFormat.format(balance));
-        binding.txtDebt.setText(currencyFormat.format(Math.abs(debt)));
-        
-        // Game stats
-        binding.txtGamesPlayed.setText(String.valueOf(profileManager.getGamesPlayed()));
-        binding.txtGamesWon.setText(String.valueOf(profileManager.getGamesWon()));
+        NumberFormat nf = NumberFormat.getCurrencyInstance(Locale.US);
+        nf.setMaximumFractionDigits(0);
+
+        Betflix.animator().balanceViewAnimate(binding.txtBalance, Betflix.wallet().getBalance(), "profile_bal");
+        Betflix.animator().balanceViewAnimate(binding.txtDebt, Betflix.wallet().getDebt(), "profile_debt");
+
+        // BADGES COMPLETED
+        int badgeCount = 0;
+        for (Badge b : Betflix.badges().getBadges()) {
+            if (b.completed) badgeCount++;
+        }
+        Betflix.animator().numberViewAnimate(binding.txtGamesPlayed, badgeCount, "profile_badges");
+
+        // QUIZZES COMPLETED
+        int quizzesDone = 0;
+        for (Quiz q : Betflix.quizzes().getQuizList()) {
+            if (q.status == Quiz.Status.COMPLETED) quizzesDone++;
+        }
+        Betflix.animator().numberViewAnimate(binding.txtGamesWon, quizzesDone, "profile_quizzes");
+    }
+
+    // ------------------------------------------------------------------------
+    // EDIT NAME
+    // ------------------------------------------------------------------------
+    private void showEditNameDialog() {
+        EditText input = new EditText(requireContext());
+        input.setText(profileManager.getUsername());
+        input.setTextColor(getResources().getColor(android.R.color.white, null));
+
+        new AlertDialog.Builder(requireContext())
+                .setTitle("Edit Username")
+                .setView(input)
+                .setPositiveButton("Save", (dialog, which) -> {
+                    String newName = input.getText().toString().trim();
+                    if (newName.length() >= 2) {
+                        profileManager.setUsername(newName);
+                        binding.txtUsername.setText(newName);
+                        profileManager.setUserCustomPhoto(false);
+                        loadMainAvatar();
+                        loadAvatarPreviews();
+                    }
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    // ------------------------------------------------------------------------
+    // RESET DATA
+    // ------------------------------------------------------------------------
+    private void setupButtons() {
+        binding.btnReset.setOnClickListener(v -> {
+            new AlertDialog.Builder(requireContext())
+                    .setTitle("Reset All Data?")
+                    .setMessage("This will permanently erase all progress.")
+                    .setPositiveButton("Reset", (d, w) -> {
+                        profileManager.resetProfile();
+                        Betflix.settings().saveInt("debt", 0);
+                        loadProfileData();
+                        loadStats();
+                        Toast.makeText(getContext(), "Reset complete!", Toast.LENGTH_SHORT).show();
+                    })
+                    .setNegativeButton("Cancel", null)
+                    .show();
+        });
+    }
+
+    // ------------------------------------------------------------------------
+    private void toastOnce(CharSequence msg) {
+        long now = System.currentTimeMillis();
+        if (now - lastToast > TOAST_LIMIT) {
+            Toast.makeText(getContext(), msg, Toast.LENGTH_SHORT).show();
+            lastToast = now;
+        }
+    }
+
+
+    private void updateJourney() {
+
     }
 }

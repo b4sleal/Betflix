@@ -11,6 +11,8 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Date;
+import java.text.SimpleDateFormat;
 
 public class BadgeManager {
     public final List<Badge> list = new ArrayList<>();
@@ -24,7 +26,8 @@ public class BadgeManager {
         for (int i = 1; i <= 35; i++) {
             String key = "badge" + i;
             SharedPreferences prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE);
-            String date = prefs.getString(key + "_complete", "");
+            long millis = prefs.getLong(key + "_complete", 0l);
+            String date =  new SimpleDateFormat("MMM d, yyyy").format(new Date(millis));
 
             Badge badge = new Badge(
                     getString(key + "_title"),
@@ -33,9 +36,10 @@ public class BadgeManager {
                     getString(key + "_link"),
                     getDrawable(getString(key + "_icon")));
 
-            if (!date.isEmpty()) {
+            if (millis != 0) {
                 badge.completed = true;
                 badge.date = date;
+                badge.timestamp = millis;
             }
 
             list.add(badge);
@@ -72,12 +76,14 @@ public class BadgeManager {
                             .setDescription(badge.description);
 
             badge.completed = true;
-            badge.date = LocalDate.now().format(DateTimeFormatter.ofPattern("MMM d, yyyy"));
+            badge.timestamp = System.currentTimeMillis();
+            badge.date = new SimpleDateFormat("MMM d, yyyy").format(new Date(badge.timestamp));;
             Betflix.notifications().show(data1, data2);
 
             SharedPreferences prefs = context.getSharedPreferences("settings", Context.MODE_PRIVATE);
             SharedPreferences.Editor editor = prefs.edit();
-            editor.putString("badge" + num + "_complete", badge.date);
+
+            editor.putLong("badge" + num + "_complete", badge.timestamp);
             editor.apply();
         }
     }
@@ -86,7 +92,7 @@ public class BadgeManager {
         for (int i = 0; i < list.size(); i++) {
             if (list.get(i).title.toLowerCase().trim()
                     .equals(title.toLowerCase().trim())) {
-                Log.d("BadgeManager", "Badge complete: " + title + " " + i);
+
                 badgeComplete(i + 1);
             }
         }

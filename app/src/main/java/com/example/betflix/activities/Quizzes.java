@@ -66,8 +66,9 @@ public class Quizzes extends AppCompatActivity
     }
 
     public void setupToolbar() {
-        toolbar = findViewById(R.id.main_toolbar);
-        new BetflixToolbar(toolbar).listen(new BetflixToolbar.ToolbarListener() {
+        BetflixToolbar tb = new BetflixToolbar(findViewById(R.id.main_toolbar));
+        tb.updateProfileIcon(this);
+        tb.listen(new BetflixToolbar.ToolbarListener() {
             @Override public void onBackClick() {onBackPressed();}
             @Override public void onLogoClick() {}
             @Override public void onNotifClick() {}

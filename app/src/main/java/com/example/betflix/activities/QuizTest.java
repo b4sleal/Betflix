@@ -101,8 +101,9 @@ public class QuizTest extends AppCompatActivity
     }
 
     public void setupToolbar() {
-        toolbar = findViewById(R.id.main_toolbar);
-        new BetflixToolbar(toolbar).listen(new BetflixToolbar.ToolbarListener() {
+        BetflixToolbar tb = new BetflixToolbar(findViewById(R.id.main_toolbar));
+        tb.updateProfileIcon(this);
+        tb.listen(new BetflixToolbar.ToolbarListener() {
             @Override public void onBackClick() {onBackPressed();}
             @Override public void onLogoClick() {}
             @Override public void onNotifClick() {}
@@ -144,6 +145,9 @@ public class QuizTest extends AppCompatActivity
             Betflix.badges().badgeComplete("Quiz Whiz");
 
         if (score >= pass) {
+            if (quiz.status != Quiz.Status.COMPLETED)
+                quiz.setTimestamp(System.currentTimeMillis());
+
             quiz.setStatus(Quiz.Status.COMPLETED);
             Quiz nextQuiz = quizManager.nextQuiz(quizId);
             if (nextQuiz != null) nextQuiz.setStatus(Quiz.Status.AVAILABLE);
@@ -151,7 +155,6 @@ public class QuizTest extends AppCompatActivity
 
         } else quiz.setStatus(Quiz.Status.FAILED);
 
-        quiz.setTimestamp(System.currentTimeMillis());
         finish(); // done quiz → exit activity
     }
 

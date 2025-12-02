@@ -1,6 +1,8 @@
 package com.example.betflix.ui.profile;
 
 import android.content.Context;
+import android.graphics.Bitmap;
+import androidx.annotation.NonNull;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
 import java.text.SimpleDateFormat;
@@ -18,7 +20,8 @@ public class ProfileManager {
     public static final String KEY_GAMES_WON = "profile_games_won";
     public static final String KEY_BIGGEST_WIN = "profile_biggest_win";
     public static final String KEY_TOTAL_WINNINGS = "profile_total_winnings";
-    
+    public static final String KEY_HAS_PHOTO = "profile_has_camera_photo";
+
     // Default values
     public static final String DEFAULT_USERNAME = "Player";
     public static final int DEFAULT_AVATAR_STYLE = 0;
@@ -54,7 +57,13 @@ public class ProfileManager {
         this.context = context;
         initializeProfile();
     }
-    
+    public boolean hasUserCustomPhoto() {
+        return Betflix.settings().getBoolean(KEY_HAS_PHOTO, false);
+    }
+
+    public void setUserCustomPhoto(boolean hasPhoto) {
+        Betflix.settings().saveBoolean(KEY_HAS_PHOTO, hasPhoto);
+    }
     /**
      * Initialize profile with default values if first time
      */

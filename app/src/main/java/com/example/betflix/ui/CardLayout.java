@@ -178,7 +178,7 @@ public class CardLayout extends LinearLayout {
                 cardView.setCardBackgroundColor(Color.parseColor("#24203e"));
                 cardView.setStrokeColor(Color.parseColor("#6c2aa0"));
                 iconView.setImageResource(R.drawable.brain);
-                iconView.setColorFilter(Color.parseColor("#6c2aa0"));
+                iconView.setColorFilter(R.color.purple);
                 badgeView.setBackgroundColor(Color.parseColor("#6c2aa0"));
                 break;
 
@@ -194,7 +194,7 @@ public class CardLayout extends LinearLayout {
                 iconxView.setVisibility(GONE);
             case LINK:
                 cardView.setCardBackgroundColor(Color.parseColor("#335B7CFA"));
-                cardView.setStrokeColor(Color.parseColor(getContext().getString(R.string.light_blue)));
+                cardView.setStrokeColor(getResources().getColor(R.color.light_blue));
                 iconView.setColorFilter(Color.parseColor("#6887fe"));
                 iconxView.setImageResource(R.drawable.external_link);
                 break;

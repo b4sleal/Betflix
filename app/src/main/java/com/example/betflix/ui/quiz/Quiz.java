@@ -8,9 +8,9 @@ public class Quiz {
     public enum Type { SELECT, MULTIPLE_CHOICE, TRUE_OR_FALSE }
     public enum Answer { CORRECT, WRONG, EMPTY }
     public int id;
-    String title;
-    String description;
-    int icon;
+    public String title;
+    public String description;
+    public int icon;
     public long timestamp = 0;
     String eduLink;
     public int reward;

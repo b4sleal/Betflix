@@ -46,7 +46,7 @@ public class SettingsManager {
         return prefs.getLong(key, 0L);
     }
 
-    public boolean getBoolean(String key) {
-        return prefs.getBoolean(key, false);
+    public boolean getBoolean(String key, boolean val) {
+        return prefs.getBoolean(key, val);
     }
 }

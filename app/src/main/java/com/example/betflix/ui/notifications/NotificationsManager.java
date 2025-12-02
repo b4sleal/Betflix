@@ -17,12 +17,14 @@ public class NotificationsManager {
     private final List<NotificationsAdapter> tempAdapters = new ArrayList<>();
     public final List<Notification> persistentList = new ArrayList<>(); // shared across fragments
     public final List<Notification> tempList = new ArrayList<>();
-
+    public boolean tempEnabled;
     public NotificationsManager(Context context) {
         this.context = context.getApplicationContext();
     }
 
     public void loadAsync(Runnable callback) {
+        tempEnabled = Betflix.settings().getBoolean("notifEnabled", true);
+
         Betflix.notificationsDb().loadAllAsync(list -> {
             persistentList.addAll(list);
             callback.run();
@@ -36,9 +38,8 @@ public class NotificationsManager {
 
     public void show(@NonNull Notification tempData, @NonNull Notification permData) {
         persistentList.add(0, permData);
-        tempList.add(0, tempData);
-
-        tempAdapters.forEach(adapter -> adapter.addTemp(tempData));
+        if (tempEnabled) tempList.add(0, tempData);
+        if (tempEnabled) tempAdapters.forEach(adapter -> adapter.addTemp(tempData));
         if (permAdapter != null) permAdapter.addPermanent(permData);
 
         Betflix.notifications().notify(permData);
