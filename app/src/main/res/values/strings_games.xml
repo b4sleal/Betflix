@@ -5,6 +5,7 @@
     <string name="game1_type">Slots</string>
     <string name="game1_title">Slot Machine</string>
     <string name="game1_icon">slot_machine</string>
+    <string name="game1_icon_bg">slots_real</string>
     <string name="game1_link">https://example.com/slots</string>
 
     <string name="game1_summary">
@@ -33,6 +34,7 @@
     <string name="game2_type">Roulette</string>
     <string name="game2_title">Roulette</string>
     <string name="game2_icon">roulette_icon</string>
+    <string name="game2_icon_bg">roulette</string>
     <string name="game2_link">https://example.com/roulette</string>
 
     <string name="game2_summary">
@@ -62,6 +64,7 @@
     <string name="game3_type">Blackjack</string>
     <string name="game3_title">Blackjack</string>
     <string name="game3_icon">blackjack_cards</string>
+    <string name="game3_icon_bg">blackjack</string>
     <string name="game3_link">https://example.com/blackjack</string>
 
     <string name="game3_summary">

@@ -8,6 +8,8 @@ public class Game {
     public Type type;
     public String title;
     public int icon;
+    public int iconBg;
+    public int playCount = 0;
     public String game_description;
     public String game_summary;
     public String link;
@@ -29,6 +31,16 @@ public class Game {
     }
     public Game setGameDescription(String game_description) {
         this.game_description = game_description;
+        return this;
+    }
+
+    public Game setPlayCount(int playCount) {
+        this.playCount = playCount;
+        return this;
+    }
+
+    public Game setIconBg(int iconBg) {
+        this.iconBg = iconBg;
         return this;
     }
 

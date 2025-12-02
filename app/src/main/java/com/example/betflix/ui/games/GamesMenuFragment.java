@@ -49,18 +49,16 @@ public class GamesMenuFragment extends Fragment {
 
         // Each click simply notifies the listener with the game id string
         slots.setOnClickListener(v -> {
-            if (listener != null) listener.onGameSelected(Game.Type.Slots.name());
+            listener.onGameSelected(Game.Type.Slots.name());
         });
 
         roulette.setOnClickListener(v -> {
-            Log.d("Roulette", "Roulette button clicked" + (listener != null));
-            if (listener != null) listener.onGameSelected(Game.Type.Roulette.name());
+            listener.onGameSelected(Game.Type.Roulette.name());
         });
 
         blackjack.setOnClickListener(v -> {
-            if (listener != null) listener.onGameSelected(Game.Type.Blackjack.name());
+            listener.onGameSelected(Game.Type.Blackjack.name());
         });
-
 
         return root;
     }

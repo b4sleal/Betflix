@@ -3,6 +3,7 @@ package com.example.betflix.activities;
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.ImageView;
+import android.widget.LinearLayout;
 import android.widget.Toast;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -10,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
 import com.example.betflix.ui.CardData;
+import com.example.betflix.ui.home.HomeFragment;
 import com.example.betflix.ui.notifications.Notification;
 import com.example.betflix.ui.notifications.NotificationsAdapter;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -22,7 +24,7 @@ import com.google.android.material.card.MaterialCardView;
 
 import java.util.ArrayList;
 
-public class Main extends AppCompatActivity {
+public class Main extends AppCompatActivity implements HomeFragment.OnGameInfoListener{
 
     private NotificationsAdapter adapter;
     private RecyclerView notif_overlay;
@@ -31,6 +33,7 @@ public class Main extends AppCompatActivity {
     BottomNavigationView navView;
     NavHostFragment navHostFragment;
     NavController navController;
+    LinearLayout backButton;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,10 +41,11 @@ public class Main extends AppCompatActivity {
         setContentView(R.layout.activity_main);
         getWindow().setNavigationBarColor(getColor(R.color.navbar_background));
         getWindow().setStatusBarColor(getColor(R.color.navbar_background));
+        setupToolbar();
 
         Betflix.loader().onReady(() -> {
             initViews();
-            showNotifs();
+            gettingStarted();
         });
     }
 
@@ -53,36 +57,38 @@ public class Main extends AppCompatActivity {
         // Setup NavController
         navView = findViewById(R.id.nav_view);
         NavigationUI.setupWithNavController(navView, navController);
-        toolbar = findViewById(R.id.main_toolbar);
-
-        profileIconView = toolbar.findViewById(R.id.tb_profile_icon);
-        notificationIconView = toolbar.findViewById(R.id.tb_notfication_icon);
-
-        notificationIconView.setOnClickListener(v -> {
-            navView.setSelectedItemId(R.id.navigation_notifications);
-        });
-
-        profileIconView.setOnClickListener(v -> {
-            navView.setSelectedItemId(R.id.navigation_profile);
-        });
+        navView.setOnItemReselectedListener(item -> {});
 
         Betflix.notifications().createTempContainer(this, R.id.notification_overlay_container);
-
-//        notif_overlay = findViewById(R.id.notification_overlay_container);
-//
-//        notif_overlay.setLayoutManager(new LinearLayoutManager(this));
-//        notif_overlay.setItemAnimator(null);
-//
-//        adapter = new NotificationsAdapter(this, new ArrayList<>());
-//        notif_overlay.setAdapter(adapter);
-//        Betflix.notifications().attachTempAdapter(adapter);
-//        Betflix.notifications().listen(notif ->
-//                notif_overlay.post(() -> notif_overlay.scrollToPosition(0))
-//        );
-
     }
 
-    public void showNotifs() {
+    public void setupToolbar() {
+        toolbar = findViewById(R.id.main_toolbar);
+        new BetflixToolbar(toolbar).listen(new BetflixToolbar.ToolbarListener() {
+            @Override public void onBackClick() { onBackPressed();}
+            @Override public void onLogoClick() { navigate(R.id.navigation_home); }
+            @Override public void onNotifClick() { navigate(R.id.navigation_notifications); }
+            @Override public void onProfileClick() { navigate(R.id.navigation_profile); }
+        });
+    }
+
+    public void navigate(int resId) {
+        int current = navController.getCurrentDestination().getId();
+        if (current != resId) {
+            navView.setSelectedItemId(resId);
+        }
+    }
+
+    @Override
+    public void onGameSelected(String gameId) {
+        Bundle args = new Bundle();
+        args.putString("gameId", gameId);
+
+        Betflix.games().setSelectedGame(gameId);
+        navView.setSelectedItemId(R.id.navigation_games);
+    }
+
+    public void gettingStarted() {
         Betflix.badges().badgeComplete(1);
     }
 }

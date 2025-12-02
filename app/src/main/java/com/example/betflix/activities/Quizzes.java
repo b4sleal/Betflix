@@ -19,6 +19,7 @@ import com.example.betflix.Betflix;
 import com.example.betflix.R;
 import com.example.betflix.ui.notifications.NotificationsAdapter;
 import com.example.betflix.ui.quiz.*;
+import com.google.android.material.appbar.MaterialToolbar;
 
 import java.util.ArrayList;
 
@@ -30,13 +31,15 @@ public class Quizzes extends AppCompatActivity
     private NotificationsAdapter adapter;
     private RecyclerView notif_overlay;
     private QuizManager quizManager;
+    MaterialToolbar toolbar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_quiz);
-        getWindow().setNavigationBarColor(getColor(R.color.navbar_background));
+        getWindow().setNavigationBarColor(getColor(R.color.app_background));
         getWindow().setStatusBarColor(getColor(R.color.navbar_background));
+        setupToolbar();
 
         isTablet = findViewById(R.id.quiz_detail_container) != null;
         quizManager = Betflix.quizzes();
@@ -53,23 +56,23 @@ public class Quizzes extends AppCompatActivity
             } else {
                 getSupportFragmentManager().beginTransaction()
                         .replace(R.id.quiz_container, new QuizListFragment())
+                        .setTransition(FragmentTransaction.TRANSIT_FRAGMENT_OPEN)
                         .commit();
             }
         }
 
         Betflix.notifications().createTempContainer(this, R.id.notification_overlay_container);
 
-//        notif_overlay = findViewById(R.id.notification_overlay_container);
-//
-//        notif_overlay.setLayoutManager(new LinearLayoutManager(this));
-//        notif_overlay.setItemAnimator(null);
-//
-//        adapter = new NotificationsAdapter(this, new ArrayList<>());
-//        notif_overlay.setAdapter(adapter);
-//        Betflix.notifications().attachTempAdapter(adapter);
-//        Betflix.notifications().listen(notif ->
-//                notif_overlay.post(() -> notif_overlay.scrollToPosition(0))
-//        );
+    }
+
+    public void setupToolbar() {
+        toolbar = findViewById(R.id.main_toolbar);
+        new BetflixToolbar(toolbar).listen(new BetflixToolbar.ToolbarListener() {
+            @Override public void onBackClick() {onBackPressed();}
+            @Override public void onLogoClick() {}
+            @Override public void onNotifClick() {}
+            @Override public void onProfileClick() {}
+        });
     }
 
     // User selected a quiz from the list
@@ -91,6 +94,7 @@ public class Quizzes extends AppCompatActivity
             // Replace full screen (phone)
             getSupportFragmentManager().beginTransaction()
                     .replace(R.id.quiz_container, info)
+                    .setTransition(FragmentTransaction.TRANSIT_FRAGMENT_OPEN)
                     .addToBackStack(null)
                     .commit();
         }
@@ -117,10 +121,11 @@ public class Quizzes extends AppCompatActivity
 
             if (nextQuiz != null) quizManager.saveQuiz(nextQuiz);
             if (quiz.status == Quiz.Status.COMPLETED || quiz.status == Quiz.Status.FAILED) {
+                if (quiz.reward == 0) return;
                 quizManager.showNotif(quiz, quiz.status == Quiz.Status.COMPLETED);
             }
 
-            if (quiz.status == Quiz.Status.COMPLETED) {
+            if (quiz.status == Quiz.Status.COMPLETED && quiz.reward > 0) {
                 quizManager.addReward(quiz);
                 quiz.setReward(0);
             }

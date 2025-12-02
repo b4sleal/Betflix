@@ -11,18 +11,21 @@ import com.example.betflix.games.BlackJack.BlackJackFragment;
 import com.example.betflix.games.Roulette.RouletteFragment;
 import com.example.betflix.games.Slots.SlotsViewScroller.SlotsFragment;
 import com.example.betflix.ui.games.Game;
+import com.google.android.material.appbar.MaterialToolbar;
 
 public class StartGame extends AppCompatActivity {
 
     public static final String EXTRA_GAME_ID = "game_id";
     private long startTime;
+    MaterialToolbar toolbar;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_game);
-        getWindow().setNavigationBarColor(getColor(R.color.navbar_background));
+        getWindow().setNavigationBarColor(getColor(R.color.app_background));
         getWindow().setStatusBarColor(getColor(R.color.navbar_background));
+        setupToolbar();
 
         if (savedInstanceState != null) return;
 
@@ -51,6 +54,17 @@ public class StartGame extends AppCompatActivity {
 
         Betflix.notifications().createTempContainer(this, R.id.notification_overlay_container);
     }
+
+    public void setupToolbar() {
+        toolbar = findViewById(R.id.main_toolbar);
+        new BetflixToolbar(toolbar).listen(new BetflixToolbar.ToolbarListener() {
+            @Override public void onBackClick() {onBackPressed();}
+            @Override public void onLogoClick() {}
+            @Override public void onNotifClick() {}
+            @Override public void onProfileClick() {}
+        });
+    }
+
 
     public void onResume() {
         super.onResume();

@@ -13,7 +13,7 @@ public class Quiz {
     int icon;
     public long timestamp = 0;
     String eduLink;
-    int reward;
+    public int reward;
     int awareness;
     public Status status = Status.AVAILABLE;
     public List<List<String>> answers = new ArrayList<>();

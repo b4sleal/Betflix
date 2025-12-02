@@ -162,7 +162,7 @@ public class CardLayout extends LinearLayout {
                 cardView.setStrokeColor(getResources().getColor(R.color.red2));
                 iconView.setImageResource(R.drawable.triangle_alert);
                 iconView.setColorFilter(getResources().getColor(R.color.red2));
-                badgeView.setBackgroundTintList(getResources().getColorStateList(R.color.red2));
+                badgeView.setBackgroundColor(getResources().getColor(R.color.red2));
                 break;
 
             case SUCCESS:

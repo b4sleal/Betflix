@@ -7,6 +7,7 @@ import android.util.Log;
 import android.view.View;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.fragment.app.FragmentTransaction;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.betflix.Betflix;
@@ -16,6 +17,7 @@ import com.example.betflix.ui.quiz.Quiz;
 import com.example.betflix.ui.quiz.QuizManager;
 import com.example.betflix.ui.quiz.QuizTestInfoFragment;
 import com.example.betflix.ui.quiz.QuizTestResultFragment;
+import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 
 import java.util.ArrayList;
@@ -32,6 +34,7 @@ public class QuizTest extends AppCompatActivity
     private NotificationsAdapter adapter;
     private RecyclerView notif_overlay;
     private boolean isTablet;
+    MaterialToolbar toolbar;
 
     private TextView questionStatus;
     private TextView questionProgressText;
@@ -40,9 +43,10 @@ public class QuizTest extends AppCompatActivity
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        getWindow().setNavigationBarColor(getColor(R.color.navbar_background));
+        getWindow().setNavigationBarColor(getColor(R.color.app_background));
         getWindow().setStatusBarColor(getColor(R.color.navbar_background));
         setContentView(R.layout.activity_quiz_test);
+        setupToolbar();
 
         isTablet = findViewById(R.id.quiz_test_container) != null;
         quizManager = Betflix.quizzes();
@@ -91,8 +95,19 @@ public class QuizTest extends AppCompatActivity
             // Phone — single container
             getSupportFragmentManager().beginTransaction()
                     .replace(R.id.quiz_test, info)
+                    .setTransition(FragmentTransaction.TRANSIT_FRAGMENT_OPEN)
                     .commit();
         }
+    }
+
+    public void setupToolbar() {
+        toolbar = findViewById(R.id.main_toolbar);
+        new BetflixToolbar(toolbar).listen(new BetflixToolbar.ToolbarListener() {
+            @Override public void onBackClick() {onBackPressed();}
+            @Override public void onLogoClick() {}
+            @Override public void onNotifClick() {}
+            @Override public void onProfileClick() {}
+        });
     }
 
     @Override
@@ -110,6 +125,7 @@ public class QuizTest extends AppCompatActivity
         } else {
             getSupportFragmentManager().beginTransaction()
                     .replace(R.id.quiz_test, r)
+                    .setTransition(FragmentTransaction.TRANSIT_FRAGMENT_OPEN)
                     .commit();
         }
 

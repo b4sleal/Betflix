@@ -1,5 +1,6 @@
 package com.example.betflix.ui.home;
 
+import android.content.Context;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.Bundle;
 import android.util.Log;
@@ -19,6 +20,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
 import com.example.betflix.databinding.FragmentHomeBinding;
+import com.example.betflix.ui.games.Game;
+import com.example.betflix.ui.games.GamesMenuFragment;
 import com.example.betflix.ui.notifications.InfoDialog;
 import com.google.android.material.card.MaterialCardView;
 
@@ -27,6 +30,23 @@ import java.util.Arrays;
 import java.util.List;
 
 public class HomeFragment extends Fragment {
+
+    public interface OnGameInfoListener {
+        void onGameSelected(String gameId);
+    }
+
+    private HomeFragment.OnGameInfoListener listener;
+
+    @Override
+    public void onAttach(@NonNull Context context) {
+        super.onAttach(context);
+
+        if (context instanceof HomeFragment.OnGameInfoListener) {
+            listener = (HomeFragment.OnGameInfoListener) context;
+        } else {
+            throw new RuntimeException("Activity must implement OnGameSelectedListener");
+        }
+    }
 
     private FragmentHomeBinding binding;
     private LinearLayout gamesContainer;
@@ -94,33 +114,22 @@ public class HomeFragment extends Fragment {
     }
 
     private void addGames() {
-        List<GameItem> games = Arrays.asList(
-                new GameItem("Slot Machine", R.drawable.slot_machine, R.drawable.slots_real),
-                new GameItem("Roulette", R.drawable.roulette_icon, R.drawable.roulette),
-                new GameItem("Blackjack", R.drawable.blackjack_cards, R.drawable.blackjack)
-        );
-
-        int amount = 1000;
-
-        for (GameItem game : games) {
+        for (Game game : Betflix.games().getGames().values()) {
             View cardView = getLayoutInflater().inflate(R.layout.fragment_home_game, gamesContainer, false);
 
             ImageView icon = cardView.findViewById(R.id.game_icon);
             TextView title = cardView.findViewById(R.id.game_name);
             ImageView image = cardView.findViewById(R.id.background_img);
 
-            icon.setImageResource(game.iconRes);
+            icon.setImageResource(game.icon);
             title.setText(game.title);
-            image.setBackgroundResource(game.imageRes);
+            image.setBackgroundResource(game.iconBg);
 
             // Click listener
-            int finalAmount = amount;
             cardView.setOnClickListener(v -> {
-                Toast.makeText(requireContext(), game.title + " clicked, heres an info popup! -" + finalAmount, Toast.LENGTH_SHORT).show();
-                //Betflix.transaction().lose(finalAmount, game.title);
+                Toast.makeText(requireContext(), game.title + "Navigating to Games!", Toast.LENGTH_SHORT).show();
+                listener.onGameSelected(game.type.name());
             });
-
-            amount += 1000;
 
             gamesContainer.addView(cardView);
         }

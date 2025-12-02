@@ -8,7 +8,9 @@ import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
+import com.example.betflix.Betflix;
 import com.example.betflix.R;
 
 
@@ -16,10 +18,10 @@ public class GamesFragment extends Fragment implements GamesMenuFragment.OnGameS
 
     private boolean isTablet = false;
 
-    @Override
-    public void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-    }
+//    @Override
+//    public void onCreate(@Nullable Bundle savedInstanceState) {
+//      //  super.onCreate(savedInstanceState);
+//    }
 
     @Nullable
     @Override
@@ -32,39 +34,54 @@ public class GamesFragment extends Fragment implements GamesMenuFragment.OnGameS
 
         // If first time, put the menu into the left/container area (or the only container)
         //if (savedInstanceState == null) {
-            FragmentTransaction tx = getChildFragmentManager().beginTransaction();
-            tx.replace(R.id.games_menu_container, new GamesMenuFragment());
-            tx.commit();
+        String selectedGame = Betflix.games().getSelectedGameId();
 
-            Log.d("GamesFragment", "onCreateView: isTablet: " + isTablet);
+        if (savedInstanceState == null) {
+            addOrReplaceFragment(R.id.games_menu_container, new GamesMenuFragment(), false);
 
             if (isTablet) {
-                // default right-side detail show "slots"
-                FragmentTransaction tx2 = getChildFragmentManager().beginTransaction();
-                tx2.replace(R.id.games_detail_container, FragmentGamesInfo.newInstance(Game.Type.Slots.name()));
-                tx2.commit();
+                if (selectedGame.isEmpty()) selectedGame = Game.Type.Slots.name();
+                addOrReplaceFragment(R.id.games_detail_container, FragmentGamesInfo.newInstance(selectedGame), false);
+            } else {
+                // Phone: single container
+                if (!selectedGame.isEmpty()){
+                    onGameSelected(selectedGame);
+                    Betflix.games().setSelectedGame("");
+                }
             }
-       // }
+        }
 
         return root;
+    }
+
+    private void addOrReplaceFragment(int containerId, Fragment fragment, boolean addToBackStack) {
+        FragmentManager fm = getChildFragmentManager();
+        FragmentTransaction tx = fm.beginTransaction();
+
+        Fragment existing = fm.findFragmentById(containerId);
+        if (existing == null) {
+            // Nothing there yet, just add
+            tx.add(containerId, fragment);
+        } else {
+            // Replace existing fragment
+            tx.replace(containerId, fragment);
+        }
+
+        if (addToBackStack) {
+            tx.addToBackStack(null);
+        }
+
+        tx.setTransition(FragmentTransaction.TRANSIT_FRAGMENT_OPEN);
+        tx.commit();
     }
 
     @Override
     public void onGameSelected(String gameId) {
         if (isTablet) {
             // replace detail pane (no back stack needed — pressing back should go back to the parent nav)
-            getChildFragmentManager()
-                    .beginTransaction()
-                    .replace(R.id.games_detail_container, FragmentGamesInfo.newInstance(gameId))
-                    .commit();
+            addOrReplaceFragment(R.id.games_detail_container, FragmentGamesInfo.newInstance(gameId), false);
         } else {
-            // single-pane: push GameInfoFragment on top of the menu inside this fragment's child fragment manager
-            getChildFragmentManager()
-                    .beginTransaction()
-                    .replace(R.id.games_menu_container, FragmentGamesInfo.newInstance(gameId))
-                    .addToBackStack(null)
-                    .setTransition(FragmentTransaction.TRANSIT_FRAGMENT_OPEN)
-                    .commit();
+            addOrReplaceFragment(R.id.games_menu_container, FragmentGamesInfo.newInstance(gameId), true);
         }
     }
 }

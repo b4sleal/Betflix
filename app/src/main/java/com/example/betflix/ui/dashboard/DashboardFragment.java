@@ -12,6 +12,7 @@ import androidx.annotation.Nullable;
 import androidx.appcompat.content.res.AppCompatResources;
 import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.DividerItemDecoration;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -22,10 +23,10 @@ import com.example.betflix.databinding.FragmentDashboardBinding;
 import com.example.betflix.ui.games.GamesMenuFragment;
 import com.example.betflix.ui.wallet.WalletManager;
 
-public class DashboardFragment extends Fragment {
+public class DashboardFragment extends Fragment implements DashboardMenuFragment.OnGraphSelectedListener {
 
     private FragmentDashboardBinding binding;
-    RecyclerView transactionContainer;
+    boolean isTablet;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
@@ -40,40 +41,34 @@ public class DashboardFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        TextView balView = view.findViewById(R.id.dashboard_balance);
-        TextView debtView = view.findViewById(R.id.dashboard_debt);
-        TextView timespentView = view.findViewById(R.id.stat_time_spent);
-        TextView totalWagerView = view.findViewById(R.id.stat_total_wagered);
-        TextView sessionsView = view.findViewById(R.id.stat_sessions_played);
-        TextView biggestLossView = view.findViewById(R.id.stat_biggest_loss);
-        TextView totalLossView = view.findViewById(R.id.stat_total_lost);
-        TextView totalEarnedView = view.findViewById(R.id.stat_total_earned);
-        TransactionManager tm = Betflix.transaction();
-        WalletManager wm = Betflix.wallet();
+        isTablet = getResources().getBoolean(R.bool.is_tablet);
 
-        Betflix.animator().balanceViewAnimate(balView, wm.getBalance("Pocket"), "dashboard_bal");
-        Betflix.animator().balanceViewAnimate(debtView, wm.getDebt(), "dashboard_debt");
-        Betflix.animator().timeViewAnimate(timespentView, tm.timeSpentGambling, "dashboard_time_spent");
-        Betflix.animator().balanceViewAnimate(totalWagerView, tm.totalWagered, "dashboard_total_wagered");
-        Betflix.animator().numberViewAnimate(sessionsView, tm.sessionsPlayed, "dashboard_sessions_played");
-        Betflix.animator().balanceViewAnimate(biggestLossView, tm.biggestLoss, "dashoard_biggest_loss");
-        Betflix.animator().balanceViewAnimate(totalLossView, tm.totalLoss, "dashoard_total_loss");
-        Betflix.animator().balanceViewAnimate(totalEarnedView, tm.totalEarned, "dashoard_total_earned");
+        if (savedInstanceState == null) {
+            getChildFragmentManager()
+                    .beginTransaction()
+                    .replace(R.id.dashboard_menu_container, new DashboardMenuFragment())
+                    .commit();
 
-        transactionContainer = view.findViewById(R.id.transaction_container);
-        DividerItemDecoration divider = new DividerItemDecoration(
-                transactionContainer.getContext(),
-                DividerItemDecoration.VERTICAL
-        );
+            if (isTablet) {
+                getChildFragmentManager()
+                        .beginTransaction()
+                        .replace(R.id.dashboard_graphs_container, new DashboardGraphsFragment())
+                        .commit();
+            }
+        }
 
-        divider.setDrawable(AppCompatResources.getDrawable(getContext(), R.drawable.tr_divider));
+    }
 
-        transactionContainer.addItemDecoration(divider);
-        transactionContainer.setLayoutManager(new LinearLayoutManager(getContext()));
-        TransactionAdapter adapter = new TransactionAdapter(getContext());
-        transactionContainer.setAdapter(adapter);
-
-        Betflix.transaction().setAdapter(adapter);
+    @Override
+    public void onGraphSelected() {
+        getChildFragmentManager()
+                .beginTransaction()
+                .setCustomAnimations(android.R.anim.slide_in_left, android.R.anim.fade_out,
+                        android.R.anim.fade_in, android.R.anim.slide_out_right)
+                .replace(R.id.dashboard_menu_container, new DashboardGraphsFragment()) // replace the current container
+                .addToBackStack(null)
+                .setTransition(FragmentTransaction.TRANSIT_FRAGMENT_OPEN)
+                .commit();
     }
 
     @Override

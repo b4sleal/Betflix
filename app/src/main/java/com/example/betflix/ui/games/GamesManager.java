@@ -12,12 +12,14 @@ import java.util.List;
 public class GamesManager {
     private final Context context;
     private final LinkedHashMap<String, Game> games = new LinkedHashMap<>();
+    private String selectedGameId = "";
     public GamesManager(Context context) {
         this.context = context;
 
         for (int i = 1; i <= 3; i ++) {
             String key =  "game" + i;
             String type = getString(key + "_type");
+            int playCount = Betflix.settings().getInt(type + "_gamesPlayed");
 
             games.put(type, new Game(Game.Type.valueOf(type))
                     .setTitle(getString(key + "_title"))
@@ -27,31 +29,46 @@ public class GamesManager {
                     .setGameSummary(getString(key + "_summary"))
                     .setHowToPlay(getString(key + "_how_to_play"))
                     .setWatchFor(getString(key + "_watch_for"))
+                    .setPlayCount(playCount)
+                    .setIconBg(getDrawable(getString(key + "_icon_bg")))
             );
         }
     }
 
     public void updateGameStats(Transaction tr) {
-        SettingsManager settings = Betflix.settings();
         if (tr.type == Transaction.Type.LOSS || tr.type == Transaction.Type.WIN) {
+            Game slots = games.get(Game.Type.Slots.name());
+            Game bj = games.get(Game.Type.Blackjack.name());
+            Game rl = games.get(Game.Type.Roulette.name());
+
             switch (Game.Type.valueOf(tr.category)) {
                 case Slots:
-                    settings.increaseInt(Game.Type.Slots.name() + "_gamesPlayed");
+                    addPlayCount(slots);
                     break;
                 case Blackjack:
-                    settings.increaseInt(Game.Type.Blackjack.name() + "_gamesPlayed");
+                    addPlayCount(bj);
                     break;
                 case Roulette:
-                    settings.increaseInt(Game.Type.Roulette.name() + "_gamesPlayed");
+                    addPlayCount(rl);
                     break;
             }
 
-            boolean slots = settings.getInt(Game.Type.Slots.name() + "_gamesPlayed") > 0;
-            boolean bj = settings.getInt(Game.Type.Blackjack.name() + "_gamesPlayed")> 0;
-            boolean rl = settings.getInt(Game.Type.Roulette.name() + "_gamesPlayed")> 0;
-
-            if (slots && bj && rl) Betflix.badges().badgeComplete("The Tester");
+            if ((slots.playCount > 0) && (bj.playCount > 0) && rl.playCount > 0)
+                Betflix.badges().badgeComplete("The Tester");
         }
+    }
+
+    public void setSelectedGame(String id) {
+        selectedGameId = id;
+    }
+
+    public String getSelectedGameId() {
+        return selectedGameId;
+    }
+
+    public void addPlayCount(Game game) {
+        game.playCount += 1;
+        Betflix.settings().saveInt(game.type.name() + "_gamesPlayed", game.playCount);
     }
 
     public LinkedHashMap<String, Game> getGames() {

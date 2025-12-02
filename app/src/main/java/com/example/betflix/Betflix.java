@@ -47,9 +47,9 @@ public class Betflix extends Application {
         animator = new ViewAnimator(this);
 
         db = new BetflixDatabase(this);
-        db.onUpgrade(db.getWritableDatabase(), 1, 5);
-        SharedPreferences prefs = getSharedPreferences("settings", MODE_PRIVATE);
-        prefs.edit().clear().apply();
+//        db.onUpgrade(db.getWritableDatabase(), 1, 5);
+//        SharedPreferences prefs = getSharedPreferences("settings", MODE_PRIVATE);
+//        prefs.edit().clear().apply();
 
         moneySourcesDb = new MoneySourcesDatabase(this, db);
         belongingsDb = new BelongingsDatabase(this, db);
@@ -57,7 +57,6 @@ public class Betflix extends Application {
         notificationsDb = new NotificationsDatabase(this, db);
         quizzesDb = new QuizzesDatabase(this, db);
 
-        games = new GamesManager(this);
         wallet = new WalletManager(this);
         badges = new BadgeManager(this);
         notifications = new NotificationsManager(this);
@@ -65,6 +64,7 @@ public class Betflix extends Application {
         quizzes = new QuizManager(this);
         settings = new SettingsManager(this);
         profile = new ProfileManager(this);
+        games = new GamesManager(this);
 
         wallet.loadAsync(loader::onLoadComplete);
         transactions.loadAsync(loader::onLoadComplete);

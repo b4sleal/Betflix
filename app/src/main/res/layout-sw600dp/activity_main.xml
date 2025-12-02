@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:id="@+id/container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:focusable="true"
+        android:orientation="vertical">
+
+        <include layout="@layout/toolbar" />
+
+        <androidx.fragment.app.FragmentContainerView
+            android:id="@+id/nav_host_fragment_activity_bot"
+            android:name="androidx.navigation.fragment.NavHostFragment"
+            android:background="@color/app_background"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            app:defaultNavHost="true"
+            app:navGraph="@navigation/mobile_navigation" />
+
+        <com.google.android.material.bottomnavigation.BottomNavigationView
+            android:id="@+id/nav_view"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/navbar_background"
+            app:itemTextColor="#FFFFFF"
+            app:itemIconTint="#FFFFFF"
+            app:itemActiveIndicatorStyle="@android:color/white"
+            app:menu="@menu/bottom_nav_menu" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/notification_overlay"
+        android:layout_width="300dp"
+        android:layout_height="300dp"
+        android:clickable="false"
+        android:focusable="false"
+        android:layout_marginTop="70dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/notification_overlay_container"
+            android:layout_width="300dp"
+            android:layout_height="wrap_content"
+            android:clipToPadding="false"
+            android:padding="16dp"
+            android:overScrollMode="never"
+            android:clickable="false"
+            android:focusable="false"
+            android:clipChildren="false" />
+    </FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

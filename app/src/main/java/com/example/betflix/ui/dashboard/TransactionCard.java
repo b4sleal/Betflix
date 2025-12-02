@@ -43,8 +43,6 @@ public class TransactionCard extends CardLayout {
         iconxView.setVisibility(GONE);
         cardView.setBackgroundColor(Color.TRANSPARENT);
         cardView.setStrokeColor(Color.TRANSPARENT);
-
-        if (trData.type == Transaction.Type.WAGER) iconView.setColorFilter(getResources().getColor(R.color.blue));
     }
 
     public void setupData() {
@@ -64,6 +62,7 @@ public class TransactionCard extends CardLayout {
     }
 
     public void lossStyle() {
+        data.type = CardData.Type.CRITICAL;
         data.setTitle("Lost " + amountTxt);
         data.setDescription(trData.category + " • Used " + trData.source);
         data.setIconRes(R.drawable.roulette_icon);
@@ -118,6 +117,7 @@ public class TransactionCard extends CardLayout {
     }
 
     public void quitStyle() {
+        data.type = CardData.Type.STAT;
         data.setTitle("Left game of " + trData.category);
         data.setDescription("$0 was deducted");
         data.setIconRes(R.drawable.arrow_hyperlink);
@@ -126,6 +126,7 @@ public class TransactionCard extends CardLayout {
     }
 
     public void brokeStyle() {
+        data.type = CardData.Type.CRITICAL;
         data.setTitle("Balance depleted for " + trData.source);
         data.setDescription("You've exhausted this funding");
         data.setBadgeText("$0");

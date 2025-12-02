@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="most_played_fmt">Most played: %1$s (%2$d plays)</string>
+</resources>

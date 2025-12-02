@@ -43,7 +43,7 @@ public class ProfileFragment extends Fragment {
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
-        super.onViewCreated(view, savedInstanceState);
+     //   super.onViewCreated(view, savedInstanceState);
         
         profileManager = new ProfileManager(requireContext());
         
@@ -56,6 +56,7 @@ public class ProfileFragment extends Fragment {
     public void onResume() {
         super.onResume();
         loadStats();
+        loadProfileData();
     }
     
     private void setupAvatarStyleSelection() {
