@@ -28,7 +28,7 @@ public class SlotsFragment extends Fragment implements IEventEnd {
     private final Random rng = new Random();
     private final Handler main = new Handler(Looper.getMainLooper());
     private static final int BET_MIN = 20;
-    private static final int BET_MAX = 100;
+    private static final int BET_MAX = 500;
     private int currentBet = BET_MIN;      // Default value
     private int lastSpinBet = BET_MIN;     // Bet value updated upon spin
 
@@ -137,8 +137,8 @@ public class SlotsFragment extends Fragment implements IEventEnd {
 
             // CALCULATE PRIZES FROM THE BET USED FOR THIS SPIN
             int spinCost   = lastSpinBet;
-            int smallPrize = Math.round(spinCost * SMALL_PRIZE_MULTIPLIER);
-            int bigPrize   = spinCost * BIG_PRIZE_MULTIPLIER;
+            int smallPrize = Math.round(spinCost * SMALL_PRIZE_MULTIPLIER) - spinCost;
+            int bigPrize   = spinCost * BIG_PRIZE_MULTIPLIER - spinCost;
 
             // Score outcomes
             if (v1 == v2 && v2 == v3) {

@@ -7,24 +7,21 @@
     android:background="@drawable/blackjack_table_bg"
     tools:context=".games.Slots.SlotsViewScroller.SlotsFragment">
 
-    <!-- CURRENT BALANCE / SCORE -->
-
-    <!-- SLOT REEL WINDOW -->
-
+    <!-- SCORE -->
     <TextView
         android:id="@+id/txt_score"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentStart="true"
         android:layout_alignParentTop="true"
-        android:layout_marginStart="133dp"
         android:layout_marginTop="162dp"
         android:padding="12dp"
         android:text="Balance: $1000"
         android:textColor="@android:color/white"
         android:textSize="18sp"
+        android:layout_centerHorizontal="true"
         android:textStyle="bold" />
 
+    <!-- SLOT REEL WINDOW -->
     <FrameLayout
         android:id="@+id/frame"
         android:layout_width="364dp"
@@ -59,7 +56,7 @@
         </LinearLayout>
     </FrameLayout>
 
-    <!-- CURRENT BET DISPLAY (CENTERED ABOVE BUTTON ROW) -->
+    <!-- CURRENT BET DISPLAY -->
     <TextView
         android:id="@+id/txt_bet_amount"
         android:layout_width="107dp"
@@ -76,7 +73,7 @@
         android:textSize="16sp"
         android:textStyle="bold" />
 
-    <!-- BET / SPIN BUTTON ROW (SIMILAR TO BLACKJACK ACTION BUTTONS) -->
+    <!-- BET / SPIN BUTTON ROW -->
     <LinearLayout
         android:id="@+id/bet_buttons"
         android:layout_width="match_parent"
