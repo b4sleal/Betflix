@@ -38,23 +38,23 @@
     <string name="game2_link">https://example.com/roulette</string>
 
     <string name="game2_summary">
-        European roulette with house edge demonstration
+        American roulette with house edge demonstration
     </string>
 
     <string name="game2_description">
-        Play European roulette and see how the house edge works in practice. Understanding probability and expected value is key to recognizing how casinos profit. • House Edge: 2.7%
+        Play American roulette and see how the house edge works in practice. Understanding probability and expected value is key to recognizing how casinos profit. • House Edge: 2.7%
     </string>
 
     <string name="game2_how_to_play">
-        Bet on numbers (0-36), colors (red/black), or ranges (odd/even, high/low);
+        Bet on numbers (0/00-36), colors (red/black), or ranges (odd/even, high/low);
         The wheel spins and the ball lands on a number;
-        Number bets pay 35:1, color/range bets pay 1:1;
-        The green "0" is the house edge - it\'s neither red nor black;
+        Number bets pay 35:1 with odds of 38:1, color/range bets pay 1:1 with odds of 38:13;
+        The green "0/00" is the house edge - it\'s neither red nor black;
         European roulette has one zero (2.7% edge) vs American with two zeros (5.26% edge)
     </string>
 
     <string name="game2_watch_for">
-        The "0" gives the house its mathematical advantage;
+        The "0/00" gives the house its mathematical advantage;
         No betting system can overcome the house edge;
         Each spin is independent - "hot" or "cold" numbers don\'t exist
     </string>
