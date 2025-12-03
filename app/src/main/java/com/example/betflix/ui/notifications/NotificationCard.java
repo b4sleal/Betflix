@@ -52,6 +52,11 @@ public class NotificationCard extends CardLayout {
                         .findFirst()
                         .orElse(null);
 
+                // Null check to prevent crash when badge is not found
+                if (badge == null) {
+                    return;
+                }
+
                 BadgeCard popup = new BadgeCard(getContext()).bind(new Badge(badge).setType(Badge.Type.POPUP));
 
                 InfoDialog dialog = new InfoDialog(getContext(), popup);

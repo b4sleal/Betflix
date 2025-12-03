@@ -21,6 +21,9 @@ public class Badge {
     }
 
     public Badge(Badge data) {
+        if (data == null) {
+            throw new IllegalArgumentException("Badge copy constructor received null");
+        }
         this.title = data.title;
         this.description = data.description;
         this.eduText = data.eduText;
