@@ -32,7 +32,7 @@ public class SlotsFragment extends Fragment implements IEventEnd {
     private int currentBet = BET_MIN;      // Default value
     private int lastSpinBet = BET_MIN;     // Bet value updated upon spin
 
-    private static final float SMALL_PRIZE_MULTIPLIER = 0.8f;
+    private static final float SMALL_PRIZE_MULTIPLIER = 0.2f;
     private static final float BIG_PRIZE_MULTIPLIER   = 8.0f;
     private static final float JACKPOT_MULTIPLIER     = 72.0f;
 
@@ -137,9 +137,9 @@ public class SlotsFragment extends Fragment implements IEventEnd {
 
             // Calculate payouts
             int spinCost = lastSpinBet;
-            int smallPrize   = Math.round(spinCost * (1 - SMALL_PRIZE_MULTIPLIER));
-            int bigPrize     = Math.round(spinCost * (1 - BIG_PRIZE_MULTIPLIER));
-            int jackpotPrize = Math.round(spinCost * (1 - JACKPOT_MULTIPLIER));
+            int smallPrize   = Math.round(spinCost * (SMALL_PRIZE_MULTIPLIER));
+            int bigPrize     = Math.round(spinCost * (BIG_PRIZE_MULTIPLIER));
+            int jackpotPrize = Math.round(spinCost * (JACKPOT_MULTIPLIER));
 
             // Subtract spincost if source is from Pocket
 //            if(Betflix.wallet().getActiveSource().equals("Pocket")){
