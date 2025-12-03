@@ -32,9 +32,9 @@ public class SlotsFragment extends Fragment implements IEventEnd {
     private int currentBet = BET_MIN;      // Default value
     private int lastSpinBet = BET_MIN;     // Bet value updated upon spin
 
-    private static final float SMALL_PRIZE_MULTIPLIER = 0.2f;
+    private static final float SMALL_PRIZE_MULTIPLIER = 0.0f;
     private static final float BIG_PRIZE_MULTIPLIER   = 8.0f;
-    private static final float JACKPOT_MULTIPLIER     = 72.0f;
+    private static final float JACKPOT_MULTIPLIER     = 48.0f;
 
     private static final int SYMBOL_COUNT = 6;
     private static final int LOOPS_MIN    = 5;

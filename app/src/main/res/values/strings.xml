@@ -253,8 +253,8 @@
     <string name="red2">Red</string>
     <string name="black2">Black</string>
     <string name="not_enough_credits">NOT ENOUGH CREDITS!</string>
-    <string name="raaahhhh_big_prize">YOU WON A BIG PRIZE</string>
-    <string name="yippee_small_prize">YOU WON A SMALL PRIZE</string>
+    <string name="raaahhhh_big_prize">YOU WON A PRIZE</string>
+    <string name="yippee_small_prize">YOU WON A FREE SPIN</string>
     <string name="you_lose_lol">YOU LOSE</string>
     <string name="used">" • Used "</string>
     <string name="time">"Time • "</string>
