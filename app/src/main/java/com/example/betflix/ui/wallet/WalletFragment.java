@@ -213,6 +213,12 @@ public class WalletFragment extends Fragment {
                     return;
                 }
 
+                if (data.title.equals("Wedding Ring")) {
+                    if (manager.getCareer("House") == 0) {
+                        Betflix.settings().saveLong("House", System.currentTimeMillis());
+                    }
+                }
+
                 Betflix.badges().badgeComplete("Pawn Shop");
                 manager.setSold(data);
                 refreshAllWallet();
