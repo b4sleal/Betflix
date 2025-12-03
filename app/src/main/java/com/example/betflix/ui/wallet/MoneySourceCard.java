@@ -54,17 +54,22 @@ public class MoneySourceCard extends MaterialCardView {
         } else {
             setVisuals(R.color.green, getContext().getString(R.string.spend));
         }
+
         int newProgress = (int)((moneySource.amount / (float) moneySource.max) * 100);
+        Betflix.animator().animateProgress("progress_" + moneySource.title, progressBar, newProgress, 1500);
 
-        Betflix.animator().animateOnce(
-                "progress_" + moneySource.title,
-                () -> ObjectAnimator.ofInt(progressBar, "progress", moneySource.oldProgress, newProgress)
-                                .setDuration(1000)
-                                .start(),
-                () -> progressBar.post(() -> progressBar.setProgress(newProgress))
-        );
 
-        moneySource.oldProgress = newProgress;
+
+//
+//        Betflix.animator().animateOnce(
+//                "progress_" + moneySource.title,
+//                () -> ObjectAnimator.ofInt(progressBar, "progress", moneySource.oldProgress, newProgress)
+//                                .setDuration(1000)
+//                                .start(),
+//                () -> progressBar.post(() -> progressBar.setProgress(newProgress))
+//        );
+//
+//        moneySource.oldProgress = newProgress;
 
         return this;
     }

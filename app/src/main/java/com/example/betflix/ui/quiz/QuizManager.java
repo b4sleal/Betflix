@@ -76,10 +76,6 @@ public class QuizManager {
         Betflix.transaction().quiz(quiz.reward, quiz.title);
     }
 
-    public void addAwareness(Quiz quiz) {
-
-    }
-
     public void showNotif(Quiz quiz, boolean pass) {
         CardData.Type type = pass ? CardData.Type.INFO : CardData.Type.CRITICAL;
         String title = context.getString(pass ? (R.string.quiz_completed) : (R.string.quiz_failed));

@@ -1,9 +1,12 @@
 package com.example.betflix.activities;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 
 import android.util.Log;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import androidx.activity.EdgeToEdge;
@@ -40,6 +43,7 @@ public class Quizzes extends AppCompatActivity
         getWindow().setNavigationBarColor(getColor(R.color.app_background));
         getWindow().setStatusBarColor(getColor(R.color.navbar_background));
         setupToolbar();
+        setSupportActionBar(findViewById(R.id.main_toolbar));
 
         isTablet = findViewById(R.id.quiz_detail_container) != null;
         quizManager = Betflix.quizzes();
@@ -131,5 +135,37 @@ public class Quizzes extends AppCompatActivity
                 quiz.setReward(0);
             }
         }
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.help) {
+            showHelpDialog();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+
+    @Override
+    public boolean onCreateOptionsMenu (Menu m) {
+        getMenuInflater().inflate(R.menu.help_menu, m);
+        return true;
+    }
+
+    private void showHelpDialog() {
+        new AlertDialog.Builder(this)
+                .setTitle("Help")
+                .setMessage(
+                        "Author: Team Betflix\n" +
+                                "Version: 1.0.0\n\n" +
+                                "Instructions:\n" +
+                                "- Navigate using the bottom menu.\n" +
+                                "- Tap the icons at the top to open notifications or profile.\n" +
+                                "- Tap the back button to navigate back, or exit app.\n" +
+                                "- Click the link card to learn, click a quiz to begin, earn rewards!"
+                )
+                .setPositiveButton("OK", null)
+                .show();
     }
 }

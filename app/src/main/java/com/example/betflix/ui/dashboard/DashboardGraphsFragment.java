@@ -49,6 +49,7 @@ public class DashboardGraphsFragment extends Fragment {
         lineBalance = view.findViewById(R.id.chart_balance);
         pieGamesPlayed = view.findViewById(R.id.chart_games_played);
         mostPlayedText = view.findViewById(R.id.games_most_played);
+        Betflix.badges().badgeComplete("Risk Assessed");
 
         setupChartDefaults();
     }
@@ -66,11 +67,11 @@ public class DashboardGraphsFragment extends Fragment {
             p.setUsePercentValues(false);
             p.getDescription().setEnabled(false);
             p.setDrawHoleEnabled(false);
-//            p.setHoleRadius(20f);
-//            p.setTransparentCircleRadius(45f);
             p.setEntryLabelColor(Color.WHITE);
-            p.setEntryLabelTextSize(11f);
+            p.setEntryLabelTextSize(11);
+
             Legend l = p.getLegend();
+            l.setTextSize(14);
             l.setVerticalAlignment(Legend.LegendVerticalAlignment.BOTTOM);
             l.setHorizontalAlignment(Legend.LegendHorizontalAlignment.CENTER);
             l.setTextColor(getResources().getColor(R.color.grey_text_light));
@@ -84,17 +85,17 @@ public class DashboardGraphsFragment extends Fragment {
         lineBalance.getXAxis().setTextColor(getResources().getColor(R.color.grey_text_light));
         lineBalance.getAxisLeft().setTextColor(getResources().getColor(R.color.grey_text_light));
         lineBalance.getLegend().setEnabled(false);
+        lineBalance.getLegend().setTextSize(15);
     }
 
     private void refreshCharts() {
         TransactionManager tm = Betflix.transaction();
         int wins = tm.totalWonCount;
         int lossesCount = tm.totalLossCount;
+        Log.d("wins", wins + " " + lossesCount);
 
         setupWinsLossPie(wins, lossesCount);
-
         setupGamesPlayedPie();
-
         setupBalanceLine(tm);
     }
 
@@ -102,19 +103,19 @@ public class DashboardGraphsFragment extends Fragment {
         List<PieEntry> entries = new ArrayList<>();
 
         if ((winsCount + lossesCount) > 0) {
-            if (winsCount > 0) entries.add(new PieEntry(winsCount, getString(R.string.wins)));
-            if (lossesCount > 0) entries.add(new PieEntry(lossesCount, getString(R.string.losses)));
+            entries.add(new PieEntry(winsCount, getString(R.string.wins)));
+            entries.add(new PieEntry(lossesCount, getString(R.string.losses)));
         } else {
             entries.add(new PieEntry(0.1f, getString(R.string.wins)));
             entries.add(new PieEntry(0.1f, getString(R.string.losses)));
         }
 
         PieDataSet ds = new PieDataSet(entries, "");
-        ds.setSliceSpace(2f);
-        ds.setSelectionShift(6f);
+        ds.setSliceSpace(2);
+        ds.setSelectionShift(6);
         ds.setColors(getResources().getColor(R.color.green), getResources().getColor(R.color.red2));
         ds.setValueTextColor(Color.WHITE);
-        ds.setValueTextSize(12f);
+        ds.setValueTextSize(16);
 
         PieData data = new PieData(ds);
         pieWinsLosses.setData(data);
@@ -146,8 +147,10 @@ public class DashboardGraphsFragment extends Fragment {
             entries.add(new PieEntry(0.1f, Game.Type.Slots.name()));
             entries.add(new PieEntry(0.1f, Game.Type.Slots.name()));
             ds = new PieDataSet(entries, "");
+            ds.setValueTextSize(14);
             ds.setColors(getResources().getColor(R.color.color_graph_blue), getResources().getColor(R.color.color_graph_orange), getResources().getColor(R.color.color_graph_purple));
             ds.setValueTextColor(Color.WHITE);
+            ds.setValueTextSize(16);
             pieGamesPlayed.setData(new PieData(ds));
             pieGamesPlayed.invalidate();
             pieGamesPlayed.animateY(600);
@@ -156,7 +159,8 @@ public class DashboardGraphsFragment extends Fragment {
             ds = new PieDataSet(entries, "");
             ds.setColors(getResources().getColor(R.color.color_graph_blue), getResources().getColor(R.color.color_graph_orange), getResources().getColor(R.color.color_graph_purple), getResources().getColor(R.color.color_graph_green));
             ds.setValueTextColor(Color.WHITE);
-            ds.setSliceSpace(2f);
+            ds.setSliceSpace(2);
+            ds.setValueTextSize(15);
 
             pieGamesPlayed.setData(new PieData(ds));
             pieGamesPlayed.invalidate();

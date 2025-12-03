@@ -1,9 +1,11 @@
 package com.example.betflix.ui.wallet;
 
+import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
 import android.content.Context;
 import android.util.Log;
 import android.view.animation.DecelerateInterpolator;
+import android.widget.ProgressBar;
 import android.widget.TextView;
 import com.example.betflix.Betflix;
 import com.example.betflix.Util;
@@ -27,6 +29,18 @@ public class ViewAnimator {
         } else {
             repeat.run();
         }
+    }
+
+    public void animateProgress(String key, ProgressBar progressBar, int progress, int duration) {
+        int oldProgress = (int) states.getOrDefault(key, 0);
+        progressBar.setProgress(oldProgress);
+
+        if (oldProgress != progress)  progressBar.post(() -> ObjectAnimator.ofInt(progressBar, "progress",
+                        oldProgress, progress)
+                .setDuration(duration)
+                .start());
+
+        states.put(key, progress);
     }
 
     public void removeAnimation(String key) {

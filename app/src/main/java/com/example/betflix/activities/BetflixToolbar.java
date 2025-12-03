@@ -5,23 +5,22 @@ import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.Toolbar;
 import androidx.annotation.Nullable;
+import androidx.appcompat.widget.Toolbar;
 import com.bumptech.glide.Glide;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
 import com.example.betflix.ui.profile.ProfileManager;
-import com.google.android.material.appbar.MaterialToolbar;
 
 import java.io.File;
 
 public class BetflixToolbar {
     ImageView profileIconView;
-    public BetflixToolbar(MaterialToolbar toolbar) {
+    public BetflixToolbar(Toolbar toolbar) {
         setup(toolbar);
     }
 
-    private void setup(MaterialToolbar toolbar) {
+    private void setup(Toolbar toolbar) {
         // Inflate your custom toolbar layout INTO this view
         LinearLayout backButton = toolbar.findViewById(R.id.back_button);
         ImageView logo = toolbar.findViewById(R.id.toolbar_logo);

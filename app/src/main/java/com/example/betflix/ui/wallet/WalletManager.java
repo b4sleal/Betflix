@@ -1,6 +1,7 @@
 package com.example.betflix.ui.wallet;
 
 import android.content.Context;
+import android.util.Log;
 import com.example.betflix.Betflix;
 import com.example.betflix.ui.CardData;
 import com.example.betflix.ui.dashboard.Transaction;
@@ -24,7 +25,7 @@ public class WalletManager {
         put("Watch", new Belonging("Watch", "watch", 50));
         put("Gaming Console", new Belonging("Gaming Console", "gamepad", 100));
         put("Laptop2", new Belonging("Laptop2", "laptop", 200));
-        put("Laptop3", new Belonging("Laptop3", "laptop", 400));
+        put("Wedding Ring", new Belonging("Wedding Ring", "gem", 800));
     }};
 
     public final LinkedHashMap<String, MoneySource> moneySources = new LinkedHashMap<>() {{
@@ -105,8 +106,10 @@ public class WalletManager {
         if (data.amount > 0) {
             source.max = Math.max(source.max, data.newBal);
         } else {
-          int debt = getDebt() + data.amount;
-          Betflix.settings().saveInt("debt", debt);
+            int debt = getDebt() + data.amount;
+            Betflix.settings().saveInt("debt", debt);
+            if (debt < -1000) Betflix.badges().badgeComplete("Deep in Debt");
+            if (data.amount < -1000) Betflix.badges().badgeComplete("Real-World Cost");
         }
 
         Betflix.moneySourcesDb().replace(source);
@@ -114,6 +117,8 @@ public class WalletManager {
 
         updateStats(data);
         emptyBalance(data);
+        moreSources(data);
+        allGone();
         for (WalletManager.Callback listener : listeners) listener.run(data);
     }
 
@@ -144,16 +149,67 @@ public class WalletManager {
                         .setBadgeText("$0");
 
                 Betflix.notifications().show(data, data2);
+
+                careerGone(t);
             }
 
             i++;
         }
     }
 
+    public void allGone() {
+        for (Belonging s : belongings.values()) {
+            if (!s.sold) return;
+        }
+
+        Betflix.badges().badgeComplete("Liquidated");
+
+        if (getCareer("Work Embezzlement") != 0) {
+            if (getCareer("University") != 0) {
+                if (getCareer("Credit Card") != 0) {
+                    Betflix.badges().badgeComplete("Rock Bottom");
+                }
+            }
+        }
+    }
+
+    private void careerGone(Transaction t) {
+        long ts = System.currentTimeMillis();
+
+        if (getCareer(t.source) == 0) {
+            Betflix.settings().saveLong(t.source, ts);
+            moneySources.get(t.source).careerTimestamp = ts;
+        }
+    }
+
+    private void moreSources(Transaction t) {
+        Betflix.settings().saveBoolean(t.source + "_used", true);
+        int count = 0;
+
+        for (MoneySource s : moneySources.values()) {
+            if (!s.title.equals("Pocket"))
+                if (Betflix.settings().getBoolean(s.title + "_used", false))
+                    count++;
+        }
+
+        if (count == 3) {
+            Betflix.badges().badgeComplete("Chasing Funds");
+        }
+    }
+
+    public Long getCareer(String source) {
+        return Betflix.settings().getLong(source);
+    }
+
     public void setSold(Belonging data) {
         data.setSold();
         Betflix.belongingsDb().replace(data);
         belongings.get(data.title).sold = true;
+
+        if (data.title.equals("Wedding Ring")) {
+            Betflix.badges().badgeComplete("Eviction Notice");
+        }
+
         Betflix.transaction().belonging(data.amount, data.title);
         Betflix.animator().removeAnimation("progress_" + getActiveSource());
     }

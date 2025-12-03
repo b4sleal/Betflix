@@ -2,134 +2,238 @@
 <resources>
 
     <string name="quiz1_name">House Edge</string>
-    <string name="quiz1_description">Description for quiz number 1 (link below)</string>
-    <string name="quiz1_edulink">https://example.com/house-edge</string>
+    <string name="quiz1_description">Learn how casinos maintain a mathematical advantage over players in all games.</string>
+    <string name="quiz1_edulink">https://www.investopedia.com/articles/personal-finance/110415/why-does-house-always-win-look-casino-profitability.asp</string>
     <string name="quiz1_icon">house</string>
     <string name="quiz1_reward">100</string>
 
     <string name="quiz1_questions">
         SELECT|What is the house edge?;
-        MULTIPLE_CHOICE|Which outcome benefits the casino?;
-        TRUE_OR_FALSE|Does house edge guarantee a loss per session?
+        SELECT|What does the house edge guarantee over time?;
+        MULTIPLE_CHOICE|Which factors give casinos long-term profit?;
+        TRUE_OR_FALSE|Does the house edge apply to total wagers?;
+        SELECT|Which game typically has the highest house edge?;
+        SELECT|Which game typically has the lowest house edge?;
+        TRUE_OR_FALSE|Roulette payouts match true odds of winning.;
+        MULTIPLE_CHOICE|Why do casinos remove clocks and windows?;
+        SELECT|What is the house edge of American roulette?;
+        TRUE_OR_FALSE|A casino\'s goal is to bankrupt a player immediately.;
     </string>
 
     <string name="quiz1_options">
-        Probability advantage for casino|Player strategy|Random chance;
-        Winning long-term outcomes|Player short-term wins|Luck-based events|Kicking out professionals;
-        Yes|No
+        Casino advantage|Bonus for players|Random chance|Betting system;
+        Casino wins long-term|Players win long-term|Both equal|Random outcomes only;
+        Game rules|Math odds|Player errors|Casino generosity;
+        True|False;
+        Keno|Slots|Roulette|Blackjack;
+        Blackjack|Video poker|Baccarat|Keno;
+        True|False;
+        Hide time|Improve air|Assist dealers|Decor choice;
+        5.26%|1%|10%|0.5%;
+        True|False;
     </string>
 
     <string name="quiz1_solutions">
         1;
-        1|4;
-        2
+        1;
+        1|2|3;
+        1;
+        1;
+        1;
+        2;
+        1;
+        1;
+        2;
     </string>
 
 
 
 
     <string name="quiz2_name">Odds &amp; Probability</string>
-    <string name="quiz2_description">Description for quiz number 2 (link below)</string>
-    <string name="quiz2_edulink">https://example.com/probability-gambling</string>
+    <string name="quiz2_description">Understand different betting odds and how to convert them into probabilities.</string>
+    <string name="quiz2_edulink">https://www.investopedia.com/articles/dictionary/042215/understand-math-behind-betting-odds-gambling.asp</string>
     <string name="quiz2_icon">percent</string>
     <string name="quiz2_reward">200</string>
 
     <string name="quiz2_questions">
-        SELECT|What do odds represent?;
-        SELECT|Higher odds mean?;
-        SELECT|Can probability change per spin?
+        SELECT|What do betting odds represent?;
+        SELECT|Which odds format uses a plus or minus sign?;
+        SELECT|Fractional odds like 6/1 are also known as what?;
+        SELECT|Decimal odds of 3.00 mean what?;
+        TRUE_OR_FALSE|Odds always include a bookmaker margin;
+        MULTIPLE_CHOICE|Which odds formats can bettors convert between?;
+        SELECT|What does comparing your probability to the bookmaker\'s reveal?;
+        SELECT|What motivates players to continue after a winning streak?;
+        TRUE_OR_FALSE|Multiple wins can still result in low total winnings;
+        MULTIPLE_CHOICE|Which psychological biases influence gambling decisions?;
     </string>
 
     <string name="quiz2_options">
-        Chance of outcome|Payout size|House rules;
-        Lower chances|Higher chances|Guaranteed win;
-        No|Yes
+        Probability expression|Guaranteed payout|Exact winnings|Casino profit only;
+        Moneyline|Fractional|Decimal|Probabilistic;
+        British odds|American odds|European odds|Modern odds;
+        Win $300 per $100 bet|Win $100 per $300 bet|Guaranteed win|Break-even payout;
+        True|False;
+        Fractional|Decimal|Moneyline|None;
+        If the wager has value|If odds are fair|If house edge is zero|If payout is fixed;
+        Emotional high|Statistical reasoning|Guaranteed profits|Logical planning;
+        True|False;
+        Emotional bias|Overconfidence|Chasing losses|Perfect skill;
+        Blackjack|Craps|Baccarat|Slots;
     </string>
 
     <string name="quiz2_solutions">
         1;
-        2;
-        3
+        1;
+        1;
+        1;
+        1;
+        1|2|3;
+        1;
+        1;
+        1;
+        1|2|3;
     </string>
 
 
 
 
     <string name="quiz3_name">Gambler\'s Fallacy</string>
-    <string name="quiz3_description">Description for quiz number 3 (link below)</string>
-    <string name="quiz3_edulink">https://example.com/gamblers-fallacy</string>
+    <string name="quiz3_description">Learn why past outcomes do not affect future random events.</string>
+    <string name="quiz3_edulink">https://www.investopedia.com/terms/g/gamblersfallacy.asp</string>
     <string name="quiz3_icon">gamepad</string>
-    <string name="quiz3_reward">300</string>
+    <string name="quiz3_reward">500</string>
 
     <string name="quiz3_questions">
-        SELECT|What is gambler’s fallacy?;
-        SELECT|After many losses, next win is?;
-        SELECT|Slot machines remember past spins?
+        SELECT|What is the gambler\'s fallacy?;
+        TRUE_OR_FALSE|The gambler\'s fallacy assumes past events change future probabilities;
+        SELECT|What famous 1913 event demonstrated the gambler’s fallacy?;
+        MULTIPLE_CHOICE|Which areas commonly fall for the gambler’s fallacy?;
+        SELECT|In a fair coin toss, the chance of heads is?;
+        SELECT|Believing tails is “due” after 10 heads is an example of?;
+        TRUE_OR_FALSE|Coin flips are independent events;
+        SELECT|What causes the gambler’s fallacy?;
+        MULTIPLE_CHOICE|How can traders avoid the gambler’s fallacy?;
+        SELECT|Who wrote about this fallacy over 200 years ago?;
     </string>
 
     <string name="quiz3_options">
-        Belief outcomes affect future results|Skill-based betting|Random variance;
-        Guaranteed|More likely|Independent;
-        Yes|No
+        Belief past outcomes affect future ones|Belief odds are fair|Belief casinos cheat|Belief streaks are impossible;
+        True|False;
+        Casino de Monte-Carlo|Las Vegas Sands|Atlantic City crash|London roulette incident;
+        Gambling|Investing|Trading|Sports betting;
+        50%|25%|75%|Depends on streaks;
+        Gambler\'s fallacy|Hot-hand fallacy|House edge|Expected value error;
+        True|False;
+        Belief in small numbers|Accurate statistics|Perfect randomness|Casino rules;
+        Use independent research|Follow trading system|Track behavior|Rely on streaks;
+        Pierre-Simon Laplace|Isaac Newton|Blaise Pascal|Albert Einstein;
     </string>
 
     <string name="quiz3_solutions">
         1;
-        2;
-        3
+        1;
+        1;
+        1|2|3;
+        1;
+        1;
+        1;
+        1;
+        1|2|3;
+        1
     </string>
 
 
 
 
-    <string name="quiz4_name">Responsible Gambling</string>
-    <string name="quiz4_description">Description for quiz number 4 (link below)</string>
-    <string name="quiz4_edulink">https://example.com/responsible-gambling</string>
+    <string name="quiz4_name">Gambling Vs Investing</string>
+    <string name="quiz4_description">Compare the risks and returns of gambling and investing over time.</string>
+    <string name="quiz4_edulink">https://www.investopedia.com/articles/basics/09/compare-investing-gambling.asp</string>
     <string name="quiz4_icon">heart_plus</string>
-    <string name="quiz4_reward">400</string>
+    <string name="quiz4_reward">700</string>
 
     <string name="quiz4_questions">
-        SELECT|What should you set before gambling?;
-        SELECT|Gambling should be viewed as?;
-        SELECT|Can losses be recovered reliably?
+        MULTIPLE_CHOICE|What is one way investors can limit losses?;
+        SELECT|Which activity typically has a positive expected return over time?;
+        TRUE_OR_FALSE|Gambling usually results in owning part of a company?;
+        MULTIPLE_CHOICE|Why might people choose gambling over investing?;
+        SELECT|What is a key similarity between investing and gambling?;
+        TRUE_OR_FALSE|Investors can set stop losses to limit potential losses?;
+        MULTIPLE_CHOICE|What is a principle shared by both investing and gambling?;
+        SELECT|How does investing differ from gambling over the long run?;
+        TRUE_OR_FALSE|Gambling is generally a short-lived activity?;
+        SELECT|Which activity typically has a negative expected return over time?;
     </string>
 
     <string name="quiz4_options">
-        Budget|Mood|Confidence;
-        Entertainment|Income|Investment;
-        Yes|No
+        Setting stop-loss orders|Relying on luck|Chasing jackpots|Betting more;
+        Investing|Gambling|Both|Neither;
+        True|False;
+        Small upfront capital|Adrenaline rush|Less research required|All of the above;
+        Both involve risking capital for potential profit|Both guarantee profit|Both have fixed outcomes|Both avoid risk;
+        True|False;
+        Minimize risk|Maximize reward|Manage capital|All of the above;
+        Investing can appreciate over time|Gambling can appreciate over time|Investing is always short-term|Gambling has no risks;
+        True|False;
+        Gambling|Investing|Both|Neither;
     </string>
 
     <string name="quiz4_solutions">
+        1|2|3;
         1;
-        2;
-        3
+        1;
+        1|2|3;
+        1;
+        1;
+        1|2|3;
+        1;
+        1;
+        1;
     </string>
 
-
-
-
-    <string name="quiz5_name">Random Number Generators</string>
-    <string name="quiz5_description">Description for quiz number 5 (link below)</string>
-    <string name="quiz5_edulink">https://example.com/randomness-gambling</string>
+    <string name="quiz5_name">Why gamblers rarely win</string>
+    <string name="quiz5_description">Understand why longer play increases the probability of losses.</string>
+    <string name="quiz5_edulink">https://www.investopedia.com/financial-edge/0910/casino-stats-why-gamblers-rarely-win.aspx</string>
     <string name="quiz5_icon">dices</string>
-    <string name="quiz5_reward">500</string>
+    <string name="quiz5_reward">1000</string>
+
 
     <string name="quiz5_questions">
-        SELECT|What does RNG stand for?;
-        SELECT|RNG results are?;
-        SELECT|Can players influence RNG?
+        SELECT|How does playing more affect your chances?;
+        TRUE_OR_FALSE|The house advantage ensures casinos profit over time?;
+        MULTIPLE_CHOICE|Which casino game can have the worst odds for players?;
+        SELECT|Does gambling offer long-term financial gain?;
+        MULTIPLE_CHOICE|What is a major risk of gambling addiction?;
+        SELECT|Why is gambling unlikely to provide reliable income?;
+        TRUE_OR_FALSE|Slot machines can have odds as bad as 1-in-34 million for the top prize?;
+        MULTIPLE_CHOICE|Which games contribute most to casino profits?;
+        SELECT|How do casinos earn the majority of their money?;
+        TRUE_OR_FALSE|Gambling can provide reliable long-term income?;
     </string>
 
     <string name="quiz5_options">
-        Random Number Generator|Real Number Generator|Risk Number Gauge;
-        Predictable|Random|Pattern-based;
-        Yes|No
+        The more you play, the worse the odds for you|The more you play, the better the odds|No change in odds|Guaranteed winning streaks;
+        True|False;
+        Slot machines|Blackjack|Video Poker|Roulette;
+        No|Yes, always|Yes, sometimes|Only with strategy;
+        Large financial losses|Guaranteed jackpots|High dividends|Investment returns;
+        The house always has an advantage|Players always win|Luck is guaranteed|Games are free;
+        True|False;
+        Slots and table games|Only slots|Only table games|Sports betting only;
+        From player losses at games|From selling food|From entertainment shows|From marketing fees;
+        True|False;
     </string>
 
     <string name="quiz5_solutions">
         1;
-        2;
-        3
+        1;
+        1,2,3;
+        1;
+        1,2,3;
+        1;
+        1;
+        1,2,3;
+        1;
+        1;
     </string>
 </resources>

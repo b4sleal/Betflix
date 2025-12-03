@@ -1,7 +1,10 @@
 package com.example.betflix.activities;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.Menu;
+import android.view.MenuItem;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
@@ -17,7 +20,6 @@ public class StartGame extends AppCompatActivity {
 
     public static final String EXTRA_GAME_ID = "game_id";
     private long startTime;
-    MaterialToolbar toolbar;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -26,6 +28,7 @@ public class StartGame extends AppCompatActivity {
         getWindow().setNavigationBarColor(getColor(R.color.app_background));
         getWindow().setStatusBarColor(getColor(R.color.navbar_background));
         setupToolbar();
+        setSupportActionBar(findViewById(R.id.main_toolbar));
 
         if (savedInstanceState != null) return;
 
@@ -75,5 +78,37 @@ public class StartGame extends AppCompatActivity {
     public void onPause() {
         super.onPause();
         Betflix.transaction().updateGamblingTime(System.currentTimeMillis() - startTime);
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.help) {
+            showHelpDialog();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+
+    @Override
+    public boolean onCreateOptionsMenu (Menu m) {
+        getMenuInflater().inflate(R.menu.help_menu, m);
+        return true;
+    }
+
+    private void showHelpDialog() {
+        new AlertDialog.Builder(this)
+                .setTitle("Help")
+                .setMessage(
+                        "Author: Team Betflix\n" +
+                                "Version: 1.0.0\n\n" +
+                                "Instructions:\n" +
+                                "- Navigate using the bottom menu.\n" +
+                                "- Tap the icons at the top to open notifications or profile.\n" +
+                                "- Tap the back button to navigate back, or exit app.\n" +
+                                "- For game instructions, tap the back button!"
+                )
+                .setPositiveButton("OK", null)
+                .show();
     }
 }

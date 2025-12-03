@@ -140,32 +140,38 @@
                             app:layout_constraintTop_toTopOf="parent"/>
 
                         <com.google.android.material.button.MaterialButton
-                            android:layout_width="45dp"
+                            android:id="@+id/level"
+                            android:layout_width="0dp"
+                            android:minWidth="50dp"
                             android:layout_height="23dp"
                             android:insetTop="0dp"
                             android:insetBottom="0dp"
                             android:paddingHorizontal="0dp"
                             android:paddingVertical="0dp"
                             android:text="Level 0"
-                            android:textSize="10sp"
-                            app:backgroundTint="#1e2939"
-                            app:layout_constraintBaseline_toBaselineOf="@id/awarenessLabel"
+                            android:textSize="11sp"
+                            app:cornerRadius="5dp"
+                            android:textColor="@color/white"
+                            app:backgroundTint="@color/badge_yellow"
+                            app:layout_constraintTop_toTopOf="@id/awarenessLabel"
                             app:layout_constraintEnd_toEndOf="parent">
 
                         </com.google.android.material.button.MaterialButton>
 
                         <com.google.android.material.progressindicator.LinearProgressIndicator
                             android:id="@+id/awarenessProgress"
-                            android:layout_width="0dp"
-                            android:layout_height="18dp"
                             android:layout_marginTop="20dp"
-                            android:progress="60"
+                            android:layout_marginBottom="5dp"
+                            android:layout_width="wrap_content"
+                            android:layout_height="18dp"
+                            app:trackThickness="15dp"
+                            app:indicatorColor="@color/badge_yellow"
+                            app:trackColor="@color/progress_track"
                             app:indicatorTrackGapSize="0dp"
                             app:trackStopIndicatorSize="0dp"
-                            app:layout_constraintEnd_toEndOf="parent"
-                            app:layout_constraintStart_toStartOf="parent"
+                            app:trackCornerRadius="20dp"
                             app:layout_constraintTop_toBottomOf="@id/awarenessLabel"
-                            app:trackCornerRadius="20dp" />
+                            android:progress="90"/>
 
                         <TextView
                             android:id="@+id/awarenessText"
@@ -175,20 +181,20 @@
                             android:text="4% Complete"
                             android:textColor="@color/grey_text_2"
                             android:textSize="13sp"
-                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintTop_toBottomOf="@id/awarenessProgress" />
 
                         <TextView
                             android:id="@+id/awarenessTip"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="12dp"
+                            android:layout_marginTop="20dp"
                             android:text="@string/keep_learning_about_gambling_risks"
-                            android:textColor="#d6b400"
+                            android:textColor="@color/color_text_gold_2"
                             android:textSize="13sp"
                             app:layout_constraintEnd_toEndOf="parent"
                             app:layout_constraintStart_toStartOf="parent"
-                            app:layout_constraintTop_toBottomOf="@id/awarenessText" />
+                            app:layout_constraintTop_toBottomOf="@id/awarenessProgress" />
 
                     </androidx.constraintlayout.widget.ConstraintLayout>
                 </com.google.android.material.card.MaterialCardView>
@@ -321,24 +327,24 @@
                 </HorizontalScrollView>
 
                 <TextView
+                    android:id="@+id/did_you_know_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/did_you_know"
                     android:textColor="@color/white"
                     android:textSize="18sp"
                     android:textStyle="bold"
-                    android:layout_marginTop="20dp"
-                    android:layout_marginBottom="5dp"
-                    android:paddingBottom="8dp" />
+                    android:layout_marginTop="20dp" />
 
                 <TextView
+                    android:id="@+id/gambling_fact"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="facts here"
                     android:textColor="@color/white"
-                    android:textSize="13sp"
+                    android:textSize="16sp"
                     android:textStyle="bold"
-                    android:layout_marginTop="20dp"
+                    android:layout_marginTop="10dp"
                     android:layout_marginBottom="5dp"/>
 
                 <TextView
@@ -482,23 +488,23 @@
                 </com.google.android.material.card.MaterialCardView>
 
                 <TextView
+                    android:id="@+id/mission_title"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/mission"
                     android:textColor="@color/white"
                     android:textSize="18sp"
                     android:textStyle="bold"
-                    android:layout_marginTop="20dp"
-                    android:layout_marginBottom="5dp" />
+                    android:layout_marginTop="20dp" />
 
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/mission_statement"
                     android:textColor="@color/white"
-                    android:textSize="13sp"
+                    android:textSize="16sp"
                     android:textStyle="bold"
-                    android:paddingBottom="8dp" />
+                    android:layout_marginTop="10dp" />
 
             </LinearLayout>
         </LinearLayout>

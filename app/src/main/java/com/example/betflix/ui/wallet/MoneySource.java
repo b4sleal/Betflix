@@ -9,6 +9,7 @@ public class MoneySource {
     public int max;
     public boolean active = false;
     public int oldProgress = 100;
+    public long careerTimestamp;
 
     public MoneySource(String title, String icon, int amount, int max) {
         this.title = title;
@@ -19,6 +20,11 @@ public class MoneySource {
 
     public MoneySource setActive(boolean active) {
         this.active = active;
+        return this;
+    }
+
+    public MoneySource setCareerTimestamp(long careerTimestamp) {
+        this.careerTimestamp = careerTimestamp;
         return this;
     }
 }

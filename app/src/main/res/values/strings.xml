@@ -352,12 +352,21 @@
     <string name="your_notifications">Your notifications</string>
     <string name="you_re_all_caught_up">You\'re all caught up!</string>
     <string name="awareness_progress">Awareness Progress</string>
-    <string name="mission_statement">mission statement</string>
-    <string name="link1">link1</string>
-    <string name="link2">link2</string>
-    <string name="link3">link3</string>
+    <string name="link1">ConnexOntario</string>
+    <string name="link1_url">https://connexontario.ca/</string>
+    <string name="link2">Responsible Gambling Council</string>
+    <string name="link2_url">https://responsiblegambling.org/</string>
+    <string name="link3">Centre for Addiction and Mental Health</string>
+    <string name="link3_url">https://www.camh.ca/</string>
     <string name="take_quiz">Take Quiz</string>
     <string name="sell_belongings">Sell Belongings</string>
     <string name="earn_extra_money">Earn extra money</string>
     <string name="jackpot_777">JACKPOT!!!</string>
+    <string name="mission_statement">Our mission is to educate teens and young adults about the risks and realities of online gambling through a safe, interactive Android app.</string>
+    <string name="first_sold">You sold %s for %d</string>
+    <string name="your_first_sold_belonging">Your first sold belonging!</string>
+    <string name="your_first_time_broke">Your first time broke!</string>
+    <string name="you_went_broke_on_s">You went broke on %s</string>
+    <string name="transaction_history">Transaction History</string>
+    <string name="title_help">Help</string>
 </resources>

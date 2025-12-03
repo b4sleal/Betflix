@@ -1,7 +1,9 @@
 package com.example.betflix.ui.home;
 
 import android.content.Context;
+import android.content.Intent;
 import android.database.sqlite.SQLiteDatabase;
+import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -28,6 +30,7 @@ import com.google.android.material.card.MaterialCardView;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Random;
 
 public class HomeFragment extends Fragment {
 
@@ -72,9 +75,54 @@ public class HomeFragment extends Fragment {
         gamesContainer = view.findViewById(R.id.game_scroll);
         badgesContainer = view.findViewById(R.id.badges_scroll);
 
+        int progress = Betflix.profile().getLevelProgress();
+        Betflix.animator().animateProgress("progress_home_aware", binding.awarenessProgress, progress, 3000);
+
+        binding.level.setText("Level " +  Betflix.profile().getLevel());
+        binding.awarenessText.setText(String.format("%d%% complete", progress));
+
+        binding.link1.setOnClickListener(v -> {
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.link1_url))));
+                Betflix.badges().badgeComplete("Fact-Checker");
+                Betflix.profile().addXp(10, "link1");
+        });
+
+        binding.link2.setOnClickListener(v ->{
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.link2_url))));
+                Betflix.badges().badgeComplete("Fact-Checker");
+                Betflix.profile().addXp(10, "link2");
+        });
+
+        binding.link3.setOnClickListener(v ->{
+                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(getString(R.string.link3_url))));
+                Betflix.badges().badgeComplete("Fact-Checker");
+                Betflix.profile().addXp(10, "link3");
+        });
+
+        binding.didYouKnowTitle.setOnClickListener(v -> {
+
+        });
+
+        binding.missionTitle.setOnClickListener(v -> {
+
+        });
+
+        binding.gamblingFact.setText(getFact());
+
         addBadges();
         addGames();
         updateBalance();
+    }
+
+    private String getFact() {
+        String facts = getString(R.string.gambling_facts_list);
+        List<String> factList = new ArrayList<>();
+
+        for (String fact : facts.split(";")) {
+            factList.add(fact.trim());
+        }
+
+        return factList.get(new Random().nextInt(factList.size()));
     }
 
     private void updateBalance() {

@@ -1,5 +1,6 @@
 package com.example.betflix.ui.profile;
 
+import android.animation.ObjectAnimator;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
@@ -298,7 +299,11 @@ public class ProfileFragment extends Fragment {
         loadMainAvatar();
         loadAvatarPreviews();
 
-        // Awareness progress TODO
+        int progress = profileManager.getLevelProgress();
+        Betflix.animator().animateProgress("progress_profile_aware", binding.awarenessProgress, progress, 3000);
+
+        binding.awarenessLevel.setText("Awareness Level " + profileManager.getLevel());
+        binding.awarenessProgressText.setText(String.format("%d%% / 100%%", progress));
     }
 
     // ------------------------------------------------------------------------
@@ -325,6 +330,7 @@ public class ProfileFragment extends Fragment {
         }
         Betflix.animator().numberViewAnimate(binding.txtGamesWon, quizzesDone, "profile_quizzes");
     }
+
 
     // ------------------------------------------------------------------------
     // EDIT NAME

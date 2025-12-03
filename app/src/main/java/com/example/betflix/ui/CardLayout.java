@@ -197,7 +197,6 @@ public class CardLayout extends LinearLayout {
                 iconView.setColorFilter(getResources().getColor(R.color.light_blue));
                 iconxView.setImageResource(R.drawable.external_link);
                 break;
-
             case GAME:
                 iconxView.setImageResource(R.drawable.external_link);
                 cardView.setCardBackgroundColor(getResources().getColor(R.color.game_color_bg));

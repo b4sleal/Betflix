@@ -167,6 +167,7 @@ public class SlotsFragment extends Fragment implements IEventEnd {
                 Toast.makeText(requireContext(), R.string.yippee_small_prize, Toast.LENGTH_LONG).show();
 
             } else {
+                Betflix.badges().badgeComplete("So Close!");
                 // Loss
                 Betflix.transaction().lose(spinCost, "Slots");
                 Toast.makeText(requireContext(), R.string.you_lose_lol, Toast.LENGTH_LONG).show();

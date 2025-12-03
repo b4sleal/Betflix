@@ -60,6 +60,10 @@ public class FragmentGamesInfo extends Fragment {
         // Start game action
         binding.startGame.setText(getString(R.string.play) + game.type + getString(R.string.arrow));
         binding.startGame.setOnClickListener(v -> openGame());
+        binding.resourceCard.setOnClickListener(v -> {
+            Betflix.badges().badgeComplete("Fact-Checker");
+            Betflix.profile().addXp(10, gameId + "link");
+        });
     }
 
 

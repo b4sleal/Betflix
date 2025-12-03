@@ -90,9 +90,11 @@ public class QuizListInfoFragment extends Fragment {
         binding.qtype2Amount.setText(String.valueOf(multi));
         binding.qtype3Amount.setText(String.valueOf(tf));
 
-        binding.resourceCard.setOnClickListener(v ->
-                startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(quiz.eduLink)))
-        );
+        binding.resourceCard.setOnClickListener(v -> {
+            startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(quiz.eduLink)));
+            Betflix.badges().badgeComplete("Fact-Checker");
+            Betflix.profile().addXp(10, quizId + "link");
+        });
 
         if (quiz.status != Quiz.Status.UNAVAILABLE) {
             binding.beginQuiz.setOnClickListener(v -> {

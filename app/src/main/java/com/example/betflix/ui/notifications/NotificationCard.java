@@ -57,6 +57,8 @@ public class NotificationCard extends CardLayout {
                     return;
                 }
 
+
+
                 BadgeCard popup = new BadgeCard(getContext()).bind(new Badge(badge).setType(Badge.Type.POPUP));
 
                 InfoDialog dialog = new InfoDialog(getContext(), popup);

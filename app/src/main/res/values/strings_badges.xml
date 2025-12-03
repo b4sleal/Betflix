@@ -167,7 +167,7 @@
 	<string name="badge26_icon">star</string>
 
     <string name="badge27_title">Risk Assessed</string>
-    <string name="badge27_description">Viewed the real-time analytics for a game.</string>
+    <string name="badge27_description">Viewed the real-time analytics for your gambling.</string>
     <string name="badge27_edu_text">You checked the real-time probability. Unlike real casinos, we\'re showing you the math they hide.</string>
     <string name="badge27_link"></string>
 	<string name="badge27_icon">star</string>
@@ -186,7 +186,7 @@
 
     <string name="badge30_title">Eviction Notice</string>
     <string name="badge30_description">Lost your House.</string>
-    <string name="badge30_edu_text">You\'ve lost your house. Gambling debt is a leading cause of foreclosure and eviction.</string>
+    <string name="badge30_edu_text">You\'ve lost your house. Your wife noticed you selling your ring and won full property rights. Gambling debt is a leading cause of foreclosure and eviction.</string>
     <string name="badge30_link">https://www.fcaa.gov.sk.ca/consumers-investors-and-businesses/consumers/consumers-and-debt/gambling-and-debt</string>
 	<string name="badge30_icon">star</string>
 

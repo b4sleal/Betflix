@@ -25,17 +25,18 @@ public class WalletFragment extends Fragment {
     private FragmentWalletBinding binding;
     private GridLayout moneySourceContainer;
     private LinearLayout belongingsSourceContainer;
-    private TextView balanceAmount, debtAmount, netTitle, quizText, quizPercent;
+    private TextView balanceAmount, debtAmount, netTitle, quizText, quizPercent, inDebt;
     private MaterialButton netCard, quizButton, status, welfareButton;
     private LinearProgressIndicator netProgress, quizProgress;
     private WalletManager manager;
+    private ViewGroup careerContainer;
 
     // Initialze manager
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         manager = Betflix.wallet();
-        Betflix.animator().removeAnimation("progress_" + manager.getActiveSource());
+      //  Betflix.animator().removeAnimation("progress_" + manager.getActiveSource());
     }
 
     // Inflate the layout for this fragment
@@ -64,7 +65,11 @@ public class WalletFragment extends Fragment {
         quizProgress = view.findViewById(R.id.quizProgress);
         quizText = view.findViewById(R.id.quiz_count);
         quizPercent = view.findViewById(R.id.quiz_percent);
+        inDebt = view.findViewById(R.id.wallet_info_text);
+        careerContainer = view.findViewById(R.id.career);
 
+        inDebt.setVisibility(View.GONE);
+        Betflix.profile().addXp(10, "wallet");
 
         init();
     }
@@ -78,6 +83,7 @@ public class WalletFragment extends Fragment {
         populateBelongingsSources();
         updateWelfare();
         updateQuiz();
+        updateCareer();
     }
     private void updateQuiz() {
         List<Quiz> quizzes = manager.getCompletedQuizzes();
@@ -93,14 +99,17 @@ public class WalletFragment extends Fragment {
         quizText.setText(completed + getString(R.string.of) + total + getString(R.string.quizzes_complete));
         quizPercent.setText(progress + "%");
 
-        Betflix.animator().animateOnce(
-                "progress_quiz",
-                () -> quizProgress.post(() ->
-                        ObjectAnimator.ofInt(quizProgress, "progress", quizProgress.getProgress(), progress)
-                                .setDuration(3000)
-                                .start()),
-                () -> quizProgress.post(() -> quizProgress.setProgress(progress))
-        );
+//        Betflix.animator().animateOnce(
+//                "progress_quiz",
+//                () -> quizProgress.post(() ->
+//                        ObjectAnimator.ofInt(quizProgress, "progress", quizProgress.getProgress(), progress)
+//                                .setDuration(3000)
+//                                .start()),
+//                () -> quizProgress.post(() -> quizProgress.setProgress(progress))
+//        );
+
+        Betflix.animator().animateProgress("progress_quiz", quizProgress, progress, 3000);
+
     }
 
     private void setupButtons() {
@@ -131,31 +140,37 @@ public class WalletFragment extends Fragment {
     // Update balance, debt, net worth
     private void updateFinancialBalance() {
         int balance = manager.getBalance("Pocket");
-        int debt = manager.getDebt();
+        int debt = -manager.getDebt();
 
         double netWorth = balance - debt;
         int color = getColor(netWorth >= 0 ? R.color.green : R.color.red);
         int progress = calculateProgress(balance, debt, netWorth);
 
         netProgress.setIndicatorColor(color);
-        Betflix.animator().animateOnce(
-                "progress_networth",
-                () -> netProgress.post(() ->
-                        ObjectAnimator.ofInt(netProgress, "progress", netProgress.getProgress(), progress)
-                                .setDuration(3000)
-                                .start()),
-                () -> netProgress.post(() -> netProgress.setProgress(progress))
-        );
+//        Betflix.animator().animateOnce(
+//                "progress_networth",
+//                () -> netProgress.post(() ->
+//                        ObjectAnimator.ofInt(netProgress, "progress", netProgress.getProgress(), progress)
+//                                .setDuration(3000)
+//                                .start()),
+//                () -> netProgress.post(() -> netProgress.setProgress(progress))
+//        );
+//
+        Betflix.animator().animateProgress("progress_networth", netProgress, progress, 3000);
+
 
         netTitle.setTextColor(color);
         netCard.setText(netWorth >= 0 ? getString(R.string.positive) : getString(R.string.negative));
         netCard.setTextColor(netWorth >= 0 ? getColor(R.color.white) : getColor(R.color.red));
         netCard.setBackgroundColor(netWorth >= 0 ? getColor(R.color.green2) : getColor(R.color.red3));
 
+        if (netWorth < 0) inDebt.setVisibility(View.VISIBLE);
+        else inDebt.setVisibility(View.GONE);
+
         Betflix.animator().balanceViewAnimate(netTitle, balance - debt, "networth");
         Betflix.animator().balanceViewAnimate(balanceAmount, balance, "balance");
         Betflix.animator().balanceViewAnimate(debtAmount, debt, "debt");
-        Betflix.animator().removeAnimation("progress_networth");
+        //Betflix.animator().removeAnimation("progress_networth");
     }
 
     // Generate cards for each wallet source
@@ -236,6 +251,55 @@ public class WalletFragment extends Fragment {
         populateBelongingsSources();
         updateWelfare();
         updateQuiz();
+        updateCareer();
+    }
+
+    private void updateCareer() {
+
+        if (manager.getCareer("House") != 0) {
+            Betflix.badges().badgeComplete("Eviction Notice");
+            ImageView icon1 = careerContainer.findViewById(R.id.career_home);
+            ImageView icon2 = careerContainer.findViewById(R.id.career_home_icon);
+
+            icon1.setColorFilter(getResources().getColor(R.color.red));
+            icon2.setColorFilter(getResources().getColor(R.color.red));
+            icon2.setImageResource(R.drawable.badge_minus);
+        }
+
+        if (manager.getCareer("Credit Card") != 0) {
+            Betflix.badges().badgeComplete("On the bus");
+
+            ImageView icon3 = careerContainer.findViewById(R.id.career_car);
+            ImageView icon4 = careerContainer.findViewById(R.id.career_car_icon);
+
+
+            icon3.setColorFilter(getResources().getColor(R.color.red));
+            icon4.setColorFilter(getResources().getColor(R.color.red));
+
+            icon4.setImageResource(R.drawable.badge_minus);
+        }
+
+        if (manager.getCareer("Work Embezzlement") != 0) {
+            Betflix.badges().badgeComplete("Pink Slip");
+            ImageView icon1 = careerContainer.findViewById(R.id.career_work);
+            ImageView icon2 = careerContainer.findViewById(R.id.career_work_icon);
+            icon1.setColorFilter(getResources().getColor(R.color.red));
+            icon2.setColorFilter(getResources().getColor(R.color.red));
+
+            icon2.setImageResource(R.drawable.badge_minus);
+        }
+
+        if (manager.getCareer("University") != 0) {
+            Betflix.badges().badgeComplete("Dropout");
+            ImageView icon1 = careerContainer.findViewById(R.id.career_university);
+            ImageView icon2 = careerContainer.findViewById(R.id.career_university_icon);
+            icon1.setColorFilter(getResources().getColor(R.color.red));
+            icon2.setColorFilter(getResources().getColor(R.color.red));
+
+            icon2.setImageResource(R.drawable.badge_minus);
+        }
+
+
     }
 
     // if user leaves application and resumes (e.g. come back tomorrow)

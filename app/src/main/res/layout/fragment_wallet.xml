@@ -262,6 +262,7 @@
 
                 <!-- Assets -->
                 <LinearLayout
+                    android:id="@+id/career"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal"
@@ -344,7 +345,7 @@
                         android:gravity="center">
 
                         <ImageView
-                            android:id="@+id/career_card"
+                            android:id="@+id/career_car"
                             android:layout_width="30dp"
                             android:layout_height="30dp"
                             android:tint="@color/green"
@@ -360,7 +361,7 @@
                             android:textSize="12sp" />
 
                         <ImageView
-                            android:id="@+id/career_card_icon"
+                            android:id="@+id/career_car_icon"
                             android:layout_width="20dp"
                             android:layout_height="20dp"
                             android:tint="@color/green"
@@ -380,7 +381,7 @@
                             android:id="@+id/career_university"
                             android:layout_width="30dp"
                             android:layout_height="30dp"
-                            android:tint="@color/red"
+                            app:tint="@color/green"
                             android:src="@drawable/school"
                             android:layout_marginBottom="6dp" />
 
@@ -396,7 +397,7 @@
                             android:id="@+id/career_university_icon"
                             android:layout_width="20dp"
                             android:layout_height="20dp"
-                            android:tint="@color/red"
+                            app:tint="@color/green"
                             android:src="@drawable/badge_minus"
                             android:layout_marginBottom="6dp" />
                     </LinearLayout>

@@ -17,6 +17,7 @@ import com.example.betflix.Util;
 import com.example.betflix.ui.dashboard.Transaction;
 import com.example.betflix.ui.home.Badge;
 import com.example.betflix.ui.quiz.Quiz;
+import com.example.betflix.ui.wallet.MoneySource;
 import com.google.android.material.card.MaterialCardView;
 
 import java.text.NumberFormat;
@@ -83,6 +84,7 @@ public class JourneyAdapter extends RecyclerView.Adapter<JourneyAdapter.JourneyV
         holder.title.setTextColor(item.color);
         holder.iconCard.setCardBackgroundColor(item.color);
         holder.iconCard.setStrokeColor(item.color);
+        holder.divider.setBackgroundColor(item.color);
         holder.icon.setImageResource(item.icon);
 
         // Hide divider for first element (bottom)
@@ -110,6 +112,7 @@ public class JourneyAdapter extends RecyclerView.Adapter<JourneyAdapter.JourneyV
         Transaction biggestWinTx = null;
         Transaction biggestLossTx = null;
         Transaction biggestWagerTx = null;
+        Transaction firstSoldTx = null;
 
         for (Transaction t : history) {
             // Track biggest win
@@ -128,6 +131,10 @@ public class JourneyAdapter extends RecyclerView.Adapter<JourneyAdapter.JourneyV
             if (t.type == Transaction.Type.WAGER && t.amount > biggestWager) {
                 biggestWager = t.amount;
                 biggestWagerTx = t;
+            }
+
+            if (t.type == Transaction.Type.SOLD) {
+                firstSoldTx = t;
             }
         }
 
@@ -162,6 +169,16 @@ public class JourneyAdapter extends RecyclerView.Adapter<JourneyAdapter.JourneyV
             ));
         }
 
+        if (firstSoldTx != null) {
+            items.add(new JourneyItem(
+                    context.getString(R.string.your_first_sold_belonging),
+                    context.getString(R.string.first_sold, firstSoldTx.category, firstSoldTx.amount),
+                    firstSoldTx.timestamp,
+                    getDrawable(Betflix.wallet().belongings.get(firstSoldTx.category).icon),
+                    context.getColor(R.color.green)
+            ));
+        }
+
         List<Badge> badges = Betflix.badges().getBadges();
         for (Badge b : badges) {
             if (b.completed) {
@@ -187,8 +204,73 @@ public class JourneyAdapter extends RecyclerView.Adapter<JourneyAdapter.JourneyV
                 ));
         }
 
+        for (MoneySource s : Betflix.wallet().moneySources.values()) {
+            if (s.careerTimestamp != 0) {
+                items.add(new JourneyItem(
+                        context.getString(R.string.your_first_time_broke),
+                        context.getString(R.string.you_went_broke_on_s, s.title),
+                        s.careerTimestamp,
+                        getDrawable(s.icon),
+                        context.getColor(R.color.red2)
+                ));
+            }
+        }
+
+        long level1 = Betflix.profile().levelUnlocked(1);
+        long level3 = Betflix.profile().levelUnlocked(3);
+        long level5 = Betflix.profile().levelUnlocked(5);
+        long level10 = Betflix.profile().levelUnlocked(10);
+
+        if (level1 != 0) {
+            items.add(new JourneyItem(
+                    "Level Up!",
+                    "You reached level 1!",
+                    level1,
+                    R.drawable.level_up,
+                    context.getColor(R.color.light_purple)
+            ));
+        }
+
+        if (level3 != 0) {
+            items.add(new JourneyItem(
+                    "Level Up!",
+                    "You reached level 3!",
+                    level3,
+                    R.drawable.level_up,
+                    context.getColor(R.color.light_purple)
+            ));
+        }
+
+        if (level5 != 0) {
+            items.add(new JourneyItem(
+                    "Level Up!",
+                    "You reached level 5!",
+                    level5,
+                    R.drawable.level_up,
+                    context.getColor(R.color.light_purple)
+            ));
+        }
+
+
+        if (level10 != 0) {
+            items.add(new JourneyItem(
+                    "Level Up!",
+                    "You reached level 10!",
+                    level10,
+                    R.drawable.level_up,
+                    context.getColor(R.color.light_purple)
+            ));
+        }
+
+
 
         // --- SORT BY TIMESTAMP ASCENDING (oldest at bottom) ---
         items.sort(Comparator.comparingLong(o -> o.timestamp));
+    }
+
+    private int getDrawable(String name) {
+        return context
+                .getResources()
+                .getIdentifier(name, "drawable", context.getPackageName());
     }
 }

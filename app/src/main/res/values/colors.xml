@@ -100,4 +100,5 @@
     <color name="color_graph_orange">#FFB74D</color>
     <color name="color_graph_purple">#CE93D8</color>
     <color name="color_graph_green">#81C784</color>
+    <color name="light_purple">#A865C9</color>
 </resources>

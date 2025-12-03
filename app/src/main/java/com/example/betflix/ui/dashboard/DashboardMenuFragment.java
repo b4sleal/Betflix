@@ -78,7 +78,7 @@ public class DashboardMenuFragment extends Fragment {
         boolean isTablet = getResources().getBoolean(R.bool.is_tablet);
 
         if (isTablet) {
-            moreDetails.setVisibility(View.GONE);
+            moreDetails.setVisibility(View.INVISIBLE);
         } else {
             moreDetails.setOnClickListener(v -> listener.onGraphSelected());
         }

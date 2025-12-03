@@ -6,6 +6,7 @@ import com.example.betflix.Betflix;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 import java.util.stream.Collectors;
 
 public class TransactionManager {
@@ -152,9 +153,33 @@ public class TransactionManager {
         Betflix.settings().saveLong("timeSpentGambling", timeSpentGambling);
     }
 
+    public void updateXp(Transaction t) {
+        switch (t.type) {
+            case WIN:
+                Betflix.profile().addXp(1 + new Random().nextInt(5));
+                break;
+            case LOSS:
+                Betflix.profile().addXp(1 + new Random().nextInt(10));
+                break;
+            case QUIZ:
+                Betflix.profile().addXp(10);
+                break;
+            case SOLD:
+                Betflix.profile().addXp(5);
+                break;
+            case WELFARE:
+                Betflix.profile().addXp(5);
+                break;
+            case BROKE:
+                Betflix.profile().addXp(10);
+        }
+    }
+
     public void updateStats(Transaction transaction) {
         Transaction.Type type = transaction.type;
         int amount = transaction.amount;
+
+        updateXp(transaction);
 
         switch (type) {
             case LOSS:
@@ -171,6 +196,7 @@ public class TransactionManager {
                 }
 
                 Betflix.settings().saveInt("sessionsPlayed", sessionsPlayed);
+                Betflix.settings().saveInt("totalLossCount", totalLossCount);
                 break;
             case WIN:
                 totalWonCount += 1;
@@ -190,20 +216,6 @@ public class TransactionManager {
                 Betflix.settings().saveInt("totalWagered", totalWagered);
                 break;
         }
-//
-//        if (type == Transaction.Type.WIN || type == Transaction.Type.LOSS){
-//            if (amount < 0) {
-//                if (amount < biggestLoss) {
-//                    biggestLoss = amount;
-//                    Betflix.settings().saveInt("biggestLoss", biggestLoss);
-//                }
-//                totalLoss += amount;
-//                Betflix.settings().saveInt("totalLoss", totalLoss);
-//            }
-//
-//            sessionsPlayed += 1;
-//            Betflix.settings().saveInt("sessionsPlayed", sessionsPlayed);
-//        }
 
         Betflix.games().updateGameStats(transaction);
     }

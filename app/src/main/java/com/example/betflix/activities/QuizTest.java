@@ -1,9 +1,12 @@
 package com.example.betflix.activities;
 
 import android.animation.ObjectAnimator;
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.Menu;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
@@ -47,6 +50,7 @@ public class QuizTest extends AppCompatActivity
         getWindow().setStatusBarColor(getColor(R.color.navbar_background));
         setContentView(R.layout.activity_quiz_test);
         setupToolbar();
+        setSupportActionBar(findViewById(R.id.main_toolbar));
 
         isTablet = findViewById(R.id.quiz_test_container) != null;
         quizManager = Betflix.quizzes();
@@ -135,7 +139,7 @@ public class QuizTest extends AppCompatActivity
 
     @Override
     public void quizComplete() {
-        int pass = quiz.questions.size() - 2;
+        int pass = (int) Math.ceil(quiz.questions.size() * 0.7);
         int score = 0;
 
         for (int i = 0; i < quiz.questions.size(); i++)
@@ -148,8 +152,11 @@ public class QuizTest extends AppCompatActivity
             if (quiz.status != Quiz.Status.COMPLETED)
                 quiz.setTimestamp(System.currentTimeMillis());
 
+            Betflix.badges().badgeComplete("Curious Learner");
+
             quiz.setStatus(Quiz.Status.COMPLETED);
             Quiz nextQuiz = quizManager.nextQuiz(quizId);
+
             if (nextQuiz != null) nextQuiz.setStatus(Quiz.Status.AVAILABLE);
             else Betflix.badges().badgeComplete("Scholar");
 
@@ -182,5 +189,37 @@ public class QuizTest extends AppCompatActivity
                 ObjectAnimator.ofInt(progressBar, "progress", progressBar.getProgress(), pct)
                         .setDuration(1500)
                         .start());
+    }
+
+    @Override
+    public boolean onOptionsItemSelected(MenuItem item) {
+        if (item.getItemId() == R.id.help) {
+            showHelpDialog();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
+
+    @Override
+    public boolean onCreateOptionsMenu (Menu m) {
+        getMenuInflater().inflate(R.menu.help_menu, m);
+        return true;
+    }
+
+    private void showHelpDialog() {
+        new AlertDialog.Builder(this)
+                .setTitle("Help")
+                .setMessage(
+                        "Author: Team Betflix\n" +
+                                "Version: 1.0.0\n\n" +
+                                "Instructions:\n" +
+                                "- Navigate using the bottom menu.\n" +
+                                "- Tap the icons at the top to open notifications or profile.\n" +
+                                "- Tap the back button to navigate back, or exit app.\n" +
+                                "- Select, Multiple Choice, and True/False. Score 70% to pass!"
+                )
+                .setPositiveButton("OK", null)
+                .show();
     }
 }

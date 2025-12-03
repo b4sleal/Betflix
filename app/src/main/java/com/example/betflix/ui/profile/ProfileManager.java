@@ -5,6 +5,9 @@ import android.graphics.Bitmap;
 import androidx.annotation.NonNull;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
+import com.example.betflix.ui.CardData;
+import com.example.betflix.ui.notifications.Notification;
+
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.Locale;
@@ -206,6 +209,83 @@ public class ProfileManager {
                 updateBiggestWin(winAmount);
                 addToTotalWinnings(winAmount);
             }
+        }
+    }
+
+    // ======= PROFILE ==
+
+    public int getLevel() {
+        return Betflix.settings().getInt("level", 1);
+    }
+
+    public int getCurrentXp() {
+        return Betflix.settings().getInt("xp", 0);
+    }
+
+    /** * HELPER: Calculates the TOTAL cumulative XP required to reach a specific level.
+     * Formula: 5 * (L-1) * (L+2) matches your request (20, 50, 90, etc.)
+     */
+    public int getXpRequiredForLevel(int level) {
+        if (level <= 1) return 0;
+        return 5 * (level - 1) * (level + 2);
+    }
+
+    public int getLevelProgress() {
+        int level = getLevel();
+        int totalXp = getCurrentXp();
+
+        // The total XP needed to have reached the CURRENT level
+        int startOfCurrentLevel = getXpRequiredForLevel(level);
+
+        // The total XP needed to reach the NEXT level
+        int startOfNextLevel = getXpRequiredForLevel(level + 1);
+
+        // How much XP is required strictly for this specific level (e.g., 20, 30, or 40)
+        int xpRange = startOfNextLevel - startOfCurrentLevel;
+
+        // How much XP the user has gained inside this specific level
+        int xpProgress = totalXp - startOfCurrentLevel;
+
+        // Safety check to prevent negative progress
+        if (xpProgress < 0) xpProgress = 0;
+
+        return (int)((xpProgress * 100f) / xpRange);
+    }
+
+    public long levelUnlocked(int level) {
+        return Betflix.settings().getLong("level_" + level);
+    }
+
+    public void addXp(int amt, String key) {
+        boolean exists = Betflix.settings().getBoolean(key, false);
+        if (!exists) {
+            addXp(amt);
+            Betflix.settings().saveBoolean(key, true);
+        }
+    }
+
+    public void addXp(int amt) {
+        int currentXp = getCurrentXp() + amt;
+        Betflix.settings().saveInt("xp", currentXp);
+
+        int currentLevel = getLevel();
+
+        // Check if we have enough XP to reach the NEXT level
+        while (currentXp >= getXpRequiredForLevel(currentLevel + 1)) {
+            currentLevel++;
+            Betflix.settings().saveLong("level_" + currentLevel, System.currentTimeMillis());
+            Betflix.settings().saveInt("level", currentLevel);
+
+            Notification data1 = new Notification(CardData.Type.INFO)
+                    .setTitle("Awareness Level Up!")
+                    .setDescription("You reached level " + currentLevel)
+                    .setIconRes(R.drawable.trending_up);
+
+            Notification data2 = new Notification(data1)
+                    .setTitle("You are now level " + currentLevel + "!")
+                    .setDescription("Check out your profile for more details!");
+
+            Betflix.notifications().show(data1, data2);
         }
     }
 }
