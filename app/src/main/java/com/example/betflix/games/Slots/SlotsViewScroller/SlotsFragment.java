@@ -142,11 +142,11 @@ public class SlotsFragment extends Fragment implements IEventEnd {
             int jackpotPrize = Math.round(spinCost * JACKPOT_MULTIPLIER);
 
             // Subtract spincost if source is from Pocket
-            if(Betflix.wallet().getActiveSource().equals("Pocket")){
-                smallPrize -= spinCost;
-                bigPrize -= spinCost;
-                jackpotPrize -= spinCost;
-            }
+//            if(Betflix.wallet().getActiveSource().equals("Pocket")){
+//                smallPrize -= spinCost;
+//                bigPrize -= spinCost;
+//                jackpotPrize -= spinCost;
+//            }
 
             boolean allSame   = (v1 == v2 && v2 == v3);
             boolean isJackpot = allSame && (v1 == Util.TRIPLE);
