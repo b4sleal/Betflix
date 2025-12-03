@@ -46,9 +46,9 @@ public class QuizTest extends AppCompatActivity
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        setContentView(R.layout.activity_quiz_test);
         getWindow().setNavigationBarColor(getColor(R.color.app_background));
         getWindow().setStatusBarColor(getColor(R.color.navbar_background));
-        setContentView(R.layout.activity_quiz_test);
         setupToolbar();
         setSupportActionBar(findViewById(R.id.main_toolbar));
 

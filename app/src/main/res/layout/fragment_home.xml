@@ -352,12 +352,12 @@
                     app:strokeColor="@color/card_outline">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/link1"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:padding="10dp">
 
                         <TextView
-                            android:id="@+id/link1"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/link1"
@@ -390,12 +390,12 @@
                     app:strokeColor="@color/card_outline">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/link2"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:padding="10dp">
 
                         <TextView
-                            android:id="@+id/link2"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/link2"
@@ -428,12 +428,12 @@
                     app:strokeColor="@color/card_outline">
 
                     <androidx.constraintlayout.widget.ConstraintLayout
+                        android:id="@+id/link3"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:padding="10dp">
 
                         <TextView
-                            android:id="@+id/link3"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/link3"
