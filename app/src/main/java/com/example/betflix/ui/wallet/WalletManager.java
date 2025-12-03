@@ -24,7 +24,7 @@ public class WalletManager {
         put("Laptop", new Belonging("Laptop", "laptop", 50));
         put("Watch", new Belonging("Watch", "watch", 50));
         put("Gaming Console", new Belonging("Gaming Console", "gamepad", 100));
-        put("Laptop2", new Belonging("Laptop2", "laptop", 200));
+        put("Sons Laptop", new Belonging("Sons Laptop", "laptop", 200));
         put("Wedding Ring", new Belonging("Wedding Ring", "gem", 800));
     }};
 
