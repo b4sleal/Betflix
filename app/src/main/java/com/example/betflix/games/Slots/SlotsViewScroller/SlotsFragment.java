@@ -33,7 +33,8 @@ public class SlotsFragment extends Fragment implements IEventEnd {
     private int lastSpinBet = BET_MIN;     // Bet value updated upon spin
 
     private static final float SMALL_PRIZE_MULTIPLIER = 0.8f;
-    private static final int   BIG_PRIZE_MULTIPLIER   = 3;
+    private static final float BIG_PRIZE_MULTIPLIER   = 8.0f;
+    private static final float JACKPOT_MULTIPLIER     = 72.0f;
 
     private static final int SYMBOL_COUNT = 6;
     private static final int LOOPS_MIN    = 5;
@@ -126,39 +127,52 @@ public class SlotsFragment extends Fragment implements IEventEnd {
 
         main.post(() -> {
             reelsFinished++;
-            if (reelsFinished < 3) return;   // Wait for all 3 reels to stop
+            if (reelsFinished < 3) return;   // wait for animation to finish
 
             reelsFinished = 0;
 
-            // Read symbols of each reel
             int v1 = slot1.getValue();
             int v2 = slot2.getValue();
             int v3 = slot3.getValue();
 
-            // CALCULATE PRIZES FROM THE BET USED FOR THIS SPIN
-            int spinCost   = lastSpinBet;
-            int smallPrize = Math.round(spinCost * SMALL_PRIZE_MULTIPLIER) - spinCost;
-            int bigPrize   = spinCost * BIG_PRIZE_MULTIPLIER - spinCost;
+            int spinCost = lastSpinBet;
 
-            // Score outcomes
-            if (v1 == v2 && v2 == v3) {
+            // Calculate payouts
+            int smallPrize   = Math.round(spinCost * SMALL_PRIZE_MULTIPLIER);
+            int bigPrize     = Math.round(spinCost * BIG_PRIZE_MULTIPLIER);
+            int jackpotPrize = Math.round(spinCost * JACKPOT_MULTIPLIER);
+
+            boolean allSame   = (v1 == v2 && v2 == v3);
+            boolean isJackpot = allSame && (v1 == Util.TRIPLE);
+
+            if (isJackpot) {
+                // Jackpot - specifically all 777
+                Betflix.transaction().win(jackpotPrize, "Slots");
+                Toast.makeText(requireContext(), R.string.jackpot_777, Toast.LENGTH_LONG).show();
+
+            } else if (allSame) {
+                // Other 3 of a kinds
                 Betflix.transaction().win(bigPrize, "Slots");
                 Toast.makeText(requireContext(), R.string.raaahhhh_big_prize, Toast.LENGTH_LONG).show();
+
             } else if (v1 == v2 || v2 == v3 || v1 == v3) {
+                // 2 of a kind - 0.8x payout
                 Betflix.transaction().win(smallPrize, "Slots");
                 Toast.makeText(requireContext(), R.string.yippee_small_prize, Toast.LENGTH_LONG).show();
+
             } else {
+                // Loss
                 Betflix.transaction().lose(spinCost, "Slots");
                 Toast.makeText(requireContext(), R.string.you_lose_lol, Toast.LENGTH_LONG).show();
             }
 
-            // update score label
             updateScoreUi();
 
             isSpinning = false;
             if (btnSpin != null) btnSpin.setEnabled(true);
         });
     }
+
 
 
     private int randomLoops() {

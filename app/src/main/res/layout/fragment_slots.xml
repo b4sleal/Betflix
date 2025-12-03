@@ -7,18 +7,152 @@
     android:background="@drawable/blackjack_table_bg"
     tools:context=".games.Slots.SlotsViewScroller.SlotsFragment">
 
-    <!-- SCORE -->
+    <!-- PAYOUT WINDOW AT TOP, CENTERED -->
+    <LinearLayout
+        android:id="@+id/payout_window"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="16dp"
+        android:orientation="vertical"
+        android:padding="12dp"
+        android:gravity="center_horizontal">
+
+        <TextView
+            android:id="@+id/txt_payout_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="PAYOUTS"
+            android:textStyle="bold"
+            android:textSize="18sp"
+            android:textColor="@android:color/white"
+            android:layout_marginBottom="12dp" />
+
+
+        <!-- TWO-OF-A-KIND ROW -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center_horizontal|center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/orange" />
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginStart="4dp"
+                android:src="@drawable/orange" />
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginStart="4dp"
+                android:alpha="0.4"
+                android:src="@drawable/watermelon" />
+
+            <TextView
+                android:id="@+id/txt_payout_two_kind_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="0.8x"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:textColor="@android:color/white" />
+        </LinearLayout>
+
+        <!-- NORMAL 3-OF-A-KIND ROW -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center_horizontal|center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/orange" />
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginStart="4dp"
+                android:src="@drawable/orange" />
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginStart="4dp"
+                android:src="@drawable/orange" />
+
+            <TextView
+                android:id="@+id/txt_payout_three_kind_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="x8"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:textColor="@android:color/white" />
+        </LinearLayout>
+
+        <!-- JACKPOT ROW: TRIPLE TRIPLE TRIPLE (777 symbol) -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center_horizontal|center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:src="@drawable/triple" />
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginStart="4dp"
+                android:src="@drawable/triple" />
+
+            <ImageView
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginStart="4dp"
+                android:src="@drawable/triple" />
+
+            <TextView
+                android:id="@+id/txt_payout_jackpot_value"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:text="x72"
+                android:textStyle="bold"
+                android:textSize="16sp"
+                android:textColor="@android:color/white" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- SCORE (BALANCE) BELOW PAYOUT WINDOW -->
     <TextView
         android:id="@+id/txt_score"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_alignParentTop="true"
-        android:layout_marginTop="162dp"
+        android:layout_below="@id/payout_window"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="8dp"
         android:padding="12dp"
         android:text="Balance: $1000"
         android:textColor="@android:color/white"
         android:textSize="18sp"
-        android:layout_centerHorizontal="true"
         android:textStyle="bold" />
 
     <!-- SLOT REEL WINDOW -->
@@ -26,7 +160,9 @@
         android:id="@+id/frame"
         android:layout_width="364dp"
         android:layout_height="203dp"
-        android:layout_centerInParent="true"
+        android:layout_below="@id/txt_score"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="32dp"
         android:background="@drawable/img"
         android:padding="12dp">
 
@@ -82,7 +218,6 @@
         android:layout_marginStart="12dp"
         android:layout_marginEnd="12dp"
         android:layout_marginBottom="111dp"
-        android:textColor="@android:color/white"
         android:orientation="horizontal">
 
         <!-- -100 -->
