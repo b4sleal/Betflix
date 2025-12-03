@@ -36,7 +36,7 @@ public class SlotsFragment extends Fragment implements IEventEnd {
     private static final float BIG_PRIZE_MULTIPLIER   = 8.0f;
     private static final float JACKPOT_MULTIPLIER     = 48.0f;
 
-    private static final int SYMBOL_COUNT = 6;
+    private static final int SYMBOL_COUNT = 8;
     private static final int LOOPS_MIN    = 5;
     private static final int LOOPS_MAX    = 15;
 
