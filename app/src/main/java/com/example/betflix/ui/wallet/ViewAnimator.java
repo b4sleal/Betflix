@@ -34,8 +34,9 @@ public class ViewAnimator {
     public void animateProgress(String key, ProgressBar progressBar, int progress, int duration) {
         int oldProgress = (int) states.getOrDefault(key, 0);
         progressBar.setProgress(oldProgress);
+        progressBar.post(() -> progressBar.setProgress(oldProgress));
 
-        if (oldProgress != progress)  progressBar.post(() -> ObjectAnimator.ofInt(progressBar, "progress",
+        if (oldProgress != progress) progressBar.post(() -> ObjectAnimator.ofInt(progressBar, "progress",
                         oldProgress, progress)
                 .setDuration(duration)
                 .start());
