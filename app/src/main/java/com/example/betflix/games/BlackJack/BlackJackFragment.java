@@ -295,6 +295,12 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
         
         // Update initial score display
         tvCurrentScore.setText(getString(R.string.score) + Betflix.wallet().getBalance());
+        
+        // Ensure card containers have full opacity on init
+        playerCardsContainer.setAlpha(1.0f);
+        if (splitCardsContainer != null) {
+            splitCardsContainer.setAlpha(1.0f);
+        }
     }
 
     // GameEngine.GameEngineListener implementation
@@ -370,6 +376,12 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
         splitCardViews.clear();
         dealerCardViews.clear();
         dealerHoleCard = null;
+        
+        // Reset alpha for both containers (in case previous game was split)
+        playerCardsContainer.setAlpha(1.0f);
+        if (splitCardsContainer != null) {
+            splitCardsContainer.setAlpha(1.0f);
+        }
     }
 
     @Override
