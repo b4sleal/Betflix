@@ -341,17 +341,20 @@ public class ProfileFragment extends Fragment {
     private void showEditNameDialog() {
         EditText input = new EditText(requireContext());
         input.setText(profileManager.getUsername());
-        input.setTextColor(getResources().getColor(android.R.color.white, null));
 
         new AlertDialog.Builder(requireContext())
                 .setTitle(R.string.edit_username)
                 .setView(input)
                 .setPositiveButton(R.string.save, (dialog, which) -> {
-                    String newName = input.getText().toString().trim();
+                    String rawName = input.getText().toString().trim();
+
+                    String newName = rawName.length() > 24
+                            ? rawName.substring(0, 24)
+                            : rawName;
+
                     if (newName.length() >= 2) {
                         profileManager.setUsername(newName);
                         binding.txtUsername.setText(newName);
-                        profileManager.setUserCustomPhoto(false);
                         loadMainAvatar();
                         loadAvatarPreviews();
                     }
