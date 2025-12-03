@@ -8,6 +8,7 @@ import android.widget.LinearLayout;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
 import com.bumptech.glide.Glide;
+import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
 import com.example.betflix.ui.profile.ProfileManager;
@@ -66,6 +67,8 @@ public class BetflixToolbar {
         Glide.with(context)
                 .load(imageSource)
                 .circleCrop()
+                .skipMemoryCache(true)
+                .diskCacheStrategy(DiskCacheStrategy.NONE)
                 .placeholder(R.mipmap.betflix_logo_round) // fallback while loading
                 .error(R.mipmap.betflix_logo_round)       // fallback if loading fails
                 .into(profileIconView);
