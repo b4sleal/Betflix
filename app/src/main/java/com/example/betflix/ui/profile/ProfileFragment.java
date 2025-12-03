@@ -188,8 +188,9 @@ public class ProfileFragment extends Fragment {
             Glide.with(this)
                     .load(file)
                     .circleCrop()
+                    .skipMemoryCache(true)
+                    .diskCacheStrategy(DiskCacheStrategy.NONE)
                     .into(binding.imgMainAvatar);
-
         } catch (Exception e) {
             Toast.makeText(getContext(), R.string.failed_to_save_photo, Toast.LENGTH_SHORT).show();
         }
@@ -274,6 +275,8 @@ public class ProfileFragment extends Fragment {
                 Glide.with(this)
                         .load(file)
                         .circleCrop()
+                        .skipMemoryCache(true)
+                        .diskCacheStrategy(DiskCacheStrategy.NONE)
                         .into(binding.imgMainAvatar);
                 return;
             }
