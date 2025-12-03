@@ -49,6 +49,8 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
     private Button btnDeal;
     private LinearLayout chipSelector;
     private LinearLayout insuranceButtons;
+    private LinearLayout secondaryActions;  // Container for Surrender/Split buttons
+    private LinearLayout actionButtons;     // Container for Hit/Stand/Double
     private Button btnInsuranceYes;
     private Button btnInsuranceNo;
 
@@ -134,6 +136,10 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
         btnSplit = root.findViewById(R.id.btn_split);
         btnDeal = root.findViewById(R.id.btn_deal);
         chipSelector = root.findViewById(R.id.chip_selector);
+        
+        // Action button containers
+        secondaryActions = root.findViewById(R.id.secondary_actions);
+        actionButtons = root.findViewById(R.id.action_buttons);
         
         // Insurance UI
         insuranceButtons = root.findViewById(R.id.insurance_buttons);
@@ -301,6 +307,11 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
         if (splitCardsContainer != null) {
             splitCardsContainer.setAlpha(1.0f);
         }
+        
+        // Initialize button visibility for betting state
+        actionButtons.setVisibility(View.GONE);
+        secondaryActions.setVisibility(View.GONE);
+        btnDeal.setVisibility(View.VISIBLE);
     }
 
     // GameEngine.GameEngineListener implementation
@@ -394,12 +405,28 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
         btnHit.setEnabled(enabled);
         btnStand.setEnabled(enabled);
         btnDouble.setEnabled(enabled && gameEngine.canDouble());
+        
+        // Show/hide action buttons row vs deal button
+        actionButtons.setVisibility(enabled ? View.VISIBLE : View.GONE);
+        btnDeal.setVisibility(enabled ? View.GONE : View.VISIBLE);
+        
+        // Hide secondary actions when game actions are disabled
+        if (!enabled) {
+            secondaryActions.setVisibility(View.GONE);
+        }
     }
 
     @Override
     public void onBettingEnabled(boolean enabled) {
         btnDeal.setEnabled(enabled);
+        btnDeal.setVisibility(enabled ? View.VISIBLE : View.GONE);
         chipSelector.setVisibility(enabled ? View.VISIBLE : View.GONE);
+        
+        // Hide action buttons during betting
+        if (enabled) {
+            actionButtons.setVisibility(View.GONE);
+            secondaryActions.setVisibility(View.GONE);
+        }
     }
 
     @Override
@@ -432,14 +459,31 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
     
     @Override
     public void onSurrenderEnabled(boolean enabled) {
-        btnSurrender.setVisibility(enabled ? View.VISIBLE : View.GONE);
         btnSurrender.setEnabled(enabled);
+        updateSecondaryActionsVisibility();
     }
     
     @Override
     public void onSplitEnabled(boolean enabled) {
-        btnSplit.setVisibility(enabled ? View.VISIBLE : View.GONE);
         btnSplit.setEnabled(enabled);
+        updateSecondaryActionsVisibility();
+    }
+    
+    /**
+     * Update the secondary actions row visibility based on whether surrender or split are available
+     */
+    private void updateSecondaryActionsVisibility() {
+        boolean showSurrender = btnSurrender.isEnabled();
+        boolean showSplit = btnSplit.isEnabled();
+        
+        // Show secondary row if either button is enabled
+        if (showSurrender || showSplit) {
+            secondaryActions.setVisibility(View.VISIBLE);
+            btnSurrender.setVisibility(showSurrender ? View.VISIBLE : View.INVISIBLE);
+            btnSplit.setVisibility(showSplit ? View.VISIBLE : View.INVISIBLE);
+        } else {
+            secondaryActions.setVisibility(View.GONE);
+        }
     }
     
     @Override

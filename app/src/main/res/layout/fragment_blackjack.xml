@@ -109,12 +109,12 @@
         android:orientation="horizontal"
         android:visibility="gone"
         android:gravity="center"
-        android:padding="8dp"
+        android:padding="12dp"
         android:background="@drawable/button_stand"
-        app:layout_constraintBottom_toTopOf="@id/betting_area"
+        android:layout_marginBottom="8dp"
+        app:layout_constraintBottom_toTopOf="@id/action_buttons_container"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/split_cards_container">
+        app:layout_constraintStart_toStartOf="parent">
 
         <Button
             android:id="@+id/btn_insurance_yes"
@@ -125,8 +125,9 @@
             android:text="Yes"
             android:textColor="@android:color/white"
             android:textStyle="bold"
-            android:paddingStart="24dp"
-            android:paddingEnd="24dp" />
+            android:textAllCaps="false"
+            android:paddingStart="32dp"
+            android:paddingEnd="32dp" />
 
         <Button
             android:id="@+id/btn_insurance_no"
@@ -136,8 +137,9 @@
             android:text="No"
             android:textColor="@android:color/white"
             android:textStyle="bold"
-            android:paddingStart="24dp"
-            android:paddingEnd="24dp" />
+            android:textAllCaps="false"
+            android:paddingStart="32dp"
+            android:paddingEnd="32dp" />
     </LinearLayout>
 
     <!-- Betting Area Container -->
@@ -147,10 +149,10 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="8dp"
         android:layout_marginEnd="8dp"
-        android:layout_marginBottom="16dp"
+        android:layout_marginBottom="12dp"
         android:orientation="vertical"
         android:padding="12dp"
-        app:layout_constraintBottom_toTopOf="@id/action_buttons"
+        app:layout_constraintBottom_toTopOf="@id/action_buttons_container"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
         
@@ -176,118 +178,126 @@
             android:textStyle="bold" />
     </LinearLayout>
 
-    <!-- Action Buttons -->
+    <!-- Action Buttons Container -->
     <LinearLayout
-        android:id="@+id/action_buttons"
+        android:id="@+id/action_buttons_container"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginStart="12dp"
         android:layout_marginEnd="12dp"
-        android:layout_marginBottom="16dp"
-        android:orientation="horizontal"
+        android:layout_marginBottom="12dp"
+        android:orientation="vertical"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
 
-        <Button
-            android:id="@+id/btn_hit"
-            android:layout_width="0dp"
-            android:layout_height="60dp"
-            android:layout_marginEnd="6dp"
-            android:layout_weight="1"
-            android:background="@drawable/button_hit"
-            android:elevation="4dp"
-            android:enabled="false"
-            android:text="@string/hit2"
-            android:textSize="15sp"
-            android:textStyle="bold"
-            android:paddingStart="8dp"
-            android:paddingEnd="8dp"
-            android:textColor="@android:color/white" />
+        <!-- Secondary Actions Row (Surrender/Split) - shown when available -->
+        <LinearLayout
+            android:id="@+id/secondary_actions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:visibility="gone">
 
-        <Button
-            android:id="@+id/btn_stand"
-            android:layout_width="0dp"
-            android:layout_height="60dp"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="6dp"
-            android:layout_weight="1"
-            android:background="@drawable/button_stand"
-            android:elevation="4dp"
-            android:enabled="false"
-            android:text="@string/stand2"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            android:paddingStart="6dp"
-            android:paddingEnd="6dp"
-            android:textColor="@android:color/white" />
+            <Button
+                android:id="@+id/btn_surrender"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/button_stand"
+                android:elevation="4dp"
+                android:enabled="false"
+                android:text="Surrender"
+                android:textAllCaps="false"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@android:color/white" />
 
-        <Button
-            android:id="@+id/btn_double"
-            android:layout_width="0dp"
-            android:layout_height="60dp"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="6dp"
-            android:layout_weight="1"
-            android:background="@drawable/button_double"
-            android:elevation="4dp"
-            android:enabled="false"
-            android:text="@string/double2"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            android:paddingStart="4dp"
-            android:paddingEnd="4dp"
-            android:textColor="@android:color/white" />
+            <Button
+                android:id="@+id/btn_split"
+                android:layout_width="0dp"
+                android:layout_height="50dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:background="@drawable/button_double"
+                android:elevation="4dp"
+                android:enabled="false"
+                android:text="Split"
+                android:textAllCaps="false"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@android:color/white" />
+        </LinearLayout>
 
-        <Button
-            android:id="@+id/btn_surrender"
-            android:layout_width="0dp"
-            android:layout_height="60dp"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="6dp"
-            android:layout_weight="1"
-            android:background="@drawable/button_stand"
-            android:elevation="4dp"
-            android:enabled="false"
-            android:visibility="gone"
-            android:text="Surrender"
-            android:textSize="11sp"
-            android:textStyle="bold"
-            android:paddingStart="2dp"
-            android:paddingEnd="2dp"
-            android:textColor="@android:color/white" />
+        <!-- Primary Action Buttons Row -->
+        <LinearLayout
+            android:id="@+id/action_buttons"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
 
-        <Button
-            android:id="@+id/btn_split"
-            android:layout_width="0dp"
-            android:layout_height="60dp"
-            android:layout_marginStart="6dp"
-            android:layout_marginEnd="6dp"
-            android:layout_weight="1"
-            android:background="@drawable/button_double"
-            android:elevation="4dp"
-            android:enabled="false"
-            android:visibility="gone"
-            android:text="Split"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            android:paddingStart="4dp"
-            android:paddingEnd="4dp"
-            android:textColor="@android:color/white" />
+            <Button
+                android:id="@+id/btn_hit"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/button_hit"
+                android:elevation="4dp"
+                android:enabled="false"
+                android:text="@string/hit2"
+                android:textAllCaps="false"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@android:color/white" />
 
+            <Button
+                android:id="@+id/btn_stand"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_marginStart="6dp"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/button_stand"
+                android:elevation="4dp"
+                android:enabled="false"
+                android:text="@string/stand2"
+                android:textAllCaps="false"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@android:color/white" />
+
+            <Button
+                android:id="@+id/btn_double"
+                android:layout_width="0dp"
+                android:layout_height="56dp"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/button_double"
+                android:elevation="4dp"
+                android:enabled="false"
+                android:text="@string/double2"
+                android:textAllCaps="false"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="@android:color/white" />
+        </LinearLayout>
+
+        <!-- Deal Button (separate, full width during betting) -->
         <Button
             android:id="@+id/btn_deal"
-            android:layout_width="0dp"
-            android:layout_height="60dp"
-            android:layout_marginStart="6dp"
-            android:layout_weight="1"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="8dp"
             android:background="@drawable/button_deal"
             android:elevation="4dp"
             android:text="@string/deal2"
-            android:textSize="15sp"
+            android:textAllCaps="false"
+            android:textSize="18sp"
             android:textStyle="bold"
-            android:paddingStart="8dp"
-            android:paddingEnd="8dp"
             android:textColor="@android:color/white" />
     </LinearLayout>
 
