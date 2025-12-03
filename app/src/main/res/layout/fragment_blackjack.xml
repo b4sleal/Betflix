@@ -77,15 +77,68 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/dealer_cards_container" />
 
-    <!-- Player Cards Container -->
+    <!-- Player Cards Container - First Hand -->
     <FrameLayout
         android:id="@+id/player_cards_container"
         android:layout_width="0dp"
-        android:layout_height="180dp"
+        android:layout_height="140dp"
         android:layout_marginTop="8dp"
+        android:layout_marginEnd="8dp"
+        app:layout_constraintEnd_toStartOf="@id/split_cards_container"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tv_message"
+        app:layout_constraintHorizontal_chainStyle="spread" />
+
+    <!-- Split Cards Container - Second Hand (Initially Hidden) -->
+    <FrameLayout
+        android:id="@+id/split_cards_container"
+        android:layout_width="0dp"
+        android:layout_height="140dp"
+        android:layout_marginTop="8dp"
+        android:layout_marginStart="8dp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/player_cards_container"
+        app:layout_constraintTop_toBottomOf="@id/tv_message" />
+
+    <!-- Insurance Dialog/Buttons (initially hidden) -->
+    <LinearLayout
+        android:id="@+id/insurance_buttons"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:visibility="gone"
+        android:gravity="center"
+        android:padding="8dp"
+        android:background="@drawable/button_stand"
+        app:layout_constraintBottom_toTopOf="@id/betting_area"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/tv_message" />
+        app:layout_constraintTop_toBottomOf="@id/split_cards_container">
+
+        <Button
+            android:id="@+id/btn_insurance_yes"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/button_hit"
+            android:text="Yes"
+            android:textColor="@android:color/white"
+            android:textStyle="bold"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp" />
+
+        <Button
+            android:id="@+id/btn_insurance_no"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:background="@drawable/button_stand"
+            android:text="No"
+            android:textColor="@android:color/white"
+            android:textStyle="bold"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp" />
+    </LinearLayout>
 
     <!-- Betting Area Container -->
     <LinearLayout
@@ -180,7 +233,43 @@
             android:elevation="4dp"
             android:enabled="false"
             android:text="@string/double2"
-            android:textSize="13sp"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:paddingStart="4dp"
+            android:paddingEnd="4dp"
+            android:textColor="@android:color/white" />
+
+        <Button
+            android:id="@+id/btn_surrender"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/button_stand"
+            android:elevation="4dp"
+            android:enabled="false"
+            android:visibility="gone"
+            android:text="Surrender"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:paddingStart="2dp"
+            android:paddingEnd="2dp"
+            android:textColor="@android:color/white" />
+
+        <Button
+            android:id="@+id/btn_split"
+            android:layout_width="0dp"
+            android:layout_height="60dp"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:background="@drawable/button_double"
+            android:elevation="4dp"
+            android:enabled="false"
+            android:visibility="gone"
+            android:text="Split"
+            android:textSize="14sp"
             android:textStyle="bold"
             android:paddingStart="4dp"
             android:paddingEnd="4dp"

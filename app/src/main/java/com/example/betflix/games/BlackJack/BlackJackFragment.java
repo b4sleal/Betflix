@@ -40,11 +40,17 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
     private TextView tvCurrentBet;
     private FrameLayout playerCardsContainer;
     private FrameLayout dealerCardsContainer;
+    private FrameLayout splitCardsContainer;  // Container for split hand
     private Button btnHit;
     private Button btnStand;
     private Button btnDouble;
+    private Button btnSurrender;
+    private Button btnSplit;
     private Button btnDeal;
     private LinearLayout chipSelector;
+    private LinearLayout insuranceButtons;
+    private Button btnInsuranceYes;
+    private Button btnInsuranceNo;
 
     // Game Components
     private GameEngine gameEngine;
@@ -52,6 +58,7 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
     
     // Card tracking
     private List<CardView> playerCardViews;
+    private List<CardView> splitCardViews;  // Split hand card views
     private List<CardView> dealerCardViews;
     private CardView dealerHoleCard;
     
@@ -117,16 +124,25 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
         // Containers
         playerCardsContainer = root.findViewById(R.id.player_cards_container);
         dealerCardsContainer = root.findViewById(R.id.dealer_cards_container);
+        splitCardsContainer = root.findViewById(R.id.split_cards_container);
         
         // Buttons
         btnHit = root.findViewById(R.id.btn_hit);
         btnStand = root.findViewById(R.id.btn_stand);
         btnDouble = root.findViewById(R.id.btn_double);
+        btnSurrender = root.findViewById(R.id.btn_surrender);
+        btnSplit = root.findViewById(R.id.btn_split);
         btnDeal = root.findViewById(R.id.btn_deal);
         chipSelector = root.findViewById(R.id.chip_selector);
         
+        // Insurance UI
+        insuranceButtons = root.findViewById(R.id.insurance_buttons);
+        btnInsuranceYes = root.findViewById(R.id.btn_insurance_yes);
+        btnInsuranceNo = root.findViewById(R.id.btn_insurance_no);
+        
         // Initialize card lists
         playerCardViews = new ArrayList<>();
+        splitCardViews = new ArrayList<>();
         dealerCardViews = new ArrayList<>();
         
         // Setup chip buttons
@@ -243,6 +259,18 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
         setupAnimatedButton(btnHit, () -> gameEngine.playerHit());
         setupAnimatedButton(btnStand, () -> gameEngine.playerStand());
         setupAnimatedButton(btnDouble, () -> gameEngine.playerDouble());
+        setupAnimatedButton(btnSurrender, () -> gameEngine.playerSurrender());
+        setupAnimatedButton(btnSplit, () -> gameEngine.playerSplit());
+        
+        // Insurance buttons
+        setupAnimatedButton(btnInsuranceYes, () -> {
+            insuranceButtons.setVisibility(View.GONE);
+            gameEngine.insuranceAccepted();
+        });
+        setupAnimatedButton(btnInsuranceNo, () -> {
+            insuranceButtons.setVisibility(View.GONE);
+            gameEngine.insuranceDeclined();
+        });
         
         setupAnimatedButton(btnDeal, () -> {
             if (selectedBet > 0) {
@@ -276,14 +304,23 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
     }
 
     @Override
-    public void onCardDealt(Card card, boolean isPlayer, boolean faceUp, int delay) {
+    public void onCardDealt(Card card, boolean isPlayer, boolean faceUp, int handIndex) {
         animationController.enqueueAnimation(() -> {
             CardView cardView = createCardView(card, faceUp);
             
             if (isPlayer) {
-                playerCardViews.add(cardView);
-                playerCardsContainer.addView(cardView);
-                layoutCards(playerCardsContainer, playerCardViews);
+                // handIndex 0 = main hand, 1 = split hand
+                if (handIndex == 1 && splitCardsContainer != null) {
+                    // Card for split hand
+                    splitCardViews.add(cardView);
+                    splitCardsContainer.addView(cardView);
+                    layoutCards(splitCardsContainer, splitCardViews);
+                } else {
+                    // Card for main hand
+                    playerCardViews.add(cardView);
+                    playerCardsContainer.addView(cardView);
+                    layoutCards(playerCardsContainer, playerCardViews);
+                }
             } else {
                 dealerCardViews.add(cardView);
                 if (!faceUp) {
@@ -302,6 +339,7 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
         // Collect all card views for animated clearing
         List<View> allCards = new ArrayList<>();
         allCards.addAll(playerCardViews);
+        allCards.addAll(splitCardViews);
         allCards.addAll(dealerCardViews);
         
         if (allCards.isEmpty()) {
@@ -324,7 +362,12 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
     private void clearCardsImmediately() {
         playerCardsContainer.removeAllViews();
         dealerCardsContainer.removeAllViews();
+        if (splitCardsContainer != null) {
+            splitCardsContainer.removeAllViews();
+            splitCardsContainer.setVisibility(View.GONE);
+        }
         playerCardViews.clear();
+        splitCardViews.clear();
         dealerCardViews.clear();
         dealerHoleCard = null;
     }
@@ -366,6 +409,65 @@ public class BlackJackFragment extends Fragment implements GameEngine.GameEngine
         // Log hand values for debugging (not displayed on UI per real blackjack rules)
         String dealerDisplay = dealerHoleCardHidden ? dealerValue + "+?" : String.valueOf(dealerValue);
         Log.d("BlackjackGame", "Hand Values - Player: " + playerValue + " | Dealer: " + dealerDisplay);
+    }
+    
+    @Override
+    public void onInsuranceOffered(int insuranceAmount) {
+        // Show insurance prompt buttons
+        insuranceButtons.setVisibility(View.VISIBLE);
+        tvMessage.setText("Insurance? (Cost: $" + insuranceAmount + ")");
+    }
+    
+    @Override
+    public void onSurrenderEnabled(boolean enabled) {
+        btnSurrender.setVisibility(enabled ? View.VISIBLE : View.GONE);
+        btnSurrender.setEnabled(enabled);
+    }
+    
+    @Override
+    public void onSplitEnabled(boolean enabled) {
+        btnSplit.setVisibility(enabled ? View.VISIBLE : View.GONE);
+        btnSplit.setEnabled(enabled);
+    }
+    
+    @Override
+    public void onSplitHandActive(boolean isSecondHand) {
+        // Highlight active hand visually
+        if (isSecondHand) {
+            // Playing split hand - dim first hand, highlight second
+            playerCardsContainer.setAlpha(0.5f);
+            if (splitCardsContainer != null) {
+                splitCardsContainer.setAlpha(1.0f);
+            }
+        } else {
+            // Playing first hand
+            playerCardsContainer.setAlpha(1.0f);
+            if (splitCardsContainer != null) {
+                splitCardsContainer.setAlpha(0.5f);
+            }
+        }
+    }
+    
+    @Override
+    public void onPlayerSplit() {
+        // Called when split is performed - move second card to split container
+        if (playerCardViews.size() >= 2) {
+            // Show split container
+            if (splitCardsContainer != null) {
+                splitCardsContainer.setVisibility(View.VISIBLE);
+                
+                // Move second card view to split container
+                CardView secondCard = playerCardViews.remove(1);
+                playerCardsContainer.removeView(secondCard);
+                
+                splitCardViews.add(secondCard);
+                splitCardsContainer.addView(secondCard);
+                
+                // Re-layout both containers
+                layoutCards(playerCardsContainer, playerCardViews);
+                layoutCards(splitCardsContainer, splitCardViews);
+            }
+        }
     }
 
     // Helper methods

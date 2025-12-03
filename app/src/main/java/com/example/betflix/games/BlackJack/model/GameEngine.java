@@ -15,8 +15,12 @@ public class GameEngine {
     private GameState currentState;
     private Hand playerHand;
     private Hand dealerHand;
+    private Hand splitHand; // Second hand for split
     private DeckManager deckManager;
     private int currentBet = 0;
+    private int insuranceBet = 0;
+    private int splitBet = 0; // Bet on split hand
+    private boolean playingSplitHand = false;
     private GameEngineListener listener;
     private Handler mainHandler;
     
@@ -30,6 +34,11 @@ public class GameEngine {
         void onScoreUpdated(long newScore);
         void onDealerHoleCardFlipped();
         void onHandValueUpdated(int playerValue, int dealerValue, boolean dealerHoleCardHidden);
+        void onInsuranceOffered(int insuranceAmount);
+        void onSurrenderEnabled(boolean enabled);
+        void onSplitEnabled(boolean enabled);
+        void onSplitHandActive(boolean isSecondHand);
+        void onPlayerSplit();  // Called when split is performed to update UI
     }
     
     public GameEngine(GameEngineListener listener) {
@@ -38,6 +47,7 @@ public class GameEngine {
         this.deckManager = DeckManager.getInstance();
         this.playerHand = new Hand();
         this.dealerHand = new Hand();
+        this.splitHand = new Hand();
         
         // Start in betting state
         setState(new BettingState());
@@ -111,7 +121,46 @@ public class GameEngine {
     public void clearHands() {
         playerHand.clear();
         dealerHand.clear();
+        splitHand.clear();
+        playingSplitHand = false;
+        splitBet = 0;
         listener.onHandsCleared();
+    }
+    
+    // Split hand management
+    public Hand getSplitHand() {
+        return splitHand;
+    }
+    
+    public boolean hasSplit() {
+        return splitHand.getCardCount() > 0;
+    }
+    
+    public boolean isPlayingSplitHand() {
+        return playingSplitHand;
+    }
+    
+    public void setPlayingSplitHand(boolean playing) {
+        this.playingSplitHand = playing;
+        listener.onSplitHandActive(playing);
+    }
+    
+    public Hand getActivePlayerHand() {
+        return playingSplitHand ? splitHand : playerHand;
+    }
+    
+    public int getSplitBet() {
+        return splitBet;
+    }
+    
+    public void setSplitBet(int bet) {
+        this.splitBet = bet;
+    }
+    
+    public void doubleSplitBet() {
+        if (Betflix.wallet().getBalance() >= splitBet) {
+            splitBet *= 2;
+        }
     }
     
     // Card dealing
@@ -150,6 +199,78 @@ public class GameEngine {
     
     public boolean canDouble() {
         return Betflix.wallet().getBalance() >= currentBet;
+    }
+    
+    // Insurance betting
+    public void setInsuranceBet(int amount) {
+        this.insuranceBet = amount;
+    }
+    
+    public int getInsuranceBet() {
+        return insuranceBet;
+    }
+    
+    public boolean canAffordInsurance() {
+        return Betflix.wallet().getBalance() >= (currentBet / 2);
+    }
+    
+    // Surrender support
+    private boolean canSurrender = false;
+    
+    public void setCanSurrender(boolean canSurrender) {
+        this.canSurrender = canSurrender;
+    }
+    
+    public boolean canSurrender() {
+        return canSurrender && playerHand.getCardCount() == 2;
+    }
+    
+    // Split support
+    public boolean canSplit() {
+        if (playerHand.getCardCount() != 2) return false;
+        if (hasSplit()) return false; // Already split, no re-split
+        if (Betflix.wallet().getBalance() < currentBet) return false; // Can't afford
+        
+        // Check if both cards have same rank value
+        List<Card> cards = playerHand.getCards();
+        return cards.get(0).getValue() == cards.get(1).getValue();
+    }
+    
+    /**
+     * Perform the split - move second card from player hand to split hand
+     */
+    public void performSplit() {
+        if (playerHand.getCardCount() != 2) return;
+        
+        // Remove second card from player hand and add to split hand
+        List<Card> cards = playerHand.getCards();
+        Card secondCard = cards.remove(1);
+        splitHand.addCard(secondCard);
+    }
+    
+    /**
+     * Get total bet for split hands
+     */
+    public int getTotalBet() {
+        return currentBet + splitBet;
+    }
+    
+    /**
+     * Deal card to the active player hand (main or split)
+     */
+    public Card dealCardToActiveHand(boolean faceUp) {
+        Card card = deckManager.dealCard();
+        getActivePlayerHand().addCard(card);
+        return card;
+    }
+    
+    /**
+     * Deal card specifically to split hand
+     */
+    public Card dealCardToSplitHand(boolean faceUp) {
+        Card card = deckManager.dealCard();
+        splitHand.addCard(card);
+        return card;
     }
     
     /**
@@ -198,6 +319,22 @@ public class GameEngine {
     
     public void playerDouble() {
         currentState.onPlayerDouble(this);
+    }
+    
+    public void playerSurrender() {
+        currentState.onPlayerSurrender(this);
+    }
+    
+    public void insuranceAccepted() {
+        currentState.onInsuranceAccepted(this);
+    }
+    
+    public void insuranceDeclined() {
+        currentState.onInsuranceDeclined(this);
+    }
+    
+    public void playerSplit() {
+        currentState.onPlayerSplit(this);
     }
     
     public void dealNewRound() {
