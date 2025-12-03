@@ -40,6 +40,34 @@ public abstract class GameState {
     }
     
     /**
+     * Handle player surrender action (forfeit half bet)
+     */
+    public void onPlayerSurrender(GameEngine engine) {
+        // Default: do nothing (override in valid states)
+    }
+    
+    /**
+     * Handle player split action (split pairs into two hands)
+     */
+    public void onPlayerSplit(GameEngine engine) {
+        // Default: do nothing (override in valid states)
+    }
+    
+    /**
+     * Handle insurance accepted
+     */
+    public void onInsuranceAccepted(GameEngine engine) {
+        // Default: do nothing (override in InsuranceState)
+    }
+    
+    /**
+     * Handle insurance declined
+     */
+    public void onInsuranceDeclined(GameEngine engine) {
+        // Default: do nothing (override in InsuranceState)
+    }
+    
+    /**
      * Handle deal action
      */
     public void onDeal(GameEngine engine) {

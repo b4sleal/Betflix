@@ -13,15 +13,21 @@ public class GameOverState extends GameState {
     private final boolean playerWon;
     private final String message;
     private final boolean isPush;
+    private final boolean isSurrender;
     
     public GameOverState(boolean playerWon, String message) {
-        this(playerWon, message, false);
+        this(playerWon, message, false, false);
     }
     
     public GameOverState(boolean playerWon, String message, boolean isPush) {
+        this(playerWon, message, isPush, false);
+    }
+    
+    public GameOverState(boolean playerWon, String message, boolean isPush, boolean isSurrender) {
         this.playerWon = playerWon;
         this.message = message;
         this.isPush = isPush;
+        this.isSurrender = isSurrender;
     }
     
     @Override
@@ -36,10 +42,14 @@ public class GameOverState extends GameState {
         int betAmount = engine.getCurrentBet();
         long balanceBefore = Betflix.wallet().getBalance();
         Log.d("BlackjackGame", "=== GAME OVER ===");
-        Log.d("BlackjackGame", "Result: " + message + " | playerWon=" + playerWon + " | isPush=" + isPush);
+        Log.d("BlackjackGame", "Result: " + message + " | playerWon=" + playerWon + " | isPush=" + isPush + " | isSurrender=" + isSurrender);
         Log.d("BlackjackGame", "Bet amount: $" + betAmount + " | Balance BEFORE: $" + balanceBefore);
         
-        if (isPush) {
+        if (isSurrender) {
+            // Surrender - player already lost half bet via lose() call in PlayerTurnState
+            // Wager was already settled there, nothing more to do here
+            Log.d("BlackjackGame", "ACTION: Surrender - half bet already deducted in PlayerTurnState");
+        } else if (isPush) {
             // Push - no money changes hands, wagers are cancelled
             // Clear wagers without any balance change
             Log.d("BlackjackGame", "ACTION: Push - clearing wagers with 0 win");
@@ -67,7 +77,7 @@ public class GameOverState extends GameState {
         Log.d("BlackjackGame", "Balance AFTER: $" + balanceAfter + " | Change: $" + (balanceAfter - balanceBefore));
         
         // Record game result for profile stats (Games Played / Games Won)
-        if (!isPush) {
+        if (!isPush && !isSurrender) {
             int winAmount = playerWon ? (int)(balanceAfter - balanceBefore) : 0;
             Betflix.profile().recordGameResult(playerWon, winAmount);
             Log.d("BlackjackGame", "Profile stats updated - Won: " + playerWon + " | Win Amount: $" + winAmount);
