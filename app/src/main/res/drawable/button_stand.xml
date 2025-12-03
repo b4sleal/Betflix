@@ -1,6 +1,28 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="#FF9800" />
-    <corners android:radius="12dp" />
-    <stroke android:width="2dp" android:color="#FFB74D" />
-</shape>
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="#80FFFFFF"> <!-- White ripple -->
+    <item>
+        <selector>
+            <!-- Disabled State -->
+            <item android:state_enabled="false">
+                <shape>
+                    <solid android:color="#555555" /> <!-- Gray -->
+                    <corners android:radius="12dp" />
+                    <stroke android:width="2dp" android:color="#777777" />
+                </shape>
+            </item>
+
+            <!-- Enabled State -->
+            <item>
+                <shape>
+                    <gradient
+                        android:startColor="#FF5252"
+                        android:endColor="#B71C1C"
+                        android:angle="270" /> <!-- Red to Dark Red -->
+                    <corners android:radius="12dp" />
+                    <stroke android:width="3dp" android:color="#FFD700" /> <!-- Gold Stroke -->
+                </shape>
+            </item>
+        </selector>
+    </item>
+</ripple>
