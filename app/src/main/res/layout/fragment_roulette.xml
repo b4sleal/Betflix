@@ -648,7 +648,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:layout_gravity="fill"/>
+            android:layout_gravity="fill"
+            app:thumbTint="@color/roul_neutral"/>
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
