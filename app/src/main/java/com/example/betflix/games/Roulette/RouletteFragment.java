@@ -3,7 +3,6 @@ package com.example.betflix.games.Roulette;
 import static android.view.View.INVISIBLE;
 import static android.view.View.VISIBLE;
 
-import android.content.Context;
 import android.graphics.Color;
 import android.os.Bundle;
 
@@ -28,21 +27,20 @@ import com.example.betflix.ui.home.HomeViewModel;
 import android.view.animation.Animation;
 import android.view.animation.DecelerateInterpolator;
 import android.view.animation.RotateAnimation;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.GridLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.Switch;
 import android.widget.TextView;
 
 import java.util.ArrayList;
 import java.util.Random;
+import java.util.concurrent.atomic.AtomicInteger;
 
 
 public class RouletteFragment extends Fragment {
 
-    // Debugging code fragment node
+    // Debugging code fragment name
     private static final String name = "RouletteFragment";
     private static final String ARG_PARAM1 = "param1";
     private static final String ARG_PARAM2 = "param2";
@@ -56,13 +54,15 @@ public class RouletteFragment extends Fragment {
     RouletteDatabase roul_db; BetflixDatabase main_db;
     int bet = 0;
     ImageView rouletteWheel;
-    // yes this is terrorism
+    // yes this is terrorism (array for holding the ids of the individual number bet buttons)
     int[] roul_ids = {R.id.roul_0, R.id.roul_1, R.id.roul_2, R.id.roul_3, R.id.roul_4, R.id.roul_5, R.id.roul_6, R.id.roul_7, R.id.roul_8, R.id.roul_9, R.id.roul_10, R.id.roul_11, R.id.roul_12, R.id.roul_13, R.id.roul_14, R.id.roul_15, R.id.roul_16, R.id.roul_17, R.id.roul_18, R.id.roul_19, R.id.roul_20, R.id.roul_21, R.id.roul_22, R.id.roul_23, R.id.roul_24, R.id.roul_25, R.id.roul_26, R.id.roul_27, R.id.roul_28, R.id.roul_29, R.id.roul_30, R.id.roul_31, R.id.roul_32, R.id.roul_33, R.id.roul_34, R.id.roul_35, R.id.roul_36};
     int bet_choice = -1;
     // used for the roulette wheel spinning
     Random r;
     int degree = 0, degree_old = 0;
     private static final float FACTOR = 4.7368f;
+    // testing mode for unit testing
+    private static final Boolean testing = true;
 
     private FragmentHomeBinding binding;
 
@@ -164,6 +164,7 @@ public class RouletteFragment extends Fragment {
         String t = getString(R.string.avail) + Betflix.wallet().getBalance();
         available_bet.setText(t);
         r = new Random();
+        AtomicInteger test_rolls = new AtomicInteger();
 
         // spin the wheel!
         spin_button.setOnClickListener(v -> {
@@ -178,7 +179,18 @@ public class RouletteFragment extends Fragment {
                 Betflix.transaction().wager(bet, "Roulette");
 
                 degree_old = degree % 360;
-                degree = r.nextInt(360) + 720;
+                if (!testing) {
+                    degree = r.nextInt(360) + 720;
+                }
+                else {
+                    test_rolls.getAndIncrement();
+                    degree = degree + 12; // to land on Red 1, then Red 36, Black 24, then Red 3, then Black 15, then Black 22 then Green 0
+                    Log.i(name, test_rolls + " roll result:");
+                    if (degree > 72) {
+                        degree = 180;
+                    }
+
+                }
                 RotateAnimation rotate = new RotateAnimation(degree_old, degree,
                         RotateAnimation.RELATIVE_TO_SELF, 0.5f, RotateAnimation.RELATIVE_TO_SELF, 0.5f);
                 rotate.setDuration(3600);
@@ -210,13 +222,16 @@ public class RouletteFragment extends Fragment {
                         // determine if the bet won
                         Boolean status = winning_status(bet_choice, landedon[0], landedon[1]);
                         if (bet > 0) {
+                            Log.i(name, "Bet on: " + bet_choice);
                             // do payouts or losses
                             if (status) {
                                 int winAmount = bet * winnings(bet_choice) - bet;
+                                Log.i(name, "Won " + winAmount + " on Roulette");
                                 Betflix.transaction().win(winAmount, "Roulette");
                                 Betflix.profile().recordGameResult(true, winAmount);
                                 text = getString(R.string.won) + winAmount;
                             } else {
+                                Log.i(name, "Lost " + bet + " on Roulette");
                                 Betflix.transaction().lose(bet, "Roulette");
                                 Betflix.profile().recordGameResult(false, 0);
                                 text = getString(R.string.lost) + bet;
