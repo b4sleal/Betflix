@@ -13,8 +13,8 @@ import com.example.betflix.R;
 import com.example.betflix.games.BlackJack.BlackJackFragment;
 import com.example.betflix.games.Roulette.RouletteFragment;
 import com.example.betflix.games.Slots.SlotsViewScroller.SlotsFragment;
-import com.example.betflix.ui.games.Game;
-import com.google.android.material.appbar.MaterialToolbar;
+import com.example.betflix.core.models.Game;
+import com.example.betflix.ui.common.BetflixToolbar;
 
 public class StartGame extends AppCompatActivity {
 

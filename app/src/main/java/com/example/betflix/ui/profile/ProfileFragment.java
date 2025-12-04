@@ -1,6 +1,5 @@
 package com.example.betflix.ui.profile;
 
-import android.animation.ObjectAnimator;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.Context;
@@ -23,15 +22,15 @@ import android.view.LayoutInflater;
 import android.view.ViewGroup;
 
 import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.bumptech.glide.request.RequestOptions;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
+import com.example.betflix.core.managers.ProfileManager;
 import com.example.betflix.databinding.FragmentProfileBinding;
-import com.example.betflix.ui.home.Badge;
-import com.example.betflix.ui.quiz.Quiz;
+import com.example.betflix.core.models.Badge;
+import com.example.betflix.core.models.Quiz;
 
 import java.io.File;
 import java.io.FileOutputStream;

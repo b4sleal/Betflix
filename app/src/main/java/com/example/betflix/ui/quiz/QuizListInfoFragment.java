@@ -4,8 +4,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
-import android.util.Log;
-import android.widget.Button;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -14,8 +12,9 @@ import android.view.View;
 import android.view.ViewGroup;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
-import com.example.betflix.Util;
-import com.example.betflix.activities.Quizzes;
+import com.example.betflix.core.utils.Util;
+import com.example.betflix.core.managers.QuizManager;
+import com.example.betflix.core.models.Quiz;
 import com.example.betflix.databinding.FragmentQuizListInfoBinding;
 
 

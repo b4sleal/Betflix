@@ -6,11 +6,10 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.AsyncTask;
 
-import com.example.betflix.ui.dashboard.Transaction;
+import com.example.betflix.core.models.Transaction;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
 public class TransactionsDatabase {
     private final BetflixDatabase helper;

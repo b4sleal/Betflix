@@ -6,8 +6,8 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.AsyncTask;
 
-import com.example.betflix.ui.CardData;
-import com.example.betflix.ui.notifications.Notification;
+import com.example.betflix.ui.common.CardData;
+import com.example.betflix.core.models.Notification;
 
 import java.util.ArrayList;
 import java.util.List;

@@ -1,19 +1,12 @@
 package com.example.betflix.ui.wallet;
 
 import android.content.Context;
-import android.content.res.ColorStateList;
-import android.util.AttributeSet;
-import android.view.LayoutInflater;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.TextView;
-import androidx.core.content.ContextCompat;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
-import com.example.betflix.Util;
-import com.example.betflix.ui.CardData;
-import com.example.betflix.ui.CardLayout;
-import com.google.android.material.button.MaterialButton;
+import com.example.betflix.core.utils.Util;
+import com.example.betflix.core.models.Belonging;
+import com.example.betflix.ui.common.CardData;
+import com.example.betflix.ui.common.CardLayout;
 
 public class BelongingsCard extends CardLayout {
     Context context;

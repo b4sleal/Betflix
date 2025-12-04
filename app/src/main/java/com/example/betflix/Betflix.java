@@ -1,16 +1,10 @@
 package com.example.betflix;
 
 import android.app.Application;
-import android.content.SharedPreferences;
+import com.example.betflix.core.managers.*;
+import com.example.betflix.core.utils.Util;
 import com.example.betflix.db.*;
-import com.example.betflix.ui.games.GamesManager;
-import com.example.betflix.ui.home.BadgeManager;
-import com.example.betflix.ui.notifications.NotificationsManager;
-import com.example.betflix.ui.dashboard.TransactionManager;
-import com.example.betflix.ui.profile.ProfileManager;
-import com.example.betflix.ui.quiz.QuizManager;
-import com.example.betflix.ui.wallet.ViewAnimator;
-import com.example.betflix.ui.wallet.WalletManager;
+import com.example.betflix.core.utils.ViewAnimator;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -47,9 +41,6 @@ public class Betflix extends Application {
         animator = new ViewAnimator(this);
 
         db = new BetflixDatabase(this);
-//        db.onUpgrade(db.getWritableDatabase(), 1, 5);
-//        SharedPreferences prefs = getSharedPreferences("settings", MODE_PRIVATE);
-//        prefs.edit().clear().apply();
 
         moneySourcesDb = new MoneySourcesDatabase(this, db);
         belongingsDb = new BelongingsDatabase(this, db);
@@ -71,20 +62,6 @@ public class Betflix extends Application {
         quizzes.loadAsync(loader::onLoadComplete);
         notifications.loadAsync(loader::onLoadComplete);
         badges.loadAsync(loader::onLoadComplete);
-
-        // Tower of god
-//        settings.loadAsync(() -> {
-//            badges.loadAsync(() -> {
-//                wallet.loadAsync(() -> {
-//                    transaction.loadAsync(() -> {
-//                        notifications.loadAsync(() -> {
-//                            waiters.forEach(ReadyCallback::onReady);
-//                            ready = true;
-//                        });
-//                    });
-//                });
-//            });
-//        });
     }
 
     public static GamesManager games() { return instance.games; }

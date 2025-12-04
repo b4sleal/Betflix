@@ -1,4 +1,4 @@
-package com.example.betflix.ui.dashboard;
+package com.example.betflix.core.models;
 
 public class Transaction {
     public enum Type { WIN, LOSS, SOLD, QUIZ, WAGER, QUIT, WELFARE, BROKE }

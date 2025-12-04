@@ -1,7 +1,6 @@
 package com.example.betflix.ui.games;
 
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -12,6 +11,7 @@ import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
+import com.example.betflix.core.models.Game;
 
 
 public class GamesFragment extends Fragment implements GamesMenuFragment.OnGameSelectedListener {

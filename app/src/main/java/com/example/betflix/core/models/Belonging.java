@@ -1,4 +1,4 @@
-package com.example.betflix.ui.wallet;
+package com.example.betflix.core.models;
 
 public class Belonging {
     public int id;

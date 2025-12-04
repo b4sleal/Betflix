@@ -214,7 +214,7 @@
                                 app:layout_constraintTop_toBottomOf="@id/edu_card">
                             </com.google.android.material.button.MaterialButton>
 
-                            <com.example.betflix.ui.CardLayout
+                            <com.example.betflix.ui.common.CardLayout
                                 android:layout_marginBottom="5dp"
                                 android:id="@+id/resource_card"
                                 android:layout_width="match_parent"

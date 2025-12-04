@@ -1,7 +1,6 @@
 package com.example.betflix.ui.notifications;
 
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,9 +13,6 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
 import com.example.betflix.databinding.FragmentNotificationsBinding;
-import com.example.betflix.ui.CardData;
-import com.example.betflix.ui.home.HomeFragment;
-import com.google.android.material.card.MaterialCardView;
 
 public class NotificationsFragment extends Fragment {
 

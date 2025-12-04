@@ -1,4 +1,4 @@
-package com.example.betflix.ui;
+package com.example.betflix.ui.common;
 
 public class CardData{
     public enum Type { CRITICAL, SUCCESS, BADGE_UNLOCKED, INFO, STAT, LEARN, LINK, TRANSACTION, GAME}

@@ -1,14 +1,13 @@
-package com.example.betflix.ui.quiz;
+package com.example.betflix.core.managers;
 
 import android.content.Context;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
-import com.example.betflix.ui.CardData;
-import com.example.betflix.ui.notifications.Notification;
+import com.example.betflix.core.models.Quiz;
+import com.example.betflix.ui.common.CardData;
+import com.example.betflix.core.models.Notification;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
-import java.util.LinkedList;
 import java.util.List;
 
 public class QuizManager {

@@ -1,14 +1,15 @@
 package com.example.betflix.ui.notifications;
 
 import android.content.Context;
-import android.graphics.Color;
 import android.view.ViewGroup;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
-import com.example.betflix.ui.CardData;
-import com.example.betflix.ui.CardLayout;
-import com.example.betflix.ui.home.Badge;
+import com.example.betflix.core.models.Notification;
+import com.example.betflix.ui.common.CardData;
+import com.example.betflix.ui.common.CardLayout;
+import com.example.betflix.core.models.Badge;
+import com.example.betflix.ui.common.InfoDialog;
 import com.example.betflix.ui.home.BadgeCard;
 
 public class NotificationCard extends CardLayout {

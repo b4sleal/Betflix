@@ -3,7 +3,6 @@ package com.example.betflix.ui.notifications;
 import android.content.Context;
 import android.os.Handler;
 import android.os.Looper;
-import android.util.Log;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.Animation;
@@ -12,9 +11,8 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
-import com.example.betflix.ui.CardData;
+import com.example.betflix.core.models.Notification;
 
-import java.util.ArrayList;
 import java.util.List;
 
 public class NotificationsAdapter extends RecyclerView.Adapter<NotificationsAdapter.NotificationViewHolder> {
@@ -26,7 +24,7 @@ public class NotificationsAdapter extends RecyclerView.Adapter<NotificationsAdap
         this.notifications = notifications; // REFERENCE, NOT COPIED, super cool
     }
 
-    void addTemp(@NonNull Notification data) {
+    public void addTemp(@NonNull Notification data) {
         notifyItemInserted(0);
 
         // auto-remove after 8 seconds
@@ -41,7 +39,7 @@ public class NotificationsAdapter extends RecyclerView.Adapter<NotificationsAdap
         }, 20000);
     }
 
-    void addPermanent(@NonNull Notification data) {
+    public void addPermanent(@NonNull Notification data) {
         notifications.add(0, data);
         notifyItemInserted(0);
     }

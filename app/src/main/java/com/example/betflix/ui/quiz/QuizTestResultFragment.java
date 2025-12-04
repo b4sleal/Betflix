@@ -2,7 +2,6 @@ package com.example.betflix.ui.quiz;
 
 import android.content.Context;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -11,8 +10,9 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
+import com.example.betflix.core.models.Quiz;
 import com.example.betflix.databinding.FragmentQuizTestResultBinding;
-import com.example.betflix.ui.CardData;
+import com.example.betflix.ui.common.CardData;
 
 public class QuizTestResultFragment extends Fragment {
     public interface OnQuizTestResultListener {

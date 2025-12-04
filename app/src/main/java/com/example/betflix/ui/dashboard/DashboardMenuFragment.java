@@ -15,10 +15,9 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
+import com.example.betflix.core.managers.TransactionManager;
 import com.example.betflix.databinding.FragmentDashboardMenuBinding;
-import com.example.betflix.ui.games.GamesMenuFragment;
-import com.example.betflix.ui.wallet.WalletManager;
-import org.jetbrains.annotations.NotNull;
+import com.example.betflix.core.managers.WalletManager;
 
 public class DashboardMenuFragment extends Fragment {
     public interface OnGraphSelectedListener {

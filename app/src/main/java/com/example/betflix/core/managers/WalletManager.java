@@ -1,14 +1,10 @@
-package com.example.betflix.ui.wallet;
+package com.example.betflix.core.managers;
 
 import android.content.Context;
-import android.util.Log;
 import com.example.betflix.Betflix;
-import com.example.betflix.ui.CardData;
-import com.example.betflix.ui.dashboard.Transaction;
-import com.example.betflix.ui.notifications.Notification;
-import com.example.betflix.ui.quiz.Quiz;
+import com.example.betflix.core.models.*;
+import com.example.betflix.ui.common.CardData;
 
-import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.util.*;
 

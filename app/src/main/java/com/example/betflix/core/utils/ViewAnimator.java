@@ -1,14 +1,12 @@
-package com.example.betflix.ui.wallet;
+package com.example.betflix.core.utils;
 
 import android.animation.ObjectAnimator;
 import android.animation.ValueAnimator;
 import android.content.Context;
-import android.util.Log;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.ProgressBar;
 import android.widget.TextView;
 import com.example.betflix.Betflix;
-import com.example.betflix.Util;
 
 import java.util.HashMap;
 import java.util.Map;

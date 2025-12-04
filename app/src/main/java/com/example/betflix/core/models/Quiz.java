@@ -1,4 +1,4 @@
-package com.example.betflix.ui.quiz;
+package com.example.betflix.core.models;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,15 +12,15 @@ public class Quiz {
     public String description;
     public int icon;
     public long timestamp = 0;
-    String eduLink;
+    public String eduLink;
     public int reward;
     int awareness;
     public Status status = Status.AVAILABLE;
     public List<List<String>> answers = new ArrayList<>();
-    List<Type> types = new ArrayList<>();
+    public List<Type> types = new ArrayList<>();
     public List<String> questions = new ArrayList<>();
-    List<List<String>> options = new ArrayList<>();
-    List<List<String>> solutions = new ArrayList<>();
+    public List<List<String>> options = new ArrayList<>();
+    public List<List<String>> solutions = new ArrayList<>();
 
     public Quiz(Status status) {
         this.status = status;

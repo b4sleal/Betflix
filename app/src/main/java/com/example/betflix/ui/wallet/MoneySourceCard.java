@@ -1,10 +1,7 @@
 package com.example.betflix.ui.wallet;
 
-import android.animation.ObjectAnimator;
 import android.content.Context;
 import android.content.res.ColorStateList;
-import android.util.AttributeSet;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.widget.GridLayout;
 import android.widget.ImageView;
@@ -12,6 +9,7 @@ import android.widget.TextView;
 import androidx.core.content.ContextCompat;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
+import com.example.betflix.core.models.MoneySource;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.progressindicator.CircularProgressIndicator;
@@ -24,7 +22,6 @@ public class MoneySourceCard extends MaterialCardView {
     private ImageView iconView;
     public CircularProgressIndicator progressBar;
     MaterialButton spendButton;
-    public boolean firstBind = true;
 
     public MoneySourceCard(Context context) { super(context); init(context); }
 
@@ -57,19 +54,6 @@ public class MoneySourceCard extends MaterialCardView {
 
         int newProgress = (int)((moneySource.amount / (float) moneySource.max) * 100);
         Betflix.animator().animateProgress("progress_" + moneySource.title, progressBar, newProgress, 1500);
-
-
-
-//
-//        Betflix.animator().animateOnce(
-//                "progress_" + moneySource.title,
-//                () -> ObjectAnimator.ofInt(progressBar, "progress", moneySource.oldProgress, newProgress)
-//                                .setDuration(1000)
-//                                .start(),
-//                () -> progressBar.post(() -> progressBar.setProgress(newProgress))
-//        );
-//
-//        moneySource.oldProgress = newProgress;
 
         return this;
     }

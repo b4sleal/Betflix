@@ -7,6 +7,7 @@ import android.widget.LinearLayout;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.betflix.Betflix;
+import com.example.betflix.core.models.Transaction;
 
 import java.util.ArrayList;
 import java.util.List;

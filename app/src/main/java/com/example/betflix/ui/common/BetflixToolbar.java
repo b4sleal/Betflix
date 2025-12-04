@@ -1,17 +1,14 @@
-package com.example.betflix.activities;
+package com.example.betflix.ui.common;
 
 import android.content.Context;
-import android.util.AttributeSet;
-import android.view.LayoutInflater;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import androidx.annotation.Nullable;
 import androidx.appcompat.widget.Toolbar;
 import com.bumptech.glide.Glide;
 import com.bumptech.glide.load.engine.DiskCacheStrategy;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
-import com.example.betflix.ui.profile.ProfileManager;
+import com.example.betflix.core.managers.ProfileManager;
 
 import java.io.File;
 

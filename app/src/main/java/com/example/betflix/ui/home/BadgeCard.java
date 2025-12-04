@@ -1,7 +1,6 @@
 package com.example.betflix.ui.home;
 
 import android.content.Context;
-import android.content.res.TypedArray;
 import android.graphics.Color;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
@@ -11,8 +10,8 @@ import android.widget.LinearLayout;
 import android.widget.TextView;
 import androidx.constraintlayout.widget.Group;
 import com.example.betflix.R;
-import com.example.betflix.ui.CardData;
-import com.example.betflix.ui.CardLayout;
+import com.example.betflix.core.models.Badge;
+import com.example.betflix.ui.common.CardLayout;
 import com.google.android.material.card.MaterialCardView;
 
 public class BadgeCard extends LinearLayout {

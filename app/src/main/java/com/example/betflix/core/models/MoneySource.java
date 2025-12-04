@@ -1,6 +1,4 @@
-package com.example.betflix.ui.wallet;
-
-import com.example.betflix.Betflix;
+package com.example.betflix.core.models;
 
 public class MoneySource {
     public String title;
@@ -8,7 +6,6 @@ public class MoneySource {
     public int amount;
     public int max;
     public boolean active = false;
-    public int oldProgress = 100;
     public long careerTimestamp;
 
     public MoneySource(String title, String icon, int amount, int max) {
@@ -20,11 +17,6 @@ public class MoneySource {
 
     public MoneySource setActive(boolean active) {
         this.active = active;
-        return this;
-    }
-
-    public MoneySource setCareerTimestamp(long careerTimestamp) {
-        this.careerTimestamp = careerTimestamp;
         return this;
     }
 }

@@ -3,8 +3,6 @@ package com.example.betflix.games.BlackJack.state;
 import android.util.Log;
 import com.example.betflix.Betflix;
 import com.example.betflix.games.BlackJack.model.GameEngine;
-import com.example.betflix.ui.profile.ProfileManager;
-import com.example.betflix.ui.wallet.WalletManager;
 
 /**
  * Game over state - handle win/loss and prepare for next round

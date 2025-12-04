@@ -5,7 +5,8 @@ import android.view.View;
 import android.view.ViewGroup;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-import com.example.betflix.ui.notifications.InfoDialog;
+import com.example.betflix.core.models.Badge;
+import com.example.betflix.ui.common.InfoDialog;
 
 import java.util.List;
 

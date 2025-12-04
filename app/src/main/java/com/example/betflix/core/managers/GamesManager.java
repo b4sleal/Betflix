@@ -1,13 +1,11 @@
-package com.example.betflix.ui.games;
+package com.example.betflix.core.managers;
 
 import android.content.Context;
 import com.example.betflix.Betflix;
-import com.example.betflix.SettingsManager;
-import com.example.betflix.ui.dashboard.Transaction;
+import com.example.betflix.core.models.Game;
+import com.example.betflix.core.models.Transaction;
 
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
-import java.util.List;
 
 public class GamesManager {
     private final Context context;

@@ -14,7 +14,6 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
-import com.example.betflix.ui.wallet.WalletManager;
 
 import java.util.Random;
 

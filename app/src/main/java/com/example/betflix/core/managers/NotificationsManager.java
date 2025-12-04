@@ -1,4 +1,4 @@
-package com.example.betflix.ui.notifications;
+package com.example.betflix.core.managers;
 
 import android.content.Context;
 import androidx.annotation.NonNull;
@@ -6,7 +6,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.betflix.Betflix;
-import com.example.betflix.R;
+import com.example.betflix.core.models.Notification;
+import com.example.betflix.ui.notifications.NotificationsAdapter;
 
 import java.util.ArrayList;
 import java.util.List;

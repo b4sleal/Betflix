@@ -1,8 +1,9 @@
-package com.example.betflix.ui.dashboard;
+package com.example.betflix.core.managers;
 
 import android.content.Context;
-import android.util.Log;
 import com.example.betflix.Betflix;
+import com.example.betflix.core.models.Transaction;
+import com.example.betflix.ui.dashboard.TransactionAdapter;
 
 import java.util.ArrayList;
 import java.util.List;

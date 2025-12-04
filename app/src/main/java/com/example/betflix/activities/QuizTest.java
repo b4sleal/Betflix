@@ -4,27 +4,23 @@ import android.animation.ObjectAnimator;
 import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.FragmentTransaction;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
+import com.example.betflix.ui.common.BetflixToolbar;
 import com.example.betflix.ui.notifications.NotificationsAdapter;
-import com.example.betflix.ui.quiz.Quiz;
-import com.example.betflix.ui.quiz.QuizManager;
+import com.example.betflix.core.models.Quiz;
+import com.example.betflix.core.managers.QuizManager;
 import com.example.betflix.ui.quiz.QuizTestInfoFragment;
 import com.example.betflix.ui.quiz.QuizTestResultFragment;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
-
-import java.util.ArrayList;
-import java.util.List;
 
 public class QuizTest extends AppCompatActivity
         implements QuizTestInfoFragment.OnQuizTestInfoListener,

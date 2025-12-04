@@ -1,4 +1,4 @@
-package com.example.betflix.ui.notifications;
+package com.example.betflix.ui.common;
 
 import android.app.Dialog;
 import android.content.Context;

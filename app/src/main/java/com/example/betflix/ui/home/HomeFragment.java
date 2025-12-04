@@ -2,10 +2,8 @@ package com.example.betflix.ui.home;
 
 import android.content.Context;
 import android.content.Intent;
-import android.database.sqlite.SQLiteDatabase;
 import android.net.Uri;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -21,14 +19,11 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
+import com.example.betflix.core.models.Badge;
 import com.example.betflix.databinding.FragmentHomeBinding;
-import com.example.betflix.ui.games.Game;
-import com.example.betflix.ui.games.GamesMenuFragment;
-import com.example.betflix.ui.notifications.InfoDialog;
-import com.google.android.material.card.MaterialCardView;
+import com.example.betflix.core.models.Game;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
@@ -58,8 +53,6 @@ public class HomeFragment extends Fragment {
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
-        HomeViewModel homeViewModel = new ViewModelProvider(this).get(HomeViewModel.class);
-
         binding = FragmentHomeBinding.inflate(inflater, container, false);
 
         return binding.getRoot();
@@ -175,7 +168,7 @@ public class HomeFragment extends Fragment {
 
             // Click listener
             cardView.setOnClickListener(v -> {
-                Toast.makeText(requireContext(), game.title + getString(R.string.navigating_to_games), Toast.LENGTH_SHORT).show();
+                Toast.makeText(requireContext(), getString(R.string.navigating_to_games), Toast.LENGTH_SHORT).show();
                 listener.onGameSelected(game.type.name());
             });
 
@@ -188,16 +181,5 @@ public class HomeFragment extends Fragment {
         super.onResume();
         // Update balance every time user returns to home (e.g., after playing BlackJack)
         updateBalance();
-    }
-
-    public class GameItem {
-        String title;
-        int iconRes, imageRes;
-
-        GameItem(String title, int iconRes, int imageRes) {
-            this.title = title;
-            this.iconRes = iconRes;
-            this.imageRes = imageRes;
-        }
     }
 }

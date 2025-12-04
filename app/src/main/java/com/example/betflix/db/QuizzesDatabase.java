@@ -5,7 +5,7 @@ import android.content.Context;
 import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.os.AsyncTask;
-import com.example.betflix.ui.quiz.Quiz;
+import com.example.betflix.core.models.Quiz;
 
 import java.util.ArrayList;
 import java.util.List;

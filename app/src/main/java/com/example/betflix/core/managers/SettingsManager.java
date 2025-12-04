@@ -1,10 +1,7 @@
-package com.example.betflix;
+package com.example.betflix.core.managers;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import com.example.betflix.ui.dashboard.Transaction;
-
-import java.util.HashMap;
 
 public class SettingsManager {
 

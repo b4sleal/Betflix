@@ -3,7 +3,6 @@ package com.example.betflix.games.Roulette;
 import static android.view.View.INVISIBLE;
 import static android.view.View.VISIBLE;
 
-import android.content.Context;
 import android.graphics.Color;
 import android.os.Bundle;
 
@@ -23,17 +22,14 @@ import com.example.betflix.R;
 import com.example.betflix.databinding.FragmentHomeBinding;
 import com.example.betflix.db.BetflixDatabase;
 import com.example.betflix.db.RouletteDatabase;
-import com.example.betflix.ui.home.HomeViewModel;
 
 import android.view.animation.Animation;
 import android.view.animation.DecelerateInterpolator;
 import android.view.animation.RotateAnimation;
-import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.GridLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
-import android.widget.Switch;
 import android.widget.TextView;
 
 import java.util.ArrayList;
@@ -105,9 +101,6 @@ public class RouletteFragment extends Fragment {
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        HomeViewModel homeViewModel =
-                new ViewModelProvider(this).get(HomeViewModel.class);
-
         binding = FragmentHomeBinding.inflate(inflater, container, false);
         View root = inflater.inflate(R.layout.fragment_roulette, container, false);
         simple_table = root.findViewById(R.id.roul_table_simple);

@@ -1,4 +1,4 @@
-package com.example.betflix;
+package com.example.betflix.core.utils;
 
 import java.text.NumberFormat;
 
@@ -29,4 +29,6 @@ public class Util {
 
     public static String formatAmount(int value) { return NumberFormat.getCurrencyInstance().format(value); }
     public static String formatAmount(float value) { return NumberFormat.getCurrencyInstance().format(value); }
+
+
 }

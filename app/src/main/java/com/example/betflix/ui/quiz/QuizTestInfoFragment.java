@@ -1,9 +1,7 @@
 package com.example.betflix.ui.quiz;
 
 import android.content.Context;
-import android.graphics.Color;
 import android.os.Bundle;
-import android.util.Log;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
@@ -12,6 +10,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
+import com.example.betflix.core.models.Quiz;
 import com.example.betflix.databinding.FragmentQuizTestInfoBinding;
 import com.google.android.material.card.MaterialCardView;
 

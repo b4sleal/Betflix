@@ -4,27 +4,19 @@ import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 
-import android.util.Log;
 import android.view.Menu;
 import android.view.MenuItem;
-import android.view.View;
-import android.widget.Button;
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
-import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
+import com.example.betflix.core.managers.QuizManager;
+import com.example.betflix.core.models.Quiz;
+import com.example.betflix.ui.common.BetflixToolbar;
 import com.example.betflix.ui.notifications.NotificationsAdapter;
 import com.example.betflix.ui.quiz.*;
 import com.google.android.material.appbar.MaterialToolbar;
-
-import java.util.ArrayList;
 
 public class Quizzes extends AppCompatActivity
         implements QuizListFragment.OnQuizSelectedListener,

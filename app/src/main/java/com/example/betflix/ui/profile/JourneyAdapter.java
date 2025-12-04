@@ -1,7 +1,6 @@
 package com.example.betflix.ui.profile;
 
 import android.content.Context;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -13,14 +12,13 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
-import com.example.betflix.Util;
-import com.example.betflix.ui.dashboard.Transaction;
-import com.example.betflix.ui.home.Badge;
-import com.example.betflix.ui.quiz.Quiz;
-import com.example.betflix.ui.wallet.MoneySource;
+import com.example.betflix.core.utils.Util;
+import com.example.betflix.core.models.Transaction;
+import com.example.betflix.core.models.Badge;
+import com.example.betflix.core.models.Quiz;
+import com.example.betflix.core.models.MoneySource;
 import com.google.android.material.card.MaterialCardView;
 
-import java.text.NumberFormat;
 import java.util.*;
 
 public class JourneyAdapter extends RecyclerView.Adapter<JourneyAdapter.JourneyViewHolder> {

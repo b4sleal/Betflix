@@ -1,12 +1,10 @@
-package com.example.betflix.ui.profile;
+package com.example.betflix.core.managers;
 
 import android.content.Context;
-import android.graphics.Bitmap;
-import androidx.annotation.NonNull;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
-import com.example.betflix.ui.CardData;
-import com.example.betflix.ui.notifications.Notification;
+import com.example.betflix.ui.common.CardData;
+import com.example.betflix.core.models.Notification;
 
 import java.text.SimpleDateFormat;
 import java.util.Date;

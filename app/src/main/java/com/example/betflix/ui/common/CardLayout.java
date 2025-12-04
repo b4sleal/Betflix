@@ -1,14 +1,9 @@
-package com.example.betflix.ui;
+package com.example.betflix.ui.common;
 import android.content.Context;
-import android.content.Intent;
 import android.content.res.TypedArray;
-import android.graphics.Color;
-import android.net.Uri;
-import android.os.Bundle;
 import android.util.AttributeSet;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.Space;
@@ -17,8 +12,6 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import com.example.betflix.R;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
-
-import static androidx.core.content.ContextCompat.startActivity;
 
 public class CardLayout extends LinearLayout {
     public TextView titleView, descView, subtextDescriptionView;

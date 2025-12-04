@@ -1,6 +1,6 @@
-package com.example.betflix.ui.notifications;
+package com.example.betflix.core.models;
 
-import com.example.betflix.ui.CardData;
+import com.example.betflix.ui.common.CardData;
 
 public class Notification {
     public int id;
@@ -10,7 +10,7 @@ public class Notification {
     public String badgeText;
     public CardData.Type type;
     public boolean animate = true;
-    long timestamp;
+    public long timestamp;
 
     public Notification(CardData.Type type) {
         this.type = type;

@@ -1,9 +1,7 @@
 package com.example.betflix.ui.wallet;
 
-import android.animation.ObjectAnimator;
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -12,9 +10,12 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import com.example.betflix.*;
+import com.example.betflix.core.managers.WalletManager;
+import com.example.betflix.core.models.Belonging;
+import com.example.betflix.core.models.MoneySource;
 import com.example.betflix.databinding.FragmentWalletBinding;
 import com.example.betflix.activities.Quizzes;
-import com.example.betflix.ui.quiz.Quiz;
+import com.example.betflix.core.models.Quiz;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 

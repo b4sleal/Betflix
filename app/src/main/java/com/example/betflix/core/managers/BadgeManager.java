@@ -1,14 +1,12 @@
-package com.example.betflix.ui.home;
+package com.example.betflix.core.managers;
 
 import android.content.Context;
 import android.content.SharedPreferences;
-import android.util.Log;
 import com.example.betflix.Betflix;
-import com.example.betflix.ui.CardData;
-import com.example.betflix.ui.notifications.Notification;
+import com.example.betflix.core.models.Badge;
+import com.example.betflix.ui.common.CardData;
+import com.example.betflix.core.models.Notification;
 
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Date;

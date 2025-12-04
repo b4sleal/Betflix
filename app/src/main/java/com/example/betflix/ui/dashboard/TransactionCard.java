@@ -2,18 +2,12 @@ package com.example.betflix.ui.dashboard;
 
 import android.content.Context;
 import android.graphics.Color;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import androidx.recyclerview.widget.LinearLayoutManager;
-import androidx.recyclerview.widget.RecyclerView;
 import com.example.betflix.Betflix;
 import com.example.betflix.R;
-import com.example.betflix.Util;
-import com.example.betflix.ui.CardData;
-import com.example.betflix.ui.CardLayout;
-import com.example.betflix.ui.wallet.Belonging;
-import com.example.betflix.ui.wallet.MoneySource;
-import com.example.betflix.ui.wallet.WalletManager;
+import com.example.betflix.core.utils.Util;
+import com.example.betflix.core.models.Transaction;
+import com.example.betflix.ui.common.CardData;
+import com.example.betflix.ui.common.CardLayout;
 
 public class TransactionCard extends CardLayout {
     Transaction trData;

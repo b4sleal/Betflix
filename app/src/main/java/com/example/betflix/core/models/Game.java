@@ -1,4 +1,4 @@
-package com.example.betflix.ui.games;
+package com.example.betflix.core.models;
 
 import java.util.ArrayList;
 import java.util.List;

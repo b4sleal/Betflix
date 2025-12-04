@@ -1,4 +1,4 @@
-package com.example.betflix.ui.home;
+package com.example.betflix.core.models;
 
 public class Badge {
     public enum Type { MINI, LARGE, POPUP }

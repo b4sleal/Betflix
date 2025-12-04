@@ -136,7 +136,7 @@
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toBottomOf="@id/desc_group" />
 
-                <com.example.betflix.ui.CardLayout
+                <com.example.betflix.ui.common.CardLayout
                     android:id="@+id/edu_card"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
