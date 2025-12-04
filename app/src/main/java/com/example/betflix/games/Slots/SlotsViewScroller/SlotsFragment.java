@@ -3,6 +3,7 @@ package com.example.betflix.games.Slots.SlotsViewScroller;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -39,6 +40,7 @@ public class SlotsFragment extends Fragment implements IEventEnd {
     private static final int SYMBOL_COUNT = 8;
     private static final int LOOPS_MIN    = 5;
     private static final int LOOPS_MAX    = 15;
+    final String ACTIVITY_NAME = "Slots";
 
     @Nullable
     @Override
@@ -110,6 +112,11 @@ public class SlotsFragment extends Fragment implements IEventEnd {
         int t2 = rng.nextInt(SYMBOL_COUNT);
         int t3 = rng.nextInt(SYMBOL_COUNT);
 
+//        // uncomment for testing purposes
+//        t1 = 3;
+//        t2 = 3;
+//        t3 = 3;
+
         int loops1 = randomLoops();
         int loops2 = randomLoops();
         int loops3 = randomLoops();
@@ -148,6 +155,7 @@ public class SlotsFragment extends Fragment implements IEventEnd {
 //                jackpotPrize -= spinCost;
 //            }
 
+            Log.i(ACTIVITY_NAME, "User bet $" + spinCost);
             boolean allSame   = (v1 == v2 && v2 == v3);
             boolean isJackpot = allSame && (v1 == Util.TRIPLE);
 
@@ -155,22 +163,26 @@ public class SlotsFragment extends Fragment implements IEventEnd {
                 // Jackpot - specifically all 777
                 Betflix.transaction().win(jackpotPrize, "Slots");
                 Toast.makeText(requireContext(), R.string.jackpot_777, Toast.LENGTH_LONG).show();
+                Log.i(ACTIVITY_NAME, "Jackpot, user won $" + jackpotPrize);
 
             } else if (allSame) {
                 // Other 3 of a kinds
                 Betflix.transaction().win(bigPrize, "Slots");
                 Toast.makeText(requireContext(), R.string.raaahhhh_big_prize, Toast.LENGTH_LONG).show();
+                Log.i(ACTIVITY_NAME, "3 of a kind, user won $" + bigPrize);
 
             } else if (v1 == v2 || v2 == v3 || v1 == v3) {
                 // 2 of a kind - 0.8x payout
                 Betflix.transaction().win(smallPrize, "Slots");
                 Toast.makeText(requireContext(), R.string.yippee_small_prize, Toast.LENGTH_LONG).show();
+                Log.i(ACTIVITY_NAME, "2 of a kind, user won a free spin");
 
             } else {
                 Betflix.badges().badgeComplete("So Close!");
                 // Loss
                 Betflix.transaction().lose(spinCost, "Slots");
                 Toast.makeText(requireContext(), R.string.you_lose_lol, Toast.LENGTH_LONG).show();
+                Log.i(ACTIVITY_NAME, "Total loss");
             }
 
             updateScoreUi();
