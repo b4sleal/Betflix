@@ -50,7 +50,7 @@ public class RouletteFragment extends Fragment {
     Button spin_button;
     TextView roll; TextView active_bet; TextView available_bet; TextView bet_value; TextView bet_status;
     SwitchCompat toggle;
-    RouletteDatabase roul_db; BetflixDatabase main_db;
+    RouletteDatabase roul_db;
     int bet = 0;
     ImageView rouletteWheel;
     // yes this is terrorism (array for holding the ids of the individual number bet buttons)
@@ -61,7 +61,7 @@ public class RouletteFragment extends Fragment {
     int degree = 0, degree_old = 0;
     private static final float FACTOR = 4.7368f;
     // testing mode for unit testing
-    private static final Boolean testing = true;
+    private static final Boolean testing = false;
 
     private FragmentHomeBinding binding;
 
@@ -122,8 +122,8 @@ public class RouletteFragment extends Fragment {
         roul_history.setLayoutManager(layoutManager);
         roul_history.setAdapter(roul_adapter);
         // link to database
-        main_db = new BetflixDatabase(this.getContext());
-        roul_db = new RouletteDatabase(this.getContext(), main_db);
+
+        roul_db = Betflix.rouletteDb();
 
         // delete the db, debug code
         // roul_db.deleteAll();

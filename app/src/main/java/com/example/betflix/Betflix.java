@@ -22,6 +22,7 @@ public class Betflix extends Application {
     TransactionsDatabase transactionsDb;
     NotificationsDatabase notificationsDb;
     QuizzesDatabase quizzesDb;
+    RouletteDatabase rouletteDb;
 
     GamesManager games;
     WalletManager wallet;
@@ -47,6 +48,7 @@ public class Betflix extends Application {
         transactionsDb = new TransactionsDatabase(this, db);
         notificationsDb = new NotificationsDatabase(this, db);
         quizzesDb = new QuizzesDatabase(this, db);
+        rouletteDb = new RouletteDatabase(this, db);
 
         wallet = new WalletManager(this);
         badges = new BadgeManager(this);
@@ -80,6 +82,7 @@ public class Betflix extends Application {
     public static TransactionsDatabase transactionsDb() { return instance.transactionsDb; }
     public static NotificationsDatabase notificationsDb() { return instance.notificationsDb; }
     public static QuizzesDatabase quizzesDb() { return instance.quizzesDb; }
+    public static RouletteDatabase rouletteDb() { return instance.rouletteDb; }
     public static Loader loader() { return instance.loader; }
 
     public static class Loader {
